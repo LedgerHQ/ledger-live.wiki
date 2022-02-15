@@ -1,10 +1,10 @@
 A non-exhaustive list of things we had to do in order to make the monorepo work.
 
-## Global
+### Global
 
-### A lot of packages are not declaring their dependencies properly and we had to add them by hand to make it work.
+#### A lot of packages are not declaring their dependencies properly and we had to add them by hand to make it work.
 
-**Why:** `pnpm` is stricter than `yarn` compared to handling transitive dependencies. 
+*Why:* `pnpm` is stricter than `yarn` compared to handling transitive dependencies. 
 
 - Eradicate duplicate dependencies by adding custom code in `metro.config.js` (LLM) and `.pnpmfile.cjs` (LLD).
 
