@@ -1,5 +1,17 @@
 A non-exhaustive list of things we had to do in order to make the monorepo work.
 
+### Global
+
+- A lot of packages are not declaring their dependencies properly and we had to add them by hand to make it work.
+
+**Why:** `pnpm` is stricter than `yarn` compared to handling transitive dependencies. 
+
+- Eradicate duplicate dependencies by adding custom code in `metro.config.js` (LLM) and `.pnpmfile.cjs` (LLD).
+
+**Why:** `pnpm` hoists dependencies in a workspace context and can duplicate them if they have different peer dependencies version.
+
+### LLM
+
 
 ### LLD
 
@@ -7,7 +19,8 @@ A non-exhaustive list of things we had to do in order to make the monorepo work.
 
 > ERROR  Cannot read property 'name' of undefined
 
-**Workaround**: Use `pnpm i` while pnpm is broken.
+**Workaround**: Use `pnpm i` while `pnpm` fixes this.
+
 
 
 
