@@ -4,7 +4,7 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 ### A lot of packages are not declaring their dependencies properly.
 
-**Why:** `pnpm` is stricter than `yarn` compared to handling transitive dependencies. 
+**Why:** `pnpm` is stricter compared to `yarn` when handling transitive dependencies. 
 
 **Solution:** Add them as dependencies or devDependencies to the related package.json file.
 
