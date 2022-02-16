@@ -2,7 +2,7 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 ## Global
 
-- ### A lot of packages are not declaring their dependencies properly.
+### A lot of packages are not declaring their dependencies properly.
 
 **Why:** `pnpm` is stricter than `yarn` compared to handling transitive dependencies. 
 
