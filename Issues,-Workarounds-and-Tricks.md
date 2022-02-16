@@ -34,7 +34,7 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 ## LLM
 
-- Use `node-libs-react-native` node.js shims instead of `rn-nodeify`
+### Use `node-libs-react-native` node.js shims instead of `rn-nodeify`
 
 **Why:** Because nodeify updates package.json files recursively by adding `browser` and `react-native` keys and this mutates packages stored inside the pnpm store and interferes with packages consumed by other modules in the monorepo (like LLD).
 
