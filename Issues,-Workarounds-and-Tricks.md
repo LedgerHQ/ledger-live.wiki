@@ -2,31 +2,31 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 ## Non specific
 
-### A lot of packages are not declaring their dependencies properly.
+### A lot of packages are not declaring their dependencies properly
 
 **Why:** `pnpm` is stricter compared to `yarn` when handling transitive dependencies. 
 
-**Solution:** Add them as dependencies or devDependencies to the related package.json file.
+**Solution:** Add them as dependencies or devDependencies in the related package.json file.
 
-### Eradicate duplicate dependencies.
+### Eradicate duplicate dependencies
 
-**Why:** `pnpm` hoists dependencies in a workspace context and can duplicate them if they have different peer dependencies version.
+**Why:** `pnpm` hoists dependencies in a workspace context and can duplicate them for instance if they have different peer dependencies versions.
 
 **Solution:** 
 
 - LLM: force metro to resolve a dependency from the LLM node_modules by adding it  to the `FORCED_DEPENDENCIES` array in the `metro.config.js` file.
-- LLD: force webpack to resolve a dependency from the LLD node_modules 
-- Global: add it inside the `readPackage` function of the `.pnpmfile.cjs` file to force-remove its peer dependencies.
+- LLD: force webpack to resolve a dependency from the LLD node_modules by adding a special alias in the webpack config file.
+- Global: add the dependency inside the `readPackage` function of the `.pnpmfile.cjs` file to force-remove its peer dependencies.
 
-### Windows only: issues when running npm scripts.
+### Windows only: issues when running binaries from package.json scripts
 
 > 'XXX' is not recognized as an internal or external command
 
-**Why:** Running a binary by specifying its path in an npm script will not work on Windows. It is needed to prepend the command with a call to `node.exe`.
+**Why:** Running a binary by specifying its path in a script will not work on Windows. It is needed to prepend the command with a call to `node.exe`.
 
-**Solution:** Use the `x-ref` homemade package to run binaries from an npm script in a cross-platform compatible way.
+**Solution:** Use the `x-ref` homemade package to run binaries in a cross-platform compatible way.
 
-### Eradicate `yarn.lock` files.
+### Eradicate `yarn.lock` files
 
 **Why:** We use `pnpm` now and some tooling we use (namely `turborepo`) crawls all the folders and searches for yarn lockfiles to determine which package manager to use.
 
@@ -34,19 +34,19 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 ## LLM
 
-- Use `node-libs-react-native` nodejs shims instead of `rn-nodeify`
+- Use `node-libs-react-native` node.js shims instead of `rn-nodeify`
 
-**Why:** Because nodeify updates package.json recursively by adding `browser` and `react-native` keys and this mutates the pnpm store.
+**Why:** Because nodeify updates package.json files recursively by adding `browser` and `react-native` keys and this mutates packages stored inside the pnpm store and interferes with packages consumed by other modules in the monorepo (like LLD).
 
 **Solution:** Use `node-libs-react-native` which means adding some requires in the `metro.config.js` file and an import in the entry file.
 
-### Watchman has issues with watching symlinks.
+### Watchman has issues with symlinks
 
 **Why:** See https://github.com/facebook/watchman/issues/105
 
-**Solution:** `@rnx-kit/metro-config` provides a default config which watches every relevant folders instead of just watching the nested llm node_modules.
+**Solution:** `@rnx-kit/metro-config` provides a default config which watches every relevant workspace folders instead of just watching a single node_modules directory from LLM.
 
-### The metro bundler cannot resolve symlinks properly.
+### The metro bundler cannot resolve symlinks properly
 
 **Why:** See https://github.com/facebook/metro/issues/1
 
@@ -58,13 +58,13 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 **Solution:** Add a fallback resolver in the `metro.config.js` file.
 
-### Expo autolinking fails to locate dependencies.
+### Expo autolinking fails to locate dependencies
 
 **Why:** Expo uses a custom algorithm to crawl dependencies and link them if they include compatible files. But it will fail for most deps because of the pnpm workspace node modules structure and symlinks.
 
 **Solution:** Add custom `NODE_PATH` environment variables pointing to relevant directories. This is added in the `Podfile` for ios builds and in the `Fastfile` for android builds.
 
-### Unable to locate and require ruby scripts from the Podfile.
+### Unable to locate and require ruby scripts from the Podfile
 
 **Why:** we require ruby scripts from dependencies based on their node_modules location and with pnpm it could be tricky to hardcode it.
 
@@ -88,7 +88,7 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 **Solution:** Use the `--package-import-method=copy` and `--node-linker=hoisted` flags when bundling the app.
 
-### Github action: install all dependencies insteads of a subset.
+### Github action: install all dependencies insteads of a subset
 
 In the build_app.yml github action workflow, using `pnpm i --filter="live-desktop..." --no-frozen-lockfile --unsafe-perm` to install only the smallest subset of depencencies results in an error while trying to build the app later on.
 
