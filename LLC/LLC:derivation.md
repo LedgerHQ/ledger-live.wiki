@@ -48,7 +48,7 @@ In live-common, and for Bitcoin, we will scan for at least these 3 differents de
 
 This create the following flow:
 
-![](excalidraw-btc-scan-accounts.png)
+![](./LLC/excalidraw-btc-scan-accounts.png)
 
 ## Recovering from the past mistakes
 
