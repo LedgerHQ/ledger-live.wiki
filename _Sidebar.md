@@ -7,6 +7,8 @@
 - **Ledger Live Desktop**
   - [Architecture]()
   - [Analytics]()
+  - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking)
+  - [Mocking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Mocking)
 - **Ledger Live Mobile**
   - [Detailed Linux Setup](https://github.com/LedgerHQ/ledger-live/wiki/LLM:LinuxSetup)
   - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
