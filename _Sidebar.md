@@ -43,8 +43,9 @@
 
 ---
 
-- **Release**
-  - [**Release Process**](https://github.com/LedgerHQ/ledger-live/wiki/Release-Process)
+- **Process**
+  - [**Changesets**](https://github.com/LedgerHQ/ledger-live/wiki/Changesets)
+  - [**Release**](https://github.com/LedgerHQ/ledger-live/wiki/Release-Process)
 
 ---
 
