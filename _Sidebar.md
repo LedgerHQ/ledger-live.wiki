@@ -43,11 +43,14 @@
 
 ---
 
+- **Release**
+  - [**Release Process**](https://github.com/LedgerHQ/ledger-live/wiki/Release-Process)
+
+---
+
 - [**Feature Flagging**]()
 - [**Performance Tips**]()
 
----
-- [**Release Process**]()
 ---
 
 - [**Monorepository Migration Guide**](https://github.com/LedgerHQ/ledger-live/wiki/Migrate-from-previous-repositories)
