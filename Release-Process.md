@@ -127,11 +127,11 @@ Every night, the cron will perform all the necessary steps to publish libraries 
 
 - The `nightly` branch is checked out becomes the active branch
 - `develop` gets merged into it
-  **The rest follows the normal [Prerelease](#Pre-releasing) cycle**
+- **The rest follows the normal [Prerelease](#Pre-releasing) cycle**
 - Libraries are built and published under the `@nightly` tag
 - [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) and [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) are released through nightly channels if their versions have changed
 
 ### Downloads
 
-**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/nightly/{os}`
+**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/nightly/{os}`.   
 **Ledger Live Mobile** will be pushed to their respective stores.
