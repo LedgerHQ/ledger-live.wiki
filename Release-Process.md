@@ -78,13 +78,13 @@ pnpm changeset publish
 ```
 
 - After that the tags are pushed to the git repository
-- Finally production builds are triggered for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) and/or [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-mobile) depending if their package versions have changed.
+- Finally production builds are triggered for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) and/or [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-mobile) depending if their package versions have changed
 
 #### For Ledger Employees
 
 - Production build actions live on the protected **[Ledger Live Build](https://github.com/LedgerHQ/ledger-live-build)** repository.
 - On desktop, a Quorum Signature of the binaries is required. Please refer to the [Ledger Live Build wiki](https://github.com/LedgerHQ/ledger-live-build/wiki/Quorum-Signing).
-- Mobile releases require manual action respectively on the AppStore Connect and the PlayStore.
+- Mobile releases require manual action respectively on the AppStore Connect and the PlayStore
 
 # Pre-releasing
 
