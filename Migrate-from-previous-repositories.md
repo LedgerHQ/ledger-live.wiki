@@ -30,13 +30,13 @@ Check out [this wiki page](https://github.com/LedgerHQ/ledger-live/wiki/Changese
 
 ## Migration
 
-### Issues and Prs
+### Issues and Pull Requests
 
-**Issues and Pull Requests will not be ported over.**
+**:warning: Issues & PRs will not be ported over!**
 
 If you opened issues or pull requests before the archiving of the old repositories and you feel that they are still relevant feel free to re-open them in the `ledger-live` repo. 
 
-For Pull Requests, you can import your old branch using the `migrate-branch` tool as explained below.
+You can import your old PR branch using the `migrate-branch` tool as explained below.
 
 ### Branches
 
