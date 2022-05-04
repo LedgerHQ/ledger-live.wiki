@@ -73,7 +73,7 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 ### Wrong `RCTBridgeModule` import
 
 **Why:** `RNAnalytics` redefined this header symbols for an unknown reason…<br/>
-**Update:** likely be related to [this expo issue](https://github.com/expo/expo/issues/15622#issuecomment-997225774).
+**Update:** likely related to [this expo issue](https://github.com/expo/expo/issues/15622#issuecomment-997225774).
 
 **Solution:** Patch on postinstall the `RNAnalytics.h` file to force importing the right header `<React/RCTBridgeModule.h>`.
 
