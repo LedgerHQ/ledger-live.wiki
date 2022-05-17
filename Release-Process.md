@@ -20,7 +20,7 @@ _The **prerelease** part of that script is the name of the prerelease **channel*
 
 Pushing to this branch will create a prerelease version of all the **affected** packages and publish them to **npm** under the tag `@chosen-prerelease-channel-name` (eg: in this case `@next`) using the [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/prerelease.yml) workflow.
 
-It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) (again, using the same channel name) and publish the binaries for all 3 platforms (macos, windows, linux). They will be available for download on our CDN following this convention:
+It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) (again, using the same channel name) and publish the binaries for all 3 platforms (macos, windows, linux). They will be available for download on our CDN following this convention:
 
 `http://download.live.ledger.com/{channel}/{os}`
 
@@ -78,7 +78,7 @@ pnpm changeset publish
 ```
 
 - After that the tags are pushed to the git repository
-- Finally production builds are triggered for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) and/or [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-mobile) depending if their package versions have changed
+- Finally production builds are triggered for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) and/or [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-mobile) depending if their package versions have changed
 
 #### For Ledger Employees
 
@@ -88,7 +88,7 @@ pnpm changeset publish
 
 # Pre-releasing
 
-We have made it possible to make a prerelease version of any branch using any channel name (only for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) and libraries, [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-mobile) is not supported yet).
+We have made it possible to make a prerelease version of any branch using any channel name (only for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) and libraries, [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-mobile) is not supported yet).
 
 **Here is the process to make a prerelease version:**
 
@@ -98,12 +98,12 @@ First of all, we need to make sure that the branch we want to build is in pre-re
 pnpm changeset pre enter experimental-bitcoin
 ```
 
-Once this is done and committed, it is only a matter of triggering the [Prerelease](https://github.com/LedgerHQ/ledger-live/blob/monorepo-setup/.github/workflows/prerelease.yml) workflow manually, using the name of the branch as `ref` input.
+Once this is done and committed, it is only a matter of triggering the [Prerelease](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/prerelease.yml) workflow manually, using the name of the branch as `ref` input.
 
 It will:
 
 - create a version of the libraries tagged `@experimental-bitcoin` (in this case)
-- trigger a [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) build
+- trigger a [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) build
 - publish it to s3
 - make it accessible on our CDN with the same convention as explained earlier
 
@@ -111,7 +111,7 @@ It will:
 
 # Nightlies
 
-We have automated the process of releasing nightly versions. It is based on the [Nightly](https://github.com/LedgerHQ/ledger-live/blob/monorepo-setup/.github/workflows/nightly.yml) workflow ran as a **cron** every night, and the long lived `nightly` branch.
+We have automated the process of releasing nightly versions. It is based on the [Nightly](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/nightly.yml) workflow ran as a **cron** every night, and the long lived `nightly` branch.
 
 > This branch is standalone and will never get merged anywhere (not into `develop` nor `main` for instance)
 
@@ -129,7 +129,7 @@ Every night, the cron will perform all the necessary steps to publish libraries 
 - `develop` gets merged into it
 - **The rest follows the normal [Prerelease](#Pre-releasing) cycle**
 - Libraries are built and published under the `@nightly` tag
-- [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) and [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/monorepo-setup/apps/ledger-live-desktop) are released through nightly channels if their versions have changed
+- [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) and [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) are released through nightly channels if their versions have changed
 
 ### Downloads
 

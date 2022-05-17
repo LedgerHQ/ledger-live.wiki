@@ -6,7 +6,7 @@ Changesets is a tool that enables an automatic tracking of versions, is able to 
 
 ## Changeset
 
-> You can refer to the [CONTRIBUTING.md](https://github.com/LedgerHQ/ledger-live/blob/monorepo-setup/CONTRIBUTING.md) guidelines for more detailed explanations on how to work with the mono repo. This document will focus on the **changesets** part.
+> You can refer to the [CONTRIBUTING.md](https://github.com/LedgerHQ/ledger-live/blob/develop/CONTRIBUTING.md) guidelines for more detailed explanations on how to work with the mono repo. This document will focus on the **changesets** part.
 
 ### Definition
 
@@ -50,6 +50,6 @@ Changesets are actually markdown files that are created in the `.changeset/` fol
 
 ### After merge
 
-Let us assume that a PR has been created and a changelog has been added to it. If it passes CI and has been reviewed by devs + QA (again, refer to [CONTRIBUTING.MD](https://github.com/LedgerHQ/ledger-live/blob/monorepo-setup/CONTRIBUTING.md)) then it should be ready to **merge**.
+Let us assume that a PR has been created and a changelog has been added to it. If it passes CI and has been reviewed by devs + QA (again, refer to [CONTRIBUTING.MD](https://github.com/LedgerHQ/ledger-live/blob/develop/CONTRIBUTING.md)) then it should be ready to **merge**.
 
 Changesets will keep getting accumulated in the develop branch until the release day, at which point they will be consumed and `CHANGELOG.md` files will get populated.
