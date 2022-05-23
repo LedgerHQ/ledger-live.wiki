@@ -86,6 +86,34 @@ pnpm changeset publish
 - On desktop, a Quorum Signature of the binaries is required. Please refer to the [Ledger Live Build wiki](https://github.com/LedgerHQ/ledger-live-build/wiki/Quorum-Signing).
 - Mobile releases require manual action respectively on the AppStore Connect and the PlayStore
 
+# Hotfix
+
+If we need to patch something already in production, we have prepared a hotfix flow. 
+Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/create-hotfix.yml) action.
+
+**Here is what happens under the hood:**
+
+First a new branch called `hotfix` is created from the `main` head.
+
+Then **changesets** is used to enter a pre-release stage:
+
+```bash
+pnpm changeset pre enter hotfix
+```
+
+From there, pushing to this branch will create a pre-release version of the affected apps and libs under the `hotfix` pre-release channel.
+> Don't forget about changelogs !
+Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
+
+**Here is what the CI does:**
+
+```bash
+pnpm changeset pre exit
+pnpm changeset version
+```
+
+The changes are now committed and merged to both `main` and `develop`. From there, we can then use the [Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release.yml) to create and publish new releases.
+
 # Pre-releasing
 
 We have made it possible to make a prerelease version of any branch using any channel name (only for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) and libraries, [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-mobile) is not supported yet).
