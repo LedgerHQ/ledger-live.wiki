@@ -20,7 +20,7 @@ _The **prerelease** part of that script is the name of the prerelease **channel*
 
 Pushing to this branch will create a prerelease version of all the **affected** packages and publish them to **npm** under the tag `@chosen-prerelease-channel-name` (eg: in this case `@next`) using the [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/prerelease.yml) workflow.
 
-It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) (again, using the same channel name) and publish the binaries for all 3 platforms (macos, windows, linux). They will be available for download on our CDN following this convention:
+It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) (again, using the same channel name) and publish the binaries for all 3 platforms (mac, windows, linux). They will be available for download on our CDN following this convention:
 
 `http://download.live.ledger.com/{channel}/{os}`
 
