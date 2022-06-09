@@ -40,7 +40,7 @@
 - **Ledger JS**
   - [Migrate to WebUSB](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
   - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
-
+- [**Asorted tips**](https://github.com/LedgerHQ/ledger-live/wiki/Asorted-tips)
 ---
 
 - **Process**
