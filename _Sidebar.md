@@ -24,7 +24,6 @@
   - [Bots](https://github.com/LedgerHQ/ledger-live/wiki/LLC:bot)
   - [Canonical Ways to Investigate Bugs](https://github.com/LedgerHQ/ledger-live/wiki/LLC:canonical-ways-to-investigate-bugs)
   - [Coin Integration Introduction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:ci-intro)
-  - [cli](https://github.com/LedgerHQ/ledger-live/wiki/LLC:cli)
   - [Countervalues](https://github.com/LedgerHQ/ledger-live/wiki/LLC:countervalues)
   - [Currency Models](https://github.com/LedgerHQ/ledger-live/wiki/LLC:currency)
   - [Currency Bridge](https://github.com/LedgerHQ/ledger-live/wiki/LLC:CurrencyBridge)
@@ -40,7 +39,7 @@
 - **Ledger JS**
   - [Migrate to WebUSB](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
   - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
-- [**Assorted tips**](https://github.com/LedgerHQ/ledger-live/wiki/Assorted-tips)
+
 ---
 
 - **Process**
