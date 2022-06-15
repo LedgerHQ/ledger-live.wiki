@@ -15,4 +15,4 @@ Once buit, you can run it with:
 
 > pnpm run:cli
 
-A range of different commands are available and liste in listed in this [documentation](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/cli#documentation)
+A range of different commands are available and liste in listed in this [documentation](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/cli#documentation).
