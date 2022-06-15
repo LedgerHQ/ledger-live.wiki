@@ -1,23 +1,18 @@
 ### Developing with `ledger-live` CLI
 
-To run it for development and have the latest sourcecode running we need to either copy the lib folder of live-common in cli/node*modules or use something like yalc. \_We used to use yarn link but symlink are not properly working and creating dup issues.*
-You likely want to run `yarn watch` in a terminal and do this in another terminal (from top level):
+Ledger Live Common exposes a command line tool (CLI) that can be used to test Ledger Live features in a terminal.
+To install it, you will need to have an instance of Node 14 (LTS).
 
-```
-yalc publish # link live-common
-cd cli/
-yarn
-yalc add @ledgerhq/live-common
-yarn link    # will make ledger-live CLI available
-yarn watch   # incremental build as well
-```
+You can then install it on ledger-live repo with
 
-Assuming that `yarn global bin` is in your `$PATH`,
+> pnpm i
 
-You can run:
+You can now build the CLI: 
 
-```
-ledger-live
-```
+> pnpm build:cli
 
-and it will always use your latest sourcecode.
+Once buit, you can run it with:
+
+> pnpm run:cli
+
+A range of different commands are available and liste in listed in this [documentation](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/cli#documentation)
