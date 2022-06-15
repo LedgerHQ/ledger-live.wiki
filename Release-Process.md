@@ -42,6 +42,10 @@ Adding **changelogs** during this step is also very much encouraged.
 
 When pre-releases have been validated and ready to go to **production** the next step is to trigger the [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare.yml) workflow using the `release` branch as `ref` input.
 
+#### Important for LLD release
+
+This is the last step before the branch gets merged back into `main` and `develop`. Before doing this, make sure the `RELEASE_NOTES.md` have been updated with the latest notes provided by the PO/Delivery Managers.
+
 **Again, here is what happens under the hood:**
 
 - The `release` branch is checked out and becomes the active branch
