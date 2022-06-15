@@ -4,7 +4,7 @@
 
 ### Create Release
 
-Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/create-release.yml) workflow is the first thing that needs to be run.
+Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create.yml) workflow is the first thing that needs to be run.
 
 **Here is what happens under the hood:**
 
@@ -18,7 +18,7 @@ pnpm changeset pre enter next
 
 _The **prerelease** part of that script is the name of the prerelease **channel**. It can be anything. For a regular release flow, it could be something like **alpha**, **beta**, **pre** or **next**..._
 
-Pushing to this branch will create a prerelease version of all the **affected** packages and publish them to **npm** under the tag `@chosen-prerelease-channel-name` (eg: in this case `@next`) using the [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/prerelease.yml) workflow.
+Pushing to this branch will create a prerelease version of all the **affected** packages and publish them to **npm** under the tag `@chosen-prerelease-channel-name` (eg: in this case `@next`) using the [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prerelease.yml) workflow.
 
 It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) (again, using the same channel name) and publish the binaries for all 3 platforms (mac, windows, linux). They will be available for download on our CDN following this convention:
 
@@ -29,7 +29,7 @@ It will also trigger a build and prerelease of [**Ledger Live Desktop**](https:/
 - On a production release,**channel** will set to **latest**, otherwise it will be equal to the name of the channel
 - The **os** can be one of **mac** | **win** | **linux**
 - Those builds will be auto-updatable as long as they have the same prerelease channel name
-- The [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/prerelease.yml) workflow is used as well to create different pre-release channels. Refer to Pre Release documentation for more informations
+- The [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prerelease.yml) workflow is used as well to create different pre-release channels. Refer to Pre Release documentation for more informations
 
 ### Stabilisation
 
@@ -40,7 +40,7 @@ Adding **changelogs** during this step is also very much encouraged.
 
 ### Prepare Release
 
-When pre-releases have been validated and ready to go to **production** the next step is to trigger the [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/prepare-release.yml) workflow using the `release` branch as `ref` input.
+When pre-releases have been validated and ready to go to **production** the next step is to trigger the [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare.yml) workflow using the `release` branch as `ref` input.
 
 **Again, here is what happens under the hood:**
 
@@ -61,9 +61,9 @@ pnpm changeset version
 
 ### Release
 
-At this point it is time to actually tag, build and publish libs and apps, which is done by calling the [Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release.yml) workflow. This is the final step in order to make a release.
+At this point it is time to actually tag, build and publish libs and apps, which is done by calling the [Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-final.yml) workflow. This is the final step in order to make a release.
 
-_As a way to make our lives easier, this workflow will trigger automatically after [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/prepare-release.yml)_
+_As a way to make our lives easier, this workflow will trigger automatically after [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare.yml)_
 
 **Here is what this workflow accomplishes:**
 
@@ -89,7 +89,7 @@ pnpm changeset publish
 # Hotfix
 
 If we need to patch something already in production, we have prepared a hotfix flow. 
-Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/create-hotfix.yml) action.
+Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create-hotfix.yml) action.
 
 **Here is what happens under the hood:**
 
@@ -103,7 +103,7 @@ pnpm changeset pre enter hotfix
 
 From there, pushing to this branch will create a pre-release version of the affected apps and libs under the `hotfix` pre-release channel.
 > Don't forget about changelogs !
-Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
+Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
 
 **Here is what the CI does:**
 
@@ -126,7 +126,7 @@ First of all, we need to make sure that the branch we want to build is in pre-re
 pnpm changeset pre enter experimental-bitcoin
 ```
 
-Once this is done and committed, it is only a matter of triggering the [Prerelease](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/prerelease.yml) workflow manually, using the name of the branch as `ref` input.
+Once this is done and committed, it is only a matter of triggering the [Prerelease](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prerelease.yml) workflow manually, using the name of the branch as `ref` input.
 
 It will:
 
@@ -139,7 +139,7 @@ It will:
 
 # Nightlies
 
-We have automated the process of releasing nightly versions. It is based on the [Nightly](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/nightly.yml) workflow ran as a **cron** every night, and the long lived `nightly` branch.
+We have automated the process of releasing nightly versions. It is based on the [Nightly](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-final-nightly.yml) workflow ran as a **cron** every night, and the long lived `nightly` branch.
 
 > This branch is standalone and will never get merged anywhere (not into `develop` nor `main` for instance)
 
