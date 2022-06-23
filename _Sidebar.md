@@ -16,6 +16,8 @@
   - [Theming](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Theming)
 - **Ledger Live Common**
   - [Introduction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:intro)
+  - [Currency Models](https://github.com/LedgerHQ/ledger-live/wiki/LLC:currency)
+  - [Currency Bridge](https://github.com/LedgerHQ/ledger-live/wiki/LLC:CurrencyBridge)
   - [Account](https://github.com/LedgerHQ/ledger-live/wiki/LLC:account)
   - [Account Bridge](https://github.com/LedgerHQ/ledger-live/wiki/LLC:AccountBridge)
   - [Adding Libcore Bindings](https://github.com/LedgerHQ/ledger-live/wiki/LLC:adding-libcore-bindings)
@@ -25,8 +27,6 @@
   - [Canonical Ways to Investigate Bugs](https://github.com/LedgerHQ/ledger-live/wiki/LLC:canonical-ways-to-investigate-bugs)
   - [Coin Integration Introduction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:ci-intro)
   - [Countervalues](https://github.com/LedgerHQ/ledger-live/wiki/LLC:countervalues)
-  - [Currency Models](https://github.com/LedgerHQ/ledger-live/wiki/LLC:currency)
-  - [Currency Bridge](https://github.com/LedgerHQ/ledger-live/wiki/LLC:CurrencyBridge)
   - [Packages Duplicates](https://github.com/LedgerHQ/ledger-live/wiki/LLC:dedup)
   - [Derivation](https://github.com/LedgerHQ/ledger-live/wiki/LLC:derivation)
   - [Developing with CLI](https://github.com/LedgerHQ/ledger-live/wiki/LLC:dev-with-cli)
