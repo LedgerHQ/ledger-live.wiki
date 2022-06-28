@@ -40,7 +40,9 @@ Adding **changelogs** during this step is also very much encouraged.
 
 ### Prepare Release
 
-When pre-releases have been validated and ready to go to **production** the next step is to trigger the [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare.yml) workflow using the `release` branch as `ref` input.
+When pre-releases have been validated and ready to go to **production** the next step is to trigger either [Prepare Release Mobile](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-mobile.yml) or [Prepare Release Mobile](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-desktop.yml) workflow using the `release` branch as `ref` input.
+
+_We made two different workflow to make sure not to bump both applications at the same time as using changesets automates everything and we needed a way to differentiate_
 
 #### Important for LLD release
 
@@ -50,7 +52,9 @@ This is the last step before the branch gets merged back into `main` and `develo
 
 - The `release` branch is checked out and becomes the active branch
 - Changesets is called to exit the pre-release mode
-- Affected packages versions are bumped
+- Affected packages and versions are bumped
+- Chosen app (either Mobile or Desktop) will be bumped as well
+- Chosen app is tagged
 
 In other words in terms of shell commands:
 
