@@ -14,6 +14,8 @@
   - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLM:DeepLinking)
   - [Theming](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Theming)
+  - [E2E Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLM:End-to-end-testing)
+
 - **Ledger Live Common**
   - [Introduction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:intro)
   - [Currency Models](https://github.com/LedgerHQ/ledger-live/wiki/LLC:currency)
