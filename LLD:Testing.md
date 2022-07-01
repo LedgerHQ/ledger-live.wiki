@@ -45,8 +45,8 @@ It's recommended to install those extensions.
 
 Clone *ledger-live* repository, install and build dependencies.
 ```
-git clone https://github.com/LedgerHQ/ledger-live.git`
-pnpm i --filter="ledger-live-desktop..."`
+git clone https://github.com/LedgerHQ/ledger-live.git
+pnpm i --filter="ledger-live-desktop..." --filter="ledger-live"
 pnpm build:lld:deps
 ```
 
