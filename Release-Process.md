@@ -18,11 +18,13 @@ pnpm changeset pre enter next
 
 _The **prerelease** part of that script is the name of the prerelease **channel**. It can be anything. For a regular release flow, it could be something like **alpha**, **beta**, **pre** or **next**..._
 
-Pushing to this branch will create a prerelease version of all the **affected** packages and publish them to **npm** under the tag `@chosen-prerelease-channel-name` (eg: in this case `@next`) using the [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prerelease.yml) workflow.
+Pushing to this branch will create a prerelease version of all the **affected** packages (the one targeted by a changeset) and publish them to **npm** under the tag `@chosen-prerelease-channel-name` (eg: in this case `@next`) using the [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prerelease.yml) workflow.
 
-It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) (again, using the same channel name) and publish the binaries for all 3 platforms (mac, windows, linux). They will be available for download on our CDN following this convention:
+It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) (again, using the same channel name and only if affected) and publish the binaries for all 3 platforms (mac, windows, linux). They will be available for download on our CDN following this convention:
 
 `http://download.live.ledger.com/{channel}/{os}`
+
+If affected by a changeset [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-mobile) will also be built and pushed to either Apple Testflight or the Google Play Console.
 
 **Notes:**
 
@@ -34,7 +36,7 @@ It will also trigger a build and prerelease of [**Ledger Live Desktop**](https:/
 ### Stabilisation
 
 If any errors or blocking issues for a particular release is found fixes will be pushed directly on the `release` branch.
-Each push will trigger the delivery of pre-release versions and desktop builds if they were **affected.**
+Each push will trigger the delivery of pre-release versions and desktop/mobile builds if they were **affected.**
 
 Adding **changelogs** during this step is also very much encouraged.
 
