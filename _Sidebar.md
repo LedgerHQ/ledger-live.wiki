@@ -53,6 +53,7 @@
 
 - [**Feature Flagging**]()
 - [**Performance Tips**]()
+- [**Manually Test Sentry integration**](Manually-Test-Sentry-integration)
 
 ---
 
