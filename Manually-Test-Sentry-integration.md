@@ -1,5 +1,5 @@
 
-On Sentry, find the "DSN" of the project to target. It looks like this URL: `https://XXX@XXX.ingest.sentry.io/XXX`. This is the value you will set in the environment variable (replace `_your_dsn_` placeholder).
+On Sentry side, you will need a dedicated project to test out the integration so we don't pollute the production project with these. You will find in the settings of the Sentry project what is the associated "DSN" settings. It looks like this URL: `https://XXX@XXX.ingest.sentry.io/XXX`. This is the value you will set in the environment variable (replace `_your_dsn_` placeholder).
 
 # On Desktop
 
