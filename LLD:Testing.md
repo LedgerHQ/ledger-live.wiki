@@ -73,11 +73,11 @@ pnpm desktop build:testing
 
 Run a single test
 ```
-pnpm desktop test:playwright playwright/specs/<testname>.spec.ts
+pnpm desktop test:playwright apps/ledger-live-desktop/tests/specs/<testname>.spec.ts
 ```
 Run all tests in a directory
 ```
-pnpm desktop test:playwright playwright/specs/onboarding/
+pnpm desktop test:playwright apps/ledger-live-desktop/tests/specs/onboarding/
 ```
 Run all the tests
 ```
@@ -209,7 +209,7 @@ test("Onboarding with a new device", ({ page }) => {
 });
 ```
 
-Each `test()` declaration will launch a unique electron/chromium session. To understand how tests are executed, please see .
+Each `test()` declaration will launch a unique electron/chromium session (cf. [Fixtures](https://playwright.dev/docs/api/class-fixtures) and [apps/ledger-live-desktop/tests/fixtures/common.ts](https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-desktop/tests/fixtures/common.ts)).
 
 **Matchers**
 
