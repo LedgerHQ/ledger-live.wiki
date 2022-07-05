@@ -1,1 +1,1 @@
-Official test subject for this guide : Alexandre Magaud
+Official test subject and co-author for this guide : Alexandre Magaud
