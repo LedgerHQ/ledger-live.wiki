@@ -45,6 +45,15 @@
 - [**Assorted tips**](https://github.com/LedgerHQ/ledger-live/wiki/Assorted-tips)
 ---
 
+- **[Onboarding](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding)**
+  - [**For Ledger employees**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Ledger)
+  - [**Linux**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Linux)
+    - [**All**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Linux:All)
+    - [**Live Mobile**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Linux:LLM)
+    - [**Live Desktop**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Linux:LLD)
+
+---
+
 - **Process**
   - [**Changesets**](https://github.com/LedgerHQ/ledger-live/wiki/Changesets)
   - [**Release**](https://github.com/LedgerHQ/ledger-live/wiki/Release-Process)
