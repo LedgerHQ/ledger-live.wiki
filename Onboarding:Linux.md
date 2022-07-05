@@ -1,0 +1,1 @@
+Official test subject for this guide : Alexandre Magaud
