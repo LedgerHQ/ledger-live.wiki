@@ -75,4 +75,7 @@ yarn run test-deep-links
 ```
 
 Then go to the provided link in order to see a test web page.
-For this either redirect the :8000 port on your chrome remote device settings or use the network link provided by the command.
+For this either
+ - redirect the :8000 port on your chrome remote device settings
+ - use `adb reverse tcp:8000 tcp:8000`
+ - use the network link provided by the command.
