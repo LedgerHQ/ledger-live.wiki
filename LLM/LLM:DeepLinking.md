@@ -71,7 +71,7 @@ They all are prefixed by **_ledgerlive://_**
 run
 
 ```
-yarn run test-deep-links
+pnpm mobile test-deep-links
 ```
 
 Then go to the provided link in order to see a test web page.
