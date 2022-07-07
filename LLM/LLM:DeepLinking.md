@@ -54,19 +54,19 @@ They all are prefixed by **_ledgerlive://_**
         - *APP_ID* => the url param app id
         - *?params* => the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
 
-**_Testing on android_** in order to test in debug your link run using [**_adb_**](https://developer.android.com/training/app-links/deep-linking#testing-filters)
+### **_Testing on android_** in order to test in debug your link run using [**_adb_**](https://developer.android.com/training/app-links/deep-linking#testing-filters)
 
 ```
   adb shell am start -W -a android.intent.action.VIEW -d "ledgerlive://{{YOUR_URL}}" com.ledger.live.debug
 ```
 
-**_Testing on ios_** in order to test your link run using xcrun
+### **_Testing on ios_** in order to test your link run using xcrun
 
 ```
   xcrun simctl openurl booted ledgerlive://{{YOUR_URL}}
 ```
 
-**_Testing through browser_**
+### **_Testing through browser_**
 
 run
 
