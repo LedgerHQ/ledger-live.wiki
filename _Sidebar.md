@@ -61,7 +61,7 @@
 ---
 
 - [**Feature Flagging**]()
-- [**Performance Tips**]()
+- [**Performance Tips**](https://github.com/LedgerHQ/ledger-live/wiki/Performance-tips)
 - [**Manually Test Sentry integration**](Manually-Test-Sentry-integration)
 
 ---
