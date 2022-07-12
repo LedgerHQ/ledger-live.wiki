@@ -69,5 +69,6 @@
 - [**Monorepository Migration Guide**](https://github.com/LedgerHQ/ledger-live/wiki/Migrate-from-previous-repositories)
 - [**Issues, Workaround and Tricks**](https://github.com/LedgerHQ/ledger-live/wiki/Issues,-Workarounds-and-Tricks)
 - [**Common CI Troubleshooting**](https://github.com/LedgerHQ/ledger-live/wiki/Common-CI-Troubleshooting)
+- [**Create staging builds using the CI**](https://github.com/LedgerHQ/ledger-live/wiki/Create-staging-builds-using-CI)
 
 <br/>
