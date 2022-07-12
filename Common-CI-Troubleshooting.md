@@ -7,7 +7,7 @@ This might happen sometimes, it is usually not related to our runners, nor is it
 
 ### Possible solution
 
-Temporarily deactive the pnpm cache in `node-setup` action (which is a pain because it's present on almost all workflows). It might also be present in `./tools/actions/composites/**`.
+Temporarily deactivate the pnpm cache in `node-setup` action (which is a pain because it's present on almost all workflows). It might also be present in `./tools/actions/composites/**`.
 
 From:
 ```yml
