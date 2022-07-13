@@ -122,7 +122,7 @@ pnpm changeset pre exit
 pnpm changeset version
 ```
 
-The changes are now committed and merged to both `main` and `develop`. From there, we can then use the [Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release.yml) to create and publish new releases.
+The changes are now committed and merged to both `main` and `develop`. From there, we can then use the [Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-final.yml) to create and publish new releases.
 
 # Pre-releasing
 
