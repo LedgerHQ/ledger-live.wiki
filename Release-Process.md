@@ -171,5 +171,5 @@ Every night, the cron will perform all the necessary steps to publish libraries 
 
 ### Downloads
 
-**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/nightly/{os}`.   
+**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/latest/{os}`.   
 **Ledger Live Mobile** will be pushed to their respective stores.
