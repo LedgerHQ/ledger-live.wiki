@@ -1,3 +1,5 @@
+**Note: at the moment, this way of creating builds only works on branches that belong to the LedgerHQ organization, i.e it can’t be used for external contributions.**
+
 1. Note down the name of the branch for which you want to create builds, e.g from a PR:
 
 [[/images/Create-staging-builds-using-CI-1.png|]]
