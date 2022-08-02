@@ -7,7 +7,7 @@ If you are modifying a another package while working on LLM or LLD you can get o
 
 You'll need to install globally [ios-deploy](https://github.com/ios-control/ios-deploy)
 ```
-sudo npm uninstall -g ios-deploy
+sudo npm install -g ios-deploy
 // or
 brew install ios-deploy
 ```
