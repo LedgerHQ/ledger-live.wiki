@@ -3,7 +3,7 @@
 ## Automatic refresh of packages while working on LLM and LLD
 If you are modifying a another package while working on LLM or LLD you can get on the fly updates it you run `pnpm --filter="@ledgerhq/hw-transport" run watch` where `@ledgerhq/hw-transport` is the package you are modifying. In some cases such as modifying `live-common` you may be advised to run this command _before_ starting the application or it will go nuts and break everything.
 
-## Build and run LLM on iOS from the terminal without XCode on macOS
+## Build and run LLM on iOS from the terminal without opening XCode on macOS
 
 You'll need to install globally [ios-deploy](https://github.com/ios-control/ios-deploy)
 ```
