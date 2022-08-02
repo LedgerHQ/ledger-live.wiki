@@ -23,7 +23,7 @@ cd apps/ledger-live-mobile
 npx react-native run-ios --device -- configuration Debug
 ```
 
-The `--device` option means take the first USB connected device. You can also directly set which device to install the app to by doing:
+The `--device` option means "take the first USB connected iOS device". You can also directly set which device to install the app to by doing:
 ```
 pnpm mobile ios --device "Alex's iPhone" -- configuration Debug
 ```
