@@ -2,3 +2,33 @@
 
 ## Automatic refresh of packages while working on LLM and LLD
 If you are modifying a another package while working on LLM or LLD you can get on the fly updates it you run `pnpm --filter="@ledgerhq/hw-transport" run watch` where `@ledgerhq/hw-transport` is the package you are modifying. In some cases such as modifying `live-common` you may be advised to run this command _before_ starting the application or it will go nuts and break everything.
+
+## Build and run LLM on iOS from the terminal without XCode on macOS
+
+You'll need to install globally [ios-deploy](https://github.com/ios-control/ios-deploy)
+```
+sudo npm uninstall -g ios-deploy
+// or
+brew install ios-deploy
+```
+
+Then from the root of the monorepo, run (with a metro server already running):
+```
+pnpm mobile ios --device -- configuration Debug
+```
+
+This is an alias to actually:
+```
+cd apps/ledger-live-mobile
+npx react-native run-ios --device -- configuration Debug
+```
+
+The `--device` option means take the first USB connected device. You can also directly set which device to install the app to by doing:
+```
+pnpm mobile ios --device "Alex's iPhone" -- configuration Debug
+```
+
+You can list, on macOS, all available real and simulated iOS devices by running:
+```
+xcrun xctrace list devices
+```
