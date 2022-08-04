@@ -42,6 +42,11 @@ On the last step, you will need to enter a **summary** for our change. If possib
 
 This will allow us to have a better understanding of what has been done and what has been merged in our code base.
 
+**Note: When a PR modifies multiple apps at the same time (LLD & LLM), multiple changeset files are needed.**
+
+_As an example if we change `ledger-live-desktop`, `ledger-live-mobile`, `ledgerjs` and `ledger-live-common`.  
+We would need to **create 3 changesets**, 1 for `ledger-live-desktop`, 1 for `ledger-live-mobile`, and 1 for `ledgerjs` and `ledger-live-common`_
+
 **Note: When a PR does not contain any **changeset**, a custom github action will comment on the PR to ensure that this is not an oversight.**
 
 > <img width="939" alt="CleanShot 2022-04-28 at 16 30 54@2x" src="https://user-images.githubusercontent.com/671786/165776150-a309f220-13bb-40e9-b08a-e3928fc820dc.png">
