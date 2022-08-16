@@ -42,3 +42,8 @@ import Button from "./Button";
 `TrackScreen` tracks mount events on a page with a formatted category (section of the app) and screen name.
 
 `Button` helps track click/press events with event and eventProperties props.
+
+In order to debug locally the events that are being sent to Segment add this to your local dot-env file:
+  ```
+  ANALYTICS_CONSOLE=1
+  ```
