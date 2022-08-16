@@ -39,6 +39,6 @@ import Button from "./Button";
 
 `Track` helps track events that can be linked to a component lifecycle.
 
-`TracScreen` tracks mount events on a page with a formatted category (section of the app) and screen name.
+`TrackScreen` tracks mount events on a page with a formatted category (section of the app) and screen name.
 
 `Button` helps track click/press events with event and eventProperties props.
