@@ -1,8 +1,8 @@
 ### Analytics
 
-We use a lightweight opt-out analytics layer composed of different api and sdk.
+We use a lightweight opt-out analytics layer composed of different APIs and SDKs.
 
-These tools are targetted towards internal contributors only or with
+These tools are targeted towards internal contributors only or with
 
 - **_Adjust integration_** 🠒 Installs data analytics
 
