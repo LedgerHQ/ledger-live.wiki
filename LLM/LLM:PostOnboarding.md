@@ -8,7 +8,7 @@ It will display a list of optional actions to be completed by the users.
 
 The list of actions can differ for each device. **This guide's main purpose is to help you implement a new action for one or several device models.**
 
-![post onboarding hub](../images/Post-onboarding-hub.png)
+![postonboardinghub](../images/Post-onboarding-hub.png)
 
 
 ### Specificities:
@@ -28,7 +28,7 @@ In `libs/ledger-live-common/src/postOnboarding/types.ts`:
 
 Add the id of the new post onboarding action to the enum [`PostOnboardingActionId`](https://github.com/LedgerHQ/ledger-live/blob/develop/libs/ledgerjs/packages/types-live/README.md#postonboardingactionid):
 
-```typescript
+```diff typescript
 export enum PostOnboardingActionId {
   /* ... */
 +  myPostOnboardingAction = "myPostOnboardingAction",
@@ -68,7 +68,7 @@ const myPostOnboardingAction: PostOnboardingAction = {
 
 In `apps/ledger-live-mobile/src/logic/postOnboarding/index.tsx`:
 
-```typescript
+```diff
 /**
  * Mock of post onboarding actions for DeviceModelId.nanoFTS
  */
@@ -82,7 +82,7 @@ const ftsPostOnboardingActionsMock: PostOnboardingAction[] = [
 
 In `apps/ledger-live-mobile/src/logic/postOnboarding/index.tsx`:
 
-```typescript
+```diff
 /**
  * Returns the list of post onboarding actions for a given device.
  */
