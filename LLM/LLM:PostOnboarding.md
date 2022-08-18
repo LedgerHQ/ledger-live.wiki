@@ -8,7 +8,7 @@ It will display a list of optional actions to be completed by the users.
 
 The list of actions can differ for each device. **This guide's main purpose is to help you implement a new action for one or several device models.**
 
-![postonboardinghub](../images/Post-onboarding-hub.png)
+[[/images/Post-onboarding-hub.png|]]
 
 
 ### Specificities:
