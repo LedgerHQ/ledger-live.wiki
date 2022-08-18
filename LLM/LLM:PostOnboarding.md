@@ -22,7 +22,7 @@ The post onboarding will be automatically triggered when setting up a new device
 
 ## Steps
 
-### 1. Adding a new `PostOnboardingActionId`
+### 1. Creating a new `PostOnboardingActionId`
 
 In `libs/ledger-live-common/src/postOnboarding/types.ts`:
 
@@ -35,7 +35,7 @@ export enum PostOnboardingActionId {
 }
 ```
 
-### 2. Creating the `PostOnboardingAction`
+### 2. Creating a `PostOnboardingAction`
 
 In `apps/ledger-live-mobile/src/logic/postOnboarding/index.tsx`:
 
