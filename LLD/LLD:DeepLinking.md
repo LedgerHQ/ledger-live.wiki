@@ -10,6 +10,14 @@ Currently, Ledger Live will open with this scheme:
 
 _Every route is preceded by the protocol \*\*\_ledgerlive://_\*\*\_
 
+Some routes allow you to use query params to pass additional context.
+
+⚠️ You **should not** use anchor tag inside your deeplink ⚠️ 
+
+This is especially true for discover / platform related deeplinks (cf. **_discover_** entries bellow)
+ 
+Keep in mind that everything after an anchor tag is client side (in this case Ledger Live) and will then not be forwarded to the platform app (even query params). Have a look at [this](https://stackoverflow.com/questions/12682952/proper-url-forming-with-a-query-string-and-an-anchor-hashtag) resource for more context.
+
 - **_portfolio_** 🠒 Portfolio page (default landing)
 
   `ledgerlive://` _or_ `ledgerlive://portfolio`
