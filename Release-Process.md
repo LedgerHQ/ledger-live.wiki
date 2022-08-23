@@ -114,7 +114,7 @@ After that, you can do the same for `main`. And finally push first `develop` and
 
 It’s normal to have pre-release versions (aka bumped with suffix `next` versions) on all packages and apps when pre-releasing.
 
-But during the “prepare release” process, when merging `release` on `develop` and `main`, checks all the updated apps and libs `package.json` and:
+But during the “prepare release” process, when merging `release` on `develop` and `main`, check all the updated apps and libs `package.json` and:
 - make sure there is **no suffix next versions** (keeping the bumped version number for packages and the currently released app) while merging
 - force 🔨 the **develop version** (un-bumped version) for the **app not currently being released**. For ex: if LLM was bumped to `3.7-next.2` during the release of LLD, while it's last released version is `3.6` (still the case in the `develop` package.json of LLM), put the LLM version back to `3.6` while merging `release` into `develop` and `main`
 
