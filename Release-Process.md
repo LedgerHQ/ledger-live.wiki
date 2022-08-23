@@ -130,7 +130,6 @@ pnpm i
 If you have an error with 📎 CocoaPods lockfile `Podfile.lock`, fix it by running:
 ```Bash
 pnpm mobile pod
-pnpm i
 ```
 
 Then just stage the lock and yaml files.
