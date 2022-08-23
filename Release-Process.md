@@ -46,11 +46,33 @@ When pre-releases have been validated and ready to go to **production** the next
 
 _We made two different workflow to make sure not to bump both applications at the same time as using changesets automates everything and we needed a way to differentiate_
 
-#### Important for LLD release
+#### 👋 Before triggering the "prepare release" actions
+
+Some checks are necessary.
+
+##### Check all the changesets files
+
+Check for any changeset with double mobile and desktop in them
+
+If there are changeset with both mobile and desktop in the same changeset file, for each bad changeset file:  
+-   manually create a new changeset file, and write in it + delete from the former file either the  `ledger-live-desktop` line or the `live-mobile` line
+-   add this new changeset file into the array `changesets` of `.changeset/pre.json`
+
+After all the bad changeset files are fixed:  
+
+-   commit and push to `release`
+
+##### 🚨 A hotfix targeting `main` happened while the current `release` branch was alive
+
+Make sure that the hotfix code/commites exist on the `release` branch. To do that:
+
+Check for any hotfix that happened, resurect the `hotfix` branch, rebase on `release` and create a PR targetting `hotfix` to `release`. Finally merge.
+
+##### 🫵 Important for LLD release
 
 This is the last step before the branch gets merged back into `main` and `develop`. Before doing this, make sure the `RELEASE_NOTES.md` have been updated with the latest notes provided by the PO/Delivery Managers.
 
-**Again, here is what happens under the hood:**
+#### 🧑‍🎓 Here is what happens under the hood when triggering the "Prepare Release" action
 
 - The `release` branch is checked out and becomes the active branch
 - Changesets is called to exit the pre-release mode
@@ -68,6 +90,50 @@ pnpm changeset version
 - Once this is done the changes are committed to the `release` branch
 - `release` is merged into `main` and `develop`
 - Changes are persisted and pushed to the git repository
+
+#### Dealing with conflicts while merging `release` on `develop` or `main`
+
+##### 🧑‍💻 Manual process
+
+As you can see [here for the "prepare release LLD"](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prepare-desktop.yml) or [here for the "prepare release LLM"](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prepare-mobile.yml), the `release` branch is merged on `develop` and then `main`.
+
+If the github action fails during one of those merge, you will need to do it manually: (for `develop`)
+```Bash
+git checkout release && git pull
+
+git checkout develop && git pull
+
+git merge release
+```
+
+And then you will have to manually deal with all the conflicts.
+
+After that, you can do the same for `main`. And finally push first `develop` and then `main``
+
+##### 🕵️ Checks while dealing with pre-release and release versions
+
+It’s normal to have pre-release versions (aka bumped with suffix `next` versions) on all packages and apps when pre-releasing.
+
+But during the “prepare release” process, when merging `release` on `develop` and `main`, checks all the updated apps and libs `package.json` and:
+- make sure there is **no suffix next versions** (keeping the bumped version number for packages and the currently released app) while merging
+- force 🔨 the **develop version** (un-bumped version) for the **app not currently being released**. For ex: if LLM was bumped to `3.7-next.2` during the release of LLD, while it's last released version is `3.6` (still the case in the `develop` package.json of LLM), put the LLM version back to `3.6` while merging `release` into `develop` and `main`
+
+##### 📖 Dealing with `pnpm-lock.yaml` conflicts
+
+After resolving all the other conflicts, you can try to solve the `pnpm-lock.yaml` conflicts. Run:
+
+```Bash
+pnpm clean
+pnpm i
+```
+
+If you have an error with 📎 CocoaPods lockfile `Podfile.lock`, fix it by running:
+```Bash
+pnpm mobile pod
+pnpm i
+```
+
+Then just stage the lock and yaml files.
 
 ### Release
 
