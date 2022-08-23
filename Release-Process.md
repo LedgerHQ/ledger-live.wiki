@@ -108,7 +108,7 @@ git merge release
 
 And then you will have to manually deal with all the conflicts.
 
-After that, you can do the same for `main`. And finally push first `develop` and then `main``
+After that, you can do the same for `main`. And finally push first `develop` and then `main`
 
 ##### 🕵️ Checks while dealing with pre-release and release versions
 
