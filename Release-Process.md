@@ -50,7 +50,7 @@ _We made two different workflow to make sure not to bump both applications at th
 
 Some checks are necessary.
 
-##### Check all the changesets files
+##### 🗂 Check all the changesets files
 
 Check for any changeset with double mobile and desktop in them
 
