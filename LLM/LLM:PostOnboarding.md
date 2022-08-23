@@ -70,12 +70,15 @@ In `apps/ledger-live-mobile/src/logic/postOnboarding/index.tsx`:
 
 ```diff
 /**
- * Mock of post onboarding actions for DeviceModelId.nanoFTS
+ * All implemented post onboarding actions.
  */
-const ftsPostOnboardingActionsMock: PostOnboardingAction[] = [
-  /* ... */
-+  myPostOnboardingAction,
-];
+const postOnboardingActions: Record<
+  PostOnboardingActionId,
+  PostOnboardingAction
+> = {
+  /*...*/
++ myPostOnboardingAction,  
+};
 ```
 
 ### 4. Adding this action for each device model.
@@ -108,7 +111,7 @@ export function getPostOnboardingActionsForDevice(
 
 ### Useful hooks
 
-`apps/ledger-live-mobile/src/logic/postOnboarding/hooks.tsx`
+`libs/ledger-live-common/src/postOnboarding/hooks.tsx`
 
 This file exports some hooks that you will need to use in order to fully implement your new post onboarding action:
 
