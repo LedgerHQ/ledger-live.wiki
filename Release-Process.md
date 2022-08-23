@@ -91,7 +91,7 @@ pnpm changeset version
 - `release` is merged into `main` and `develop`
 - Changes are persisted and pushed to the git repository
 
-#### Dealing with conflicts while merging `release` on `develop` or `main`
+#### 😅 Dealing with conflicts while merging `release` on `develop` or `main`
 
 ##### 🧑‍💻 Manual process
 
