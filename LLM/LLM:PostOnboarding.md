@@ -31,7 +31,7 @@ Add the id of the new post onboarding action to the enum [`PostOnboardingActionI
 ```diff typescript
 export enum PostOnboardingActionId {
   /* ... */
-+  myPostOnboardingAction = "myPostOnboardingAction",
++ myPostOnboardingAction = "myPostOnboardingAction",
 }
 ```
 
@@ -96,13 +96,13 @@ export function getPostOnboardingActionsForDevice(
   switch (deviceModelId) {
     case DeviceModelId.nanoS:
       /** Set here the list of actions for the post onboarding of the Nano S */
-+      return [myPostOnboardingAction];
++     return [myPostOnboardingAction];
     case DeviceModelId.nanoSP:
       /** Set here the list of actions for the post onboarding of the Nano SP */
-+      return [myPostOnboardingAction];
++     return [myPostOnboardingAction];
     case DeviceModelId.nanoX:
       /** Set here the list of actions for the post onboarding of the Nano X */
-+      return [myPostOnboardingAction];
++     return [myPostOnboardingAction];
     default:
       return [];
   }
