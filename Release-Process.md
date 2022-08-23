@@ -50,9 +50,13 @@ _We made two different workflow to make sure not to bump both applications at th
 
 Some checks are necessary.
 
+##### 🇧🇷🇪🇸🇫🇷🇺🇸🇩🇪🇬🇧 Check that the latest translations have been merged into `release`
+
+Follow [Translation Generate translations from Smartling](https://github.com/LedgerHQ/ledger-live-build/wiki/Translation---Generate-translations-from-Smartling) to generate a PR from Smarling targeting `release`. And merge it
+
 ##### 🗂 Check all the changesets files
 
-Check for any changeset with double mobile and desktop in them
+Check for any changeset with both mobile and desktop in them.
 
 If there are changeset with both mobile and desktop in the same changeset file, for each bad changeset file:  
 -   manually create a new changeset file, and write in it + delete from the former file either the  `ledger-live-desktop` line or the `live-mobile` line
