@@ -111,9 +111,7 @@ export function getPostOnboardingActionsForDevice(
 
 ### Useful hooks
 
-`libs/ledger-live-common/src/postOnboarding/hooks.tsx`
-
-This file exports some hooks that you will need to use in order to fully implement your new post onboarding action:
+In `libs/ledger-live-common/src/postOnboarding/hooks`
 
 - **`useSetActionCompletedCallback`: it's crucial that you use this one as there is no other way to mark a post onboarding action as "completed".** 
 
@@ -125,7 +123,6 @@ This file exports some hooks that you will need to use in order to fully impleme
 export function useSetActionCompletedCallback() {/*...*/}
 ```
 
-
 - `useNavigateToPostOnboardingHubCallback`: use this if you need to integrate navigation to the post onboarding hub in your flow.
 
 ```typescript
@@ -136,6 +133,5 @@ export function useSetActionCompletedCallback() {/*...*/}
  */
 export function useNavigateToPostOnboardingHubCallback() {/*...*/}
 ```
-
 
 
