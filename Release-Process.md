@@ -172,8 +172,8 @@ pnpm changeset publish
 
 # Hotfix
 
-If we need to patch something already in production, we have prepared a hotfix flow.
-Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create-hotfix.yml) action.
+If we need to patch something already in production, we have prepared a hotfix flow.  
+Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create-hotfix.yml) action.  
 You need to select the app you want to release, either `LLD` or `LLM`.
 
 **Here is what happens under the hood:**
