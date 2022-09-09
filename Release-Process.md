@@ -191,7 +191,8 @@ pnpm changeset pre enter hotfix
 From there, pushing to this branch will create a pre-release version of the affected apps and libs under the `hotfix` pre-release channel.
 
 > Don't forget about changelogs !
-> Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
+
+Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
 
 **Here is what the CI does:**
 
