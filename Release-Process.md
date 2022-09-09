@@ -4,11 +4,14 @@
 
 ### Create Release
 
-Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create.yml) workflow is the first thing that needs to be run.
+Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create.yml) workflow is the first thing that needs to be run.  
+You need to select the app you want to release, either `LLD` or `LLM`.
 
 **Here is what happens under the hood:**
 
 First a new branch called `release` is created from the `develop` head.
+
+The `.changetset/config.json` is updated to ignore the correct app depending on the chosen app to release (avoiding non wanted builds of LLD or LLM).
 
 Then **changesets** is used to enter a pre-release stage:
 
@@ -28,7 +31,7 @@ If affected by a changeset [**Ledger Live Mobile**](https://github.com/LedgerHQ/
 
 **Notes:**
 
-- On a production release,**channel** will set to **latest**, otherwise it will be equal to the name of the channel
+- On a production release,**channel** will be set to **latest**, otherwise it will be equal to the name of the channel
 - The **os** can be one of **mac** | **win** | **linux**
 - Those builds will be auto-updatable as long as they have the same prerelease channel name
 - The [Prerelease](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prerelease.yml) workflow is used as well to create different pre-release channels. Refer to Pre Release documentation for more informations
@@ -42,9 +45,7 @@ Adding **changelogs** during this step is also very much encouraged.
 
 ### Prepare Release
 
-When pre-releases have been validated and ready to go to **production** the next step is to trigger either [Prepare Release Mobile](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-mobile.yml) or [Prepare Release Desktop](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-desktop.yml) workflow using the `release` branch as `ref` input.
-
-_We made two different workflow to make sure not to bump both applications at the same time as using changesets automates everything and we needed a way to differentiate_
+When pre-releases have been validated and ready to go to **production** the next step is to trigger [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare.yml) workflow using the `release` branch as `ref` input.
 
 #### 👋 Before triggering the "prepare release" actions
 
@@ -58,13 +59,14 @@ Follow [Translation Generate translations from Smartling](https://github.com/Led
 
 Check for any changeset with both mobile and desktop in them.
 
-If there are changeset with both mobile and desktop in the same changeset file, for each bad changeset file:  
--   manually create a new changeset file, and write in it + delete from the former file either the  `ledger-live-desktop` line or the `live-mobile` line
--   add this new changeset file into the array `changesets` of `.changeset/pre.json`
+If there are changeset with both mobile and desktop in the same changeset file, for each bad changeset file:
 
-After all the bad changeset files are fixed:  
+- manually create a new changeset file, and write in it + delete from the former file either the `ledger-live-desktop` line or the `live-mobile` line
+- add this new changeset file into the array `changesets` of `.changeset/pre.json`
 
--   commit and push to `release`
+After all the bad changeset files are fixed:
+
+- commit and push to `release`
 
 ##### 🚨 A hotfix targeting `main` happened while the current `release` branch was alive
 
@@ -99,9 +101,10 @@ pnpm changeset version
 
 ##### 🧑‍💻 Manual process
 
-As you can see [here for the "prepare release LLD"](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prepare-desktop.yml) or [here for the "prepare release LLM"](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prepare-mobile.yml), the `release` branch is merged on `develop` and then `main`.
+As you can see [here for the "prepare release"](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prepare.yml), the `release` branch is merged on `develop` and then `main`.
 
 If the github action fails during one of those merge, you will need to do it manually: (for `develop`)
+
 ```Bash
 git checkout release && git pull
 
@@ -119,6 +122,7 @@ After that, you can do the same for `main`. And finally push first `develop` and
 It’s normal to have pre-release versions (aka bumped with suffix `next` versions) on all packages and apps when pre-releasing.
 
 But during the “prepare release” process, when merging `release` on `develop` and `main`, check all the updated apps and libs `package.json` and:
+
 - make sure there is **no suffix next versions** (keeping the bumped version number for packages and the currently released app) while merging
 - force 🔨 the **develop version** (un-bumped version) for the **app not currently being released**. For ex: if LLM was bumped to `3.7-next.2` during the release of LLD, while it's last released version is `3.6` (still the case in the `develop` package.json of LLM), put the LLM version back to `3.6` while merging `release` into `develop` and `main`
 
@@ -132,6 +136,7 @@ pnpm i
 ```
 
 If you have an error with 📎 CocoaPods lockfile `Podfile.lock`, fix it by running:
+
 ```Bash
 pnpm mobile pod
 ```
@@ -167,12 +172,15 @@ pnpm changeset publish
 
 # Hotfix
 
-If we need to patch something already in production, we have prepared a hotfix flow. 
+If we need to patch something already in production, we have prepared a hotfix flow.
 Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create-hotfix.yml) action.
+You need to select the app you want to release, either `LLD` or `LLM`.
 
 **Here is what happens under the hood:**
 
 First a new branch called `hotfix` is created from the `main` head.
+
+The `.changetset/config.json` is updated to ignore the correct app depending on the chosen app to release (avoiding non wanted builds of LLD or LLM).
 
 Then **changesets** is used to enter a pre-release stage:
 
@@ -181,8 +189,9 @@ pnpm changeset pre enter hotfix
 ```
 
 From there, pushing to this branch will create a pre-release version of the affected apps and libs under the `hotfix` pre-release channel.
+
 > Don't forget about changelogs !
-Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
+> Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
 
 **Here is what the CI does:**
 
@@ -240,5 +249,5 @@ Every night, the cron will perform all the necessary steps to publish libraries 
 
 ### Downloads
 
-**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/latest/{os}`.   
+**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/latest/{os}`.  
 **Ledger Live Mobile** will be pushed to their respective stores.
