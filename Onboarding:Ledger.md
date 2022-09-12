@@ -23,3 +23,6 @@ You will probably need to be added to your team ( https://github.com/orgs/Ledger
 - Generate and link SSH key to your Github account using this nice guide : https://jdblischak.github.io/2014-09-18-chicago/novice/git/05-sshkeys.html
 - On the same page where you added the newly created SSH key, on the information card of the key you should see a "Configure SSO" button. Click on the button and follow the process.
 - Generate and link a GPG key to your Github account and Git using this nice guide : https://gist.github.com/ankurk91/c4f0e23d76ef868b139f3c28bde057fc
+Note: if you encounter this error when you commit `error: gpg failed to sign the data fatal: failed to write commit object`
+
+Add `export GPG_TTY=$(tty)` to your .zshrc or .bashrc
