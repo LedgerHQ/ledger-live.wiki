@@ -109,18 +109,29 @@ export function getPostOnboardingActionsForDevice(
 }
 ```
 
-### Useful hooks
+### Useful hooks/actions
 
-In `libs/ledger-live-common/src/postOnboarding/hooks`
+In `libs/ledger-live-common/src/postOnboarding/actions`
 
-- **`useSetActionCompletedCallback`: it's crucial that you use this one as there is no other way to mark a post onboarding action as "completed".** 
+- **`setPostOnboardingActionCompleted`: it's crucial that you use this action as there is no other way to mark a post onboarding action as "completed".** 
 
+Example:
 ```typescript
-/**
- * @returns a function to signal the completion of an action of the post
- * onboarding.
- */
-export function useSetActionCompletedCallback() {/*...*/}
+import { useDispatch } from "react-redux";
+import { setPostOnboardingActionCompleted } from "@ledgerhq/live-common/postOnboarding/actions";
+
+const MyComponent() = () => {
+  const { id } = params;
+  const dispatch = useDispatch();
+  const navigateToHub = useNavigateToPostOnboardingHubCallback();
+  const action = getPostOnboardingAction(id);
+
+  const completeAction = useCallback(
+    () => dispatch(setPostOnboardingActionCompleted({ actionId: id })),
+    [dispatch, id],
+  );
+  /** ... */
+}
 ```
 
 - `useNavigateToPostOnboardingHubCallback`: use this if you need to integrate navigation to the post onboarding hub in your flow.
