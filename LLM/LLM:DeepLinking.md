@@ -1,5 +1,9 @@
 ### Deep Linking 🔗
 
+[Full documentation is available here](https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-mobile/docs/linking.md)
+***
+
+
 Several URI schemes are available for deep linking from external sources
 They all are prefixed by **_ledgerlive://_**
 
@@ -40,6 +44,12 @@ Keep in mind that everything after an anchor tag is client side (in this case Le
   `ledgerlive://buy` will redirect to buy page
 
   `ledgerlive://buy/bitcoin` will redirect to buy page with bitcoin accounts search prefilled
+
+- **_sell/:currency_** 🠒 Sell Crypto Flow
+
+  `ledgerlive://sell` will redirect to sell page
+
+  `ledgerlive://sell/bitcoin` will redirect to sell page with bitcoin accounts search prefilled
 
 - **_manager_** 🠒 Manager page
 
