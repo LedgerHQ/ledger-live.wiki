@@ -53,6 +53,7 @@ Why do we need to do that:
 
 Basically the changesets are used to bump versions of the published apps and packages.
 If the same changeset bump LLD and LLM, when doing the release process, we might inadvertently bump an application version (for example LLD) when we are doing the deployment of LLM for example. Resulting in a versioning chaos and potentially bypassing one version when we later do the release of the other app (LLM in this little example)
+
 ---
 
 **Note: When a PR does not contain any **changeset**, a custom github action will comment on the PR to ensure that this is not an oversight.**
