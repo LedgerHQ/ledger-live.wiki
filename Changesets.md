@@ -42,10 +42,18 @@ On the last step, you will need to enter a **summary** for our change. If possib
 
 This will allow us to have a better understanding of what has been done and what has been merged in our code base.
 
+---
+
 **Note: When a PR modifies multiple apps at the same time (LLD & LLM), multiple changeset files are needed.**
 
 _As an example if we change `ledger-live-desktop`, `ledger-live-mobile`, `ledgerjs` and `ledger-live-common`.  
 We would need to **create 3 changesets**, 1 for `ledger-live-desktop`, 1 for `ledger-live-mobile`, and 1 for `ledgerjs` and `ledger-live-common`_
+
+Why do we need to do that:
+
+Basically the changesets are used to bump versions of the published apps and packages.
+If the same changeset bump LLD and LLM, when doing the release process, we might inadvertently bump an application version (for example LLD) when we are doing the deployment of LLM for example. Resulting in a versioning chaos and potentially bypassing one version when we later do the release of the other app (LLM in this little example)
+---
 
 **Note: When a PR does not contain any **changeset**, a custom github action will comment on the PR to ensure that this is not an oversight.**
 
