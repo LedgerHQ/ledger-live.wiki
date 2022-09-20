@@ -248,6 +248,12 @@ const dogecoinSpec: AppSpec<*> = {
 
 Source code: https://github.com/LedgerHQ/ledger-live-internal-tests/tree/master/speculos-bot/src/engine
 
+![2](https://user-images.githubusercontent.com/211411/191248266-8b50d06f-1f1e-4dc7-8a8d-1c75d79bba06.png)
+
+![3](https://user-images.githubusercontent.com/211411/191248275-23cc6b8c-e293-4fea-b999-78a72dcc8a55.png)
+
+![Untitled-2021-05-24-1611](https://user-images.githubusercontent.com/211411/191263250-141d023c-c019-4139-b1db-5b2988eecca6.png)
+
 ## Glossary
 
 ### Spec
