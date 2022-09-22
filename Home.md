@@ -1,3 +1,5 @@
+![ledger-logo-long](https://user-images.githubusercontent.com/4631227/191834116-59cf590e-25cc-4956-ae5c-812ea464f324.png)
+<!-- Dont remove this image, its used on README files -->
 ## `ledger-live` wiki
 
 This wiki contains advanced documentation and guides organised by project.
