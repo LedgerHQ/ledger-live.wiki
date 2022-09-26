@@ -278,7 +278,7 @@ test("Onboarding new device", async ({ page }) => {
 
 Once tests are written, if you made screenshot comparisons, you will need to generate a new dataset of screenshots.
 ```
-pnpm desktop test:playwright:update-snapshots  app/ledger-live-desktop/tests/specs/onboarding/new-device.spec.ts
+pnpm desktop test:playwright:update-snapshots  apps/ledger-live-desktop/tests/specs/onboarding/new-device.spec.ts
 ```
 
 ### Step 5 - Run test
@@ -288,7 +288,7 @@ pnpm desktop test:playwright:update-snapshots  app/ledger-live-desktop/tests/spe
 Run it at least 3 times to be sure it's not flaky.
 
 ```
-pnpm desktop test:playwright app/ledger-live-desktop/tests/specs/onboarding/new-device.spec.ts
+pnpm desktop test:playwright apps/ledger-live-desktop/tests/specs/onboarding/new-device.spec.ts
 ```
 
 > :information_source: If you get into troubles, please read [this](https://playwright.dev/docs/test-assertions#page-assertions-to-have-screenshot-1) and [this](https://playwright.dev/docs/test-assertions#locator-assertions-to-have-screenshot-1).
