@@ -27,7 +27,7 @@
   - [Adding Libcore Bindings](https://github.com/LedgerHQ/ledger-live/wiki/LLC:adding-libcore-bindings)
   - [apps](https://github.com/LedgerHQ/ledger-live/wiki/LLC:apps)
   - [appsCheckAllAppVersions](https://github.com/LedgerHQ/ledger-live/wiki/LLC:appsCheckAllAppVersions)
-  - [Bots](https://github.com/LedgerHQ/ledger-live/wiki/LLC:bot)
+  - [ledger-live bot](https://github.com/LedgerHQ/ledger-live/wiki/LLC:bot)
   - [Canonical Ways to Investigate Bugs](https://github.com/LedgerHQ/ledger-live/wiki/LLC:canonical-ways-to-investigate-bugs)
   - [Coin Integration Introduction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:ci-intro)
   - [Countervalues](https://github.com/LedgerHQ/ledger-live/wiki/LLC:countervalues)
