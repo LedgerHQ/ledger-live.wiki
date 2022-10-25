@@ -17,7 +17,7 @@
   - [Post Onboarding](https://github.com/LedgerHQ/ledger-live/wiki/LLM:PostOnboarding)
   - [Theming](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Theming)
   - [E2E Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLM:End-to-end-testing)
-
+  - [Typescript](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Typescript)
 - **Ledger Live Common**
   - [Introduction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:intro)
   - [Currency Models](https://github.com/LedgerHQ/ledger-live/wiki/LLC:currency)
