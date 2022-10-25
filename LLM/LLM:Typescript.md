@@ -29,7 +29,7 @@ export type MyNavigator = {
 
 >💡 **Tip**: Having  `undefined` params - or as a type union - allows to navigate to a screen or navigator without the need to pass a second argument to the call: `navigate(ScreenName.…)` instead of `navigate(ScreenName.…, {})`.
 
-We use enums declared instead of strings to declare navigator and screen names. They are declared in the [`src/const/navigation.ts`](https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-mobile/src/const/navigation.ts) file.
+We use enums instead of strings to declare navigator and screen names. They are declared in the [`src/const/navigation.ts`](https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-mobile/src/const/navigation.ts) file.
 
 _It seems to be obvious but as a reminder always use `ScreenName` for screens and `NavigatorName` for navigators._
 
