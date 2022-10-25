@@ -94,12 +94,14 @@ const route = useRoute<StackNavigatorRoute<BaseNavigatorStackParamList>>();
 
 Typing redux related code is split in two categories: states, actions, and reducers
 
-### Typing the State
+### `State`
 
 State defined the shape that the reducers will accept and need to return, as well as type the initial state of each reducer.
 All of these are defined in `src/reducers/types.ts`. 
 
-```ts types.ts
+```ts
+// src/reducers/types.ts
+
 // === NAME OF STATE ===
 export type MyState = {
   accounts: Account[];
@@ -112,12 +114,14 @@ export type MyState = {
 Actions are pretty straight forward to type, you can use the helpers provided by `react-redux` to do that.
 In the end, an action is just a object with a `type` and eventually a `payload` key.
 
-#### Payloads and Action Types
+#### `Payloads` and `Action Types`
 
 Usually payload are defined at the root of the `actions/` folder, in the `types.ts` file. 
 In this file we define both the action types (as enum) and the different payloads.
 
 ```ts
+// src/actions/types.ts
+
 import type { Action } from "redux-actions";
 import type { SomeExampleType } from "your-libraries";
 import type { MyState } from "../reuducers/types.ts";
@@ -138,11 +142,13 @@ export type MyStatePayload =
   | MyStateSetActivePayload;
 ```
 
-#### Actions
+#### `Actions`
 
 To type actions, we will use the `Action` type helper and `createAction` from `redux-actions` (as it will abstract the payload key for us and keep a consistant coding style) 
 
-```ts actions/mystate.ts
+```ts
+// src/actions/mystate.ts
+
 import type { Action } from "redux-actions";
 import { createAction } from "redux-actions";
 import type { MyStateActionTypes, MyStateSetAccountsPayload, MyStateSetActivePayload } from "./types";
@@ -169,12 +175,14 @@ const removeActiveAction = createAction(MyStateActionTypes.REMOVE_ACTIVE);
 export const removeActive = () => removeActiveAction();
 ```
 
-### Typing the Reducers
+### `Reducers`
 
 Now that we have all the elements to start typing the reducer. 
 As we use `handleActions` from `redux-actions`, here is how to type it properly.
 
 ```ts
+// src/reducers/myState.ts
+
 import { handleActions } from "redux-actions";
 import type { Action, ReducerMap } from "redux-actions";
 import type { MyState } from "./types";
@@ -216,10 +224,13 @@ export default handleActions<MyState, MyStatePayload>(handlers, INITIAL_STATE);
 
 ### Tips
 
-If a new reducers is added, don't forget to add it to the **default reducer** and update the types, 
-respectively in `reducers/index.ts` and `reducers/types.ts`.
+> 💡 If a new reducers is added, don't forget to add it to the **default reducer** and update the types, respectively in `reducers/index.ts` and `reducers/types.ts`.
 
-```ts reducers/types.ts
+```ts 
+// src/reducers/types.ts
+
+// ...
+// ...
 // way down in the file
 
 // === ROOT STATE ===
@@ -239,7 +250,11 @@ export type State = {
 };
 ```
 
-```ts reducers/index.ts
+```ts 
+// src/reducers/index.ts
+
+// ...
+// ...
 // previous imports
 import myState from "./myState";
 
