@@ -205,7 +205,7 @@ The changes are now committed and merged to both `main` and `develop`. From ther
 
 # Pre-releasing
 
-We have made it possible to make a prerelease version of any branch using any channel name (only for [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) and libraries, [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-mobile) is not supported yet).
+We have made it possible to make a prerelease version of any branch using any channel name.
 
 **Here is the process to make a prerelease version:**
 
@@ -215,14 +215,14 @@ First of all, we need to make sure that the branch we want to build is in pre-re
 pnpm changeset pre enter experimental-bitcoin
 ```
 
-Once this is done and committed, it is only a matter of triggering the [Prerelease](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prerelease.yml) workflow manually, using the name of the branch as `ref` input.
+Once this is done and committed, it is only a matter of triggering the [PreRelease Desktop](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prerelease.yml) or [PreReleaseMobile](https://github.com/LedgerHQ/ledger-live-build/actions/workflows/pre-mobile.yml) workflow manually, using the name of the branch as `ref` input.
 
 It will:
 
 - create a version of the libraries tagged `@experimental-bitcoin` (in this case)
-- trigger a [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) build
-- publish it to s3
-- make it accessible on our CDN with the same convention as explained earlier
+- trigger a [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) or [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) build
+- publish it to s3 (desktop) or Testflight/AppStore (mobile)
+- make it accessible on our CDN with the same convention as explained earlier (desktop)
 
 `http://download.live.ledger.com/experimental-bitcoin/{os}`
 
