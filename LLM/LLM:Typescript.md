@@ -92,5 +92,171 @@ const route = useRoute<StackNavigatorRoute<BaseNavigatorStackParamList>>();
 
 ## 💾 `react-redux`
 
+Typing redux related code is split in two categories: states, actions, and reducers
 
+### Typing the State
+
+State defined the shape that the reducers will accept and need to return, as well as type the initial state of each reducer.
+All of these are defined in `src/reducers/types.ts`. 
+
+```ts types.ts
+// === NAME OF STATE ===
+export type MyState = {
+  accounts: Account[];
+  active?: string; // accountId
+}
+```
+
+### Typing the Actions
+
+Actions are pretty straight forward to type, you can use the helpers provided by `react-redux` to do that.
+In the end, an action is just a object with a `type` and eventually a `payload` key.
+
+#### Payloads and Action Types
+
+Usually payload are defined at the root of the `actions/` folder, in the `types.ts` file. 
+In this file we define both the action types (as enum) and the different payloads.
+
+```ts
+import type { Action } from "redux-actions";
+import type { SomeExampleType } from "your-libraries";
+import type { MyState } from "../reuducers/types.ts";
+
+// We define the actions types
+export enum MyStateActionTypes {
+  SET_ACCOUNTS = "SET_ACCOUNTS",
+  SET_ACTIVE = "SET_ACTIVE",
+  REMOVE_ACTIVE = "REMOVE_ACTIVE"
+};
+
+// We define the actions payload
+export type MyStateSetAccountsPayload = { accounts: MyState["accounts"] } // you could also use the type directly { accounts: Account[] }
+export type MyStateSetActivePayload = { accoundId: string }
+// REMOVE_ACTIVE does not require a payload
+export type MyStatePayload = 
+  | MyStateSetAccountsPayload
+  | MyStateSetActivePayload;
+```
+
+#### Actions
+
+To type actions, we will use the `Action` type helper and `createAction` from `redux-actions` (as it will abstract the payload key for us and keep a consistant coding style) 
+
+```ts actions/mystate.ts
+import type { Action } from "redux-actions";
+import { createAction } from "redux-actions";
+import type { MyStateActionTypes, MyStateSetAccountsPayload, MyStateSetActivePayload } from "./types";
+
+// The parametric type of createAction is the expected payload, and the argument of the function is the expected type
+// It returns a new function that will accept a payload, which will return the object passed to the reducer
+// In this case:
+// { type: MyStateActionTypes.SET_ACCOUNTS, payload: MyStateSetAccountsPayload }
+const setAccountsAction = createAction<MyStateSetAccountsPayload>(MyStateActionTypes.SET_ACCOUNTS);
+
+// Then we use this to export our action
+export const setAccoutns = (accounts: AccountsRaw[]) => {
+  // do some logic to go from AccountRaw[] to Account[] (the expected payload)
+  const result = accounts.map( /* ... */ );
+  return setAccountsAtion(results);
+}
+
+const setActiveAction = createAction<MyStateSetActivePayload>(MyStateActionTypes.SET_ACTIVE);
+export const setActive = (accountId: string) => setActiveAction(accountId);
+
+// Example for an action with no payload
+const removeActiveAction = createAction(MyStateActionTypes.REMOVE_ACTIVE);
+
+export const removeActive = () => removeActiveAction();
+```
+
+### Typing the Reducers
+
+Now that we have all the elements to start typing the reducer. 
+As we use `handleActions` from `redux-actions`, here is how to type it properly.
+
+```ts
+import { handleActions } from "redux-actions";
+import type { Action, ReducerMap } from "redux-actions";
+import type { MyState } from "./types";
+import type {
+  MyStateActionTypes,
+  MyStatePayload,
+  MyStateSetAccountsPayload,
+  MyStateSetActivePayload
+} from "../actions/types";
+
+export const INITIAL_STATE: MyState = {
+  accounts: [],
+  active: undefined
+};
+
+const handlers: ReducerMap<MyState, MyStatePayload> = {
+  /* To define a reducer for an action we use
+    - the action type as key
+    - a function that accepts the current state (MyState) and the action
+    - cast the action to the correct type as it cannot extract typings from a union
+    Then we can return the new state
+  */ 
+  [MyStateActionTypes.SET_ACCOUNTS]: (state, action) => ({
+    ...state,
+    accounts: (action as Action<MyStateSetAccountsPayload>).payload.accounts
+  }),
+  [MyStateActionTypes.SET_ACTIVE]: (state, action) => ({
+    ...state,
+    active: (action as Action<MyStateSetActivePayload>).payload.active
+  }),
+  [MyStateActionTypes.REMOVE_ACTIVE]: (state) => ({
+    ...state,
+    active: undefined
+  })
+}
+
+export default handleActions<MyState, MyStatePayload>(handlers, INITIAL_STATE);
+```
+
+### Tips
+
+If a new reducers is added, don't forget to add it to the **default reducer** and update the types, 
+respectively in `reducers/index.ts` and `reducers/types.ts`.
+
+```ts reducers/types.ts
+// way down in the file
+
+// === ROOT STATE ===
+
+export type State = {
+  accounts: AccountsState;
+  settings: SettingsState;
+  appstate: AppState;
+  ble: BleState;
+  ratings: RatingsState;
+  notifications: NotificationsState;
+  swap: SwapStateType;
+  walletconnect: WalletConnectState;
+  postOnboarding: PostOnboardingState;
+  // new state
+  myState: MyState;
+};
+```
+
+```ts reducers/index.ts
+// previous imports
+import myState from "./myState";
+
+export type AppStore = Store<State>;
+
+const appReducer = combineReducers({
+  accounts,
+  settings,
+  appstate,
+  ble,
+  ratings,
+  notifications,
+  swap,
+  walletconnect,
+  postOnboarding,
+  // new state
+  myState,
+});
+```
 
