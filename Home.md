@@ -19,7 +19,7 @@ git clone git@github.com:LedgerHQ/ledger-live.wiki.git
 cd ledger-live.wiki
 ```
 
-Create the page in the right folder and prepend the name with the category prefix (if it belongs to a specific topic).
+Create the page **in the right folder (/LLD, /LLM, /LLC…)** and prepend the name with the category prefix (if it belongs to a specific topic).
 When done editing, you should also add a link to the `_Sidebar.md` file to make it accessible from the side menu.
 
 The last step is to make a commit and push.

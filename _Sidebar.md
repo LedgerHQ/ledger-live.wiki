@@ -44,7 +44,7 @@
   - [Migrate to WebUSB](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
   - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
 - [**Assorted tips**](https://github.com/LedgerHQ/ledger-live/wiki/Assorted-tips)
-- [Integration Tests](https://github.com/LedgerHQ/ledger-live/wiki/live-common-Integration-Tests)
+- [Integration Tests](https://github.com/LedgerHQ/ledger-live/wiki/LLC:integration-Tests)
 
 ---
 
