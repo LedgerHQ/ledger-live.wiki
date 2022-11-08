@@ -14,11 +14,18 @@ This screen is essential for testing the integration of *Storyly instances* in L
 - To test the localization of *Storyly instances*
 - To enable "test mode" for a given *Storyly instance* and see "in testing" *story groups* in their Ledger Live context before you push them to production.
 
+
+
 **Access to the Storyly debug screen:**
 1. open LLM
 2. go to settings
 3. press "Powered by Ledger" (at the bottom), 7 times quickly
 4. go to debug settings > mock and test > debug storyly
+
+
+https://user-images.githubusercontent.com/91890529/200538692-11050251-0699-4ff6-9755-906d8a4cec00.mp4
+
+
 
 ## ➕ Integrating a new *Storyly instance* in Ledger Live
 
