@@ -20,7 +20,7 @@ This screen is essential for testing the integration of *Storyly instances* in L
 3. press "Powered by Ledger" (at the bottom), 7 times quickly
 4. go to debug settings > mock and test > debug storyly
 
-## ➕ Implementing a new story in Ledger Live
+## ➕ Integrating a new *Storyly instance* in Ledger Live
 
 1. Create a new *Storyly instance* on the Storyly dashboard
 2. In the `defaultFeatures.ts` file, add an entry for this new story in `storyly.params.stories.yourStoryIdentifier`, containing the token of the *Storyly instance* in `storyly.params.stories.yourStoryIdentifier.token`
