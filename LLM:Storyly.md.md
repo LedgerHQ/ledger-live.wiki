@@ -25,7 +25,7 @@ This screen is essential for testing the integration of *Storyly instances* in L
 <img src="https://user-images.githubusercontent.com/91890529/200538932-a52d35cb-7f9f-45f7-ae4f-04f31e2251d5.png" width="350px"/>
 <img src="https://user-images.githubusercontent.com/91890529/200538980-e3c44205-1585-45a8-bd82-67deb25a08c9.png" width="350px"/>
 
-## 👀 Visualizing in Ledger Live a *Storyly instance* that is not integrated yet
+## 👀 How to: visualize in Ledger Live a *Storyly instance* that is not integrated yet
 
 [In the Storyly debug screen of LLM](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-the-storyly-debug-screen), you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
 
@@ -40,7 +40,7 @@ If copy pasting is too difficult (:trollface:), you can also tap the QR button a
 
 The *Storyly instance* will appear below, and wherever that *Storyly instance* is integrated in the app, the instance will also be replaced so it can be visualized in the real in-app context.
 
-## ➕ Integrating a new *Storyly instance* in Ledger Live
+## ➕ How to: integrate a new *Storyly instance* in Ledger Live
 
 1. Create a new *Storyly instance* on the Storyly dashboard
 2. In the `defaultFeatures.ts` file, add an entry for this new story in `storyly.params.stories.yourStoryIdentifier`, containing the token of the *Storyly instance* in `storyly.params.stories.yourStoryIdentifier.token`
@@ -48,7 +48,7 @@ The *Storyly instance* will appear below, and wherever that *Storyly instance* i
 4. Add `yourStoryIdentifier` in the enum `StorylyInstanceID`
 5. Use the `StorylyStories` component, use `"yourStoryIdentifier"` for the `instanceID` prop, this ID will be used to retrieve the *Storyly instance* token from the remote configuration (from the feature flag).
 
-## 🔧🧑‍🔬 Modifying an existing *Storyly instance* & visualising the changes in LL without impacting production
+## 🔧🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production
 
 ⚠️⚠️⚠️ **If you need to modify a story that is already live, proceed with care as all changes on a *Storyly instance* will go live right away if they are not done in a *story group* that is disabled or that is a "testing" group.** ⚠️⚠️⚠️
 
@@ -63,7 +63,7 @@ So it's actually not possible for now to modify an existing *story group* in sta
 5. If you are happy with the changes, you can disable the "testing" mode of this *story group* on the Storyly dashboard and it will become instantly visible to users.
 6. Archive the *story group* that you are replacing.
 
-## 🌎 Localization of stories
+## 🌎 How to: localize stories
 
 In order to have localized stories, we are using the segmentation feature of Storyly, for lack of a better solution.
  
