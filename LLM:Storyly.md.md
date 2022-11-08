@@ -7,12 +7,18 @@ The core concepts of Storyly are defined [here](https://integration.storyly.io/g
 - **[story groups](https://integration.storyly.io/getting-started/core-concepts.html#story-groups)**
 - **[storyly instances](https://integration.storyly.io/getting-started/core-concepts.html#instances)**
 
-## 🛠 The "debug Storyly" screen
+## 🛠 The Storyly debug screen
 
 This screen is essential for testing the integration of Storyly instances in Ledger Live mobile:
 - To test new story instances without modifying any source code or Firebase remote configuration
 - To test the localization of story instances
 - To enable "test mode" for a given story instance and see "in testing" story groups in their Ledger Live context before you push them to production.
+
+**Access to the Storyly debug screen:**
+1. open LLM
+2. go to settings
+3. press "Powered by Ledger" (at the bottom), 7 times quickly
+4. go to debug settings > mock and test > debug storyly
 
 ## ➕ Implementing a new story in Ledger Live
 
@@ -33,10 +39,7 @@ So it's actually not possible for now to modify an existing story group in stagi
 1. Duplicate the story group you want to modify, or create a new one, and click "Save as test mode" (if you duplicate, it will first be a deactivated group)
 2. Make the changes on the story group
 3. Test the changes in Ledger Live's Storyly debug menu
-  a) open LLM
-  b) go to settings
-  c) press "Powered by Ledger" (at the bottom), 7 times quickly
-  d) go to debug settings > mock and test > debug storyly
+  
   e) there you see all the story instances integrated in LLM, and you can toggle testing mode for each, which will make "testing groups" visible
 4. If you are happy with the changes, you can disable the "testing" mode of this story group on the Storyly dashboard and it will become instantly visible to users.
 6. Archive the story group that you are replacing.
