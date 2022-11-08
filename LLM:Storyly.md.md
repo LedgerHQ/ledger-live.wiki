@@ -28,7 +28,7 @@ This screen is essential for testing the integration of *Storyly instances* in L
 4. Add `yourStoryIdentifier` in the enum `StorylyInstanceID`
 5. Use the `StorylyStories` component, use `"yourStoryIdentifier"` for the `instanceID` prop, this ID will be used to retrieve the *Storyly instance* token from the remote configuration (from the feature flag).
 
-## 🔧🧑‍🔬 Modifying an existing Storyly instance & visualising the changes in LL without impacting production
+## 🔧🧑‍🔬 Modifying an existing *Storyly instance* & visualising the changes in LL without impacting production
 
 ⚠️⚠️⚠️ **If you need to modify a story that is already live, proceed with care as all changes on a *Storyly instance* will go live right away if they are not done in a *story group* that is disabled or that is a "testing" group.** ⚠️⚠️⚠️
 
