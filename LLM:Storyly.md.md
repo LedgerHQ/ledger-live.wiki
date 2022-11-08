@@ -22,9 +22,8 @@ This screen is essential for testing the integration of *Storyly instances* in L
 3. press "Powered by Ledger" (at the bottom), 7 times quickly
 4. go to debug settings > mock and test > debug storyly
 
-
-https://user-images.githubusercontent.com/91890529/200538692-11050251-0699-4ff6-9755-906d8a4cec00.mp4
-
+<img src="https://user-images.githubusercontent.com/91890529/200538932-a52d35cb-7f9f-45f7-ae4f-04f31e2251d5.png" width="350px"/>
+<img src="https://user-images.githubusercontent.com/91890529/200538980-e3c44205-1585-45a8-bd82-67deb25a08c9.png" width="350px"/>
 
 
 ## ➕ Integrating a new *Storyly instance* in Ledger Live
