@@ -15,6 +15,7 @@
   - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLM:DeepLinking)
   - [Post Onboarding](https://github.com/LedgerHQ/ledger-live/wiki/LLM:PostOnboarding)
+  - [Storyly Stories](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md)
   - [Theming](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Theming)
   - [E2E Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLM:End-to-end-testing)
   - [Typescript](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Typescript)
