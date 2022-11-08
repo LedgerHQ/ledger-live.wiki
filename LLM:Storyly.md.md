@@ -45,8 +45,11 @@ So it's actually not possible for now to modify an existing story group in stagi
 
 ## 👀 Visualizing in Ledger Live a story instance that is not integrated yet
 
-In the Storyly debug screen of LLM, you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
-If copy pasting is too difficult (:trollface:), you can also tap the QR button and scan the QR code that will be displayed next to the story instance in dashboard.storyly.io/settings/apps 
+[In the Storyly debug screen of LLM](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-the-storyly-debug-screen), you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
+
+If copy pasting is too difficult (:trollface:), you can also tap the QR button and scan the QR code that will be displayed next to the story instance in https://dashboard.storyly.io/settings/apps
+
+The story instance will appear below, and wherever that story instance is integrated in the app, the instance will also be replaced so it can be visualized in the real in-app context.
 
 - TODO: video of the storyly debug screen + show the QR feature to easily test any storyly story
 - TODO: explain how to create a "testing" story group and how to activate the testing flag in LL to see how the story will be
