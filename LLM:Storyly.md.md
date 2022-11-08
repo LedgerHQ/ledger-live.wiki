@@ -3,13 +3,13 @@ Please read this documentation entirely before working on anything Storyly relat
 ## Table of contents
 - [Terminology](#terminology)
 - [🛠 The Storyly debug screen](#-the-storyly-debug-screen)
-- [👀 How to: visualize in Ledger Live a *Storyly instance* that is not integrated yet](#-how-to--visualize-in-ledger-live-a--storyly-instance--that-is-not-integrated-yet)
-- [➕ How to: integrate a new *Storyly instance* in Ledger Live](#-how-to--integrate-a-new--storyly-instance--in-ledger-live)
-- [🔧🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production](#-how-to--modify-an-existing--storyly-instance----visualize-the-changes-in-ll-without-impacting-production)
-  * [These will be the steps to follow:](#these-will-be-the-steps-to-follow-)
-- [🌎 How to: localize stories](#-how-to--localize-stories)
-  * [How does it work?](#how-does-it-work-)
-  * [Steps to localize a *story group*](#steps-to-localize-a--story-group-)
+- [👀 How to: visualize in Ledger Live a *Storyly instance* that is not integrated yet](#-how-to-visualize-in-ledger-live-a-storyly-instance-that-is-not-integrated-yet)
+- [➕ How to: integrate a new *Storyly instance* in Ledger Live](#-how-to-integrate-a-new-storyly-instance-in-ledger-live)
+- [🔧🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production](#-how-to-modify-an-existing-storyly-instance--visualize-the-changes-in-ll-without-impacting-production)
+  * [These will be the steps to follow:](#these-will-be-the-steps-to-follow)
+- [🌎 How to: localize stories](#-how-to-localize-stories)
+  * [How does it work?](#how-does-it-work)
+  * [Steps to localize a *story group*](#steps-to-localize-a-story-group)
 
 ## Terminology
 
