@@ -87,7 +87,7 @@ Each *story group* on Storyly has segments. When Ledger Live loads a *Storyly in
 - If LL is in French or another language (other than English), it will first try to load the *story groups* of that instance that have the **`lang_fr`** segment.
   - If there are no *story groups* with the `lang_fr`, it will fallback to loading the *Storyly instance* with the `lang_en` segment.
   - If there is at least one *story group* with the segment `lang_fr`, it will display it, and not display the `lang_en` *story groups*.
-- ⚠️ ***Story groups* that have no `lang_xy`segment will never be displayed**.
+- ⚠️ ***Story groups* that have no `lang_xy` segment will never be displayed**.
   
 ### Steps to localize a *story group*
 
