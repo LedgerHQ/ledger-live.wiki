@@ -2,12 +2,12 @@ Please read this documentation entirely before working on anything Storyly relat
 
 ## Table of contents
 - [Terminology](#terminology)
-- [🛠 The Storyly debug screen](#---the-storyly-debug-screen)
-- [👀 How to: visualize in Ledger Live a *Storyly instance* that is not integrated yet](#---how-to--visualize-in-ledger-live-a--storyly-instance--that-is-not-integrated-yet)
-- [➕ How to: integrate a new *Storyly instance* in Ledger Live](#--how-to--integrate-a-new--storyly-instance--in-ledger-live)
-- [🔧🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production](#--------how-to--modify-an-existing--storyly-instance----visualize-the-changes-in-ll-without-impacting-production)
+- [🛠 The Storyly debug screen](#-the-storyly-debug-screen)
+- [👀 How to: visualize in Ledger Live a *Storyly instance* that is not integrated yet](#-how-to--visualize-in-ledger-live-a--storyly-instance--that-is-not-integrated-yet)
+- [➕ How to: integrate a new *Storyly instance* in Ledger Live](#-how-to--integrate-a-new--storyly-instance--in-ledger-live)
+- [🔧🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production](#-how-to--modify-an-existing--storyly-instance----visualize-the-changes-in-ll-without-impacting-production)
   * [These will be the steps to follow:](#these-will-be-the-steps-to-follow-)
-- [🌎 How to: localize stories](#---how-to--localize-stories)
+- [🌎 How to: localize stories](#-how-to--localize-stories)
   * [How does it work?](#how-does-it-work-)
   * [Steps to localize a *story group*](#steps-to-localize-a--story-group-)
 
@@ -21,9 +21,9 @@ The core concepts of Storyly are defined [here](https://integration.storyly.io/g
 ## 🛠 The Storyly debug screen
 
 This screen is essential for testing the integration of *Storyly instances* in Ledger Live mobile:
-- To test [new *Storyly instances* without modifying any source code or Firebase remote configuration](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-visualizing-in-ledger-live-a-storyly-instance-that-is-not-integrated-yet)
-- To test the [localization of *Storyly instances*](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-localization-of-stories)
-- [To enable "test mode" for a given *Storyly instance* and see "in testing" *story groups* in their Ledger Live context before you push them to production.](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-modifying-an-existing-storyly-instance--visualising-the-changes-in-ll-without-impacting-production)
+- To test [new *Storyly instances* without modifying any source code or Firebase remote configuration](#-visualizing-in-ledger-live-a-storyly-instance-that-is-not-integrated-yet)
+- To test the [localization of *Storyly instances*](#-localization-of-stories)
+- [To enable "test mode" for a given *Storyly instance* and see "in testing" *story groups* in their Ledger Live context before you push them to production.](#-modifying-an-existing-storyly-instance--visualising-the-changes-in-ll-without-impacting-production)
 
 
 
@@ -38,7 +38,7 @@ This screen is essential for testing the integration of *Storyly instances* in L
 
 ## 👀 How to: visualize in Ledger Live a *Storyly instance* that is not integrated yet
 
-[In the Storyly debug screen of LLM](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-the-storyly-debug-screen), you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
+[In the Storyly debug screen of LLM](#-the-storyly-debug-screen), you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
 
 If copy pasting is too difficult (:trollface:), you can also tap the QR button and scan the QR code that will be displayed next to the *Storyly instance* in https://dashboard.storyly.io/settings/app
 
@@ -69,7 +69,7 @@ So it's actually not possible for now to modify an existing *story group* in sta
 
 1. Duplicate the *story group* you want to modify, or create a new one, and **click "Save as test mode" (very important)** (if you choose to duplicate, it will first be a deactivated group)
 2. Make the changes on the *story group*
-3. [Open the Storyly debug menu](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-the-storyly-debug-screen)
+3. [Open the Storyly debug menu](#-the-storyly-debug-screen)
 4. There you see all the *Storyly instances* integrated in LLM, and you can toggle testing mode for each, which will make "testing groups" visible
 5. If you are happy with the changes, you can disable the "testing" mode of this *story group* on the Storyly dashboard and it will become instantly visible to users.
 6. Archive the *story group* that you are replacing.
