@@ -1,11 +1,11 @@
 Please read this documentation entirely before working on anything Storyly related in LLM or LLD.
 
 ## Table of contents
-- [Terminology](#terminology)
+- [📖 Terminology](#-terminology)
 - [🛠 The Storyly debug screen](#-the-storyly-debug-screen)
 - [👀 How to: visualize in Ledger Live a *Storyly instance* that is not integrated yet](#-how-to-visualize-in-ledger-live-a-storyly-instance-that-is-not-integrated-yet)
 - [➕ How to: integrate a new *Storyly instance* in Ledger Live](#-how-to-integrate-a-new-storyly-instance-in-ledger-live)
-- [🔧🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production](#-how-to-modify-an-existing-storyly-instance--visualize-the-changes-in-ll-without-impacting-production)
+- [🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production](#-how-to-modify-an-existing-storyly-instance--visualize-the-changes-in-ll-without-impacting-production)
   * [These will be the steps to follow:](#these-will-be-the-steps-to-follow)
 - [🌎 How to: localize stories](#-how-to-localize-stories)
   * [How does it work?](#how-does-it-work)
@@ -13,7 +13,7 @@ Please read this documentation entirely before working on anything Storyly relat
 
 ___
 
-## Terminology
+## 📖 Terminology
 
 The core concepts of Storyly are defined [here](https://integration.storyly.io/getting-started/core-concepts.html), please read this before working on anything Storyly related. It is crucial to understand the terminology:
 - [*stories*](https://integration.storyly.io/getting-started/core-concepts.html#stories)
@@ -61,7 +61,7 @@ The *Storyly instance* will appear below, and wherever that *Storyly instance* i
 4. Add `yourStoryIdentifier` in the enum `StorylyInstanceID`
 5. Use the `StorylyStories` component, use `"yourStoryIdentifier"` for the `instanceID` prop, this ID will be used to retrieve the *Storyly instance* token from the remote configuration (from the feature flag).
 
-## 🔧🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production
+## 🧑‍🔬 How to: modify an existing *Storyly instance* & visualize the changes in LL without impacting production
 
 ⚠️⚠️⚠️ **If you need to modify a story that is already live, proceed with care as all changes on a *Storyly instance* will go live right away if they are not done in a *story group* that is disabled or that is a "testing" group.** ⚠️⚠️⚠️
 
