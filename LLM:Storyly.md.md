@@ -11,6 +11,8 @@ Please read this documentation entirely before working on anything Storyly relat
   * [How does it work?](#how-does-it-work)
   * [Steps to localize a *story group*](#steps-to-localize-a-story-group)
 
+___
+
 ## Terminology
 
 The core concepts of Storyly are defined [here](https://integration.storyly.io/getting-started/core-concepts.html), please read this before working on anything Storyly related. It is crucial to understand the terminology:
