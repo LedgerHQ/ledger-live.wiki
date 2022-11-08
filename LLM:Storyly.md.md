@@ -38,16 +38,15 @@ So it's actually not possible for now to modify an existing story group in stagi
 
 1. Duplicate the story group you want to modify, or create a new one, and click "Save as test mode" (if you duplicate, it will first be a deactivated group)
 2. Make the changes on the story group
-3. Test the changes in Ledger Live's Storyly debug menu
-  
-  e) there you see all the story instances integrated in LLM, and you can toggle testing mode for each, which will make "testing groups" visible
-4. If you are happy with the changes, you can disable the "testing" mode of this story group on the Storyly dashboard and it will become instantly visible to users.
+3. [Open the Storyly debug menu](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-the-storyly-debug-screen)
+4. There you see all the story instances integrated in LLM, and you can toggle testing mode for each, which will make "testing groups" visible
+5. If you are happy with the changes, you can disable the "testing" mode of this story group on the Storyly dashboard and it will become instantly visible to users.
 6. Archive the story group that you are replacing.
 
 ## 👀 Visualizing in Ledger Live a story instance that is not integrated yet
 
 In the Storyly debug screen of LLM, you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
-If copy pasting is too difficult, you can also tap the QR button and scan the QR code that will be displayed next to the story instance in dashboard.storyly.io/settings/apps 
+If copy pasting is too difficult (:trollface:), you can also tap the QR button and scan the QR code that will be displayed next to the story instance in dashboard.storyly.io/settings/apps 
 
 - TODO: video of the storyly debug screen + show the QR feature to easily test any storyly story
 - TODO: explain how to create a "testing" story group and how to activate the testing flag in LL to see how the story will be
