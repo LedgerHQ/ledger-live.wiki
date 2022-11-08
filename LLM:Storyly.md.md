@@ -25,6 +25,20 @@ This screen is essential for testing the integration of *Storyly instances* in L
 <img src="https://user-images.githubusercontent.com/91890529/200538932-a52d35cb-7f9f-45f7-ae4f-04f31e2251d5.png" width="350px"/>
 <img src="https://user-images.githubusercontent.com/91890529/200538980-e3c44205-1585-45a8-bd82-67deb25a08c9.png" width="350px"/>
 
+## 👀 Visualizing in Ledger Live a *Storyly instance* that is not integrated yet
+
+[In the Storyly debug screen of LLM](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-the-storyly-debug-screen), you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
+
+If copy pasting is too difficult (:trollface:), you can also tap the QR button and scan the QR code that will be displayed next to the *Storyly instance* in https://dashboard.storyly.io/settings/app
+
+> In the debug screen, tap here
+> <img src="https://user-images.githubusercontent.com/91890529/200542308-f2b119b9-4fed-493d-8191-ce2aa6ff24e8.png" width="300" />
+
+> In dashboard.storyly.io/settings/app click here
+> <img width="400" alt="Screenshot 2022-11-08 at 11 29 56" src="https://user-images.githubusercontent.com/91890529/200541669-64c290e9-43f2-4b1d-98f8-6c1ccca6d09b.png">
+
+
+The *Storyly instance* will appear below, and wherever that *Storyly instance* is integrated in the app, the instance will also be replaced so it can be visualized in the real in-app context.
 
 ## ➕ Integrating a new *Storyly instance* in Ledger Live
 
@@ -48,23 +62,6 @@ So it's actually not possible for now to modify an existing *story group* in sta
 4. There you see all the *Storyly instances* integrated in LLM, and you can toggle testing mode for each, which will make "testing groups" visible
 5. If you are happy with the changes, you can disable the "testing" mode of this *story group* on the Storyly dashboard and it will become instantly visible to users.
 6. Archive the *story group* that you are replacing.
-
-## 👀 Visualizing in Ledger Live a *Storyly instance* that is not integrated yet
-
-[In the Storyly debug screen of LLM](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md#-the-storyly-debug-screen), you have the ability to change the token of any story that is already integrated in LL and visualize it directly.
-
-If copy pasting is too difficult (:trollface:), you can also tap the QR button and scan the QR code that will be displayed next to the *Storyly instance* in https://dashboard.storyly.io/settings/app
-
-> In the debug screen, tap here
-> <img src="https://user-images.githubusercontent.com/91890529/200542308-f2b119b9-4fed-493d-8191-ce2aa6ff24e8.png" width="300" />
-
-> In dashboard.storyly.io/settings/app click here
-> <img width="400" alt="Screenshot 2022-11-08 at 11 29 56" src="https://user-images.githubusercontent.com/91890529/200541669-64c290e9-43f2-4b1d-98f8-6c1ccca6d09b.png">
-
-
-The *Storyly instance* will appear below, and wherever that *Storyly instance* is integrated in the app, the instance will also be replaced so it can be visualized in the real in-app context.
-
-- TODO: explain how to create a "testing" *story group* and how to activate the testing flag in LL to see how the story will be
 
 ## 🌎 Localization of stories
 
