@@ -51,9 +51,10 @@ When pre-releases have been validated and ready to go to **production** the next
 
 Some checks are necessary.
 
-##### 🇧🇷🇪🇸🇫🇷🇺🇸🇩🇪🇬🇧 Check that the latest translations have been merged into `release` (This one has to be done by the Delivery team member in charge of the release)
+##### 🇧🇷🇪🇸🇫🇷🇺🇸🇩🇪🇬🇧 Check that the latest translations have been merged into `release`
 
 Follow [Translation Generate translations from Smartling](https://github.com/LedgerHQ/ledger-live-build/wiki/Translation---Generate-translations-from-Smartling) to generate a PR from Smarling targeting `release`. And merge it
+(This has to be done by the Delivery team member in charge of the release)
 
 ##### 🗂 Check all the changesets files
 
