@@ -52,7 +52,7 @@ Examples:
 
 Why do we need to do that:
 
-Basically the changesets are used to bump versions of the published apps and packages.
+Basically changesets are used to bump versions of the published apps and packages.
 If the same changeset bump LLD and LLM, when doing the release process, we might inadvertently bump an application version (for example LLD) when we are doing the deployment of LLM for example. Resulting in a versioning chaos and potentially bypassing one version when we later do the release of the other app (LLM in this little example). This is why we can't have `ledger-live-desktop` and `ledger-live-mobile` in the same changeset file.
 
 Furthermore, when doing the prerelease step, changesets are filtered for the specific app we are deploying (`ledger-live-desktop` or `ledger-live-mobile`). This is why we can't have an app (`ledger-live-desktop` for example) mixed with a package (`ledger-live-common` for example). Otherwise, we might encounter a `Found mixed changeset` error when versioning for a specific app.
