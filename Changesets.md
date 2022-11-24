@@ -43,19 +43,23 @@ On the last step, you will need to enter a **summary** for our change. If possib
 This will allow us to have a better understanding of what has been done and what has been merged in our code base.
 
 ---
+⚠️ 
+**Note: When a PR modifies apps (`apps/*`) and packages (`libs/*`) at the same time, changesets files must be split between apps and packages**
 
-**Note: When a PR modifies multiple apps at the same time (LLD & LLM), multiple changeset files are needed.**
-
-_As an example if we change `ledger-live-desktop`, `ledger-live-mobile`, `ledgerjs` and `ledger-live-common`.  
-We would need to **create 3 changesets**, 1 for `ledger-live-desktop`, 1 for `ledger-live-mobile`, and 1 for `ledgerjs` and `ledger-live-common`_
+Examples:
+- A PR updates `ledger-live-desktop` and `ledger-live-common`: 2 changesets should be generated (1 for `ledger-live-desktop`, 1 for `ledger-live-common`)
+- A PR updates `ledger-live-desktop`, `ledger-live-mobile`, `ledgerjs` and `ledger-live-common`: 3 changesets should be generated (1 for `ledger-live-desktop`, 1 for `ledger-live-mobile` and 1 for `ledgerjs` and `ledger-live-common`)
 
 Why do we need to do that:
 
 Basically the changesets are used to bump versions of the published apps and packages.
-If the same changeset bump LLD and LLM, when doing the release process, we might inadvertently bump an application version (for example LLD) when we are doing the deployment of LLM for example. Resulting in a versioning chaos and potentially bypassing one version when we later do the release of the other app (LLM in this little example)
+If the same changeset bump LLD and LLM, when doing the release process, we might inadvertently bump an application version (for example LLD) when we are doing the deployment of LLM for example. Resulting in a versioning chaos and potentially bypassing one version when we later do the release of the other app (LLM in this little example). This is why we can't have `ledger-live-desktop` and `ledger-live-mobile` in the same changeset file.
 
----
+Furthermore, when doing the prerelease step, changesets are filtered for the specific app we are deploying (`ledger-live-desktop` or `ledger-live-mobile`). This is why we can't have an app (`ledger-live-desktop` for example) mixed with a package (`ledger-live-common` for example). Otherwise, we might encounter a `Found mixed changeset` error when versioning for a specific app.
 
+cf. https://github.com/LedgerHQ/ledger-live/blob/main/.github/workflows/release-prerelease.yml#L76-L87
+
+--- 
 **Note: When a PR does not contain any **changeset**, a custom github action will comment on the PR to ensure that this is not an oversight.**
 
 > <img width="939" alt="CleanShot 2022-04-28 at 16 30 54@2x" src="https://user-images.githubusercontent.com/671786/165776150-a309f220-13bb-40e9-b08a-e3928fc820dc.png">
