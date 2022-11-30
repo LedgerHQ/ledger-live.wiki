@@ -69,6 +69,15 @@ After all the bad changeset files are fixed:
 
 - commit and push to `release`
 
+##### 🤖 All `required` test must pass
+
+All tests tagged as `Required` must pass. If a job is not required and fails (is red), this does not block the release process (it should still be shared with the rest of the team on Slack).
+
+cf. image bellow for difference between a required job and a non required one
+
+![Screenshot 2022-11-30 at 12 16 32](https://user-images.githubusercontent.com/9203826/204782437-d028a790-e0f7-4d94-97a1-213384006bee.png)
+
+
 ##### 🚨 A hotfix targeting `main` happened while the current `release` branch was alive
 
 Make sure that the hotfix code/commites exist on the `release` branch. To do that:
