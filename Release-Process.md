@@ -225,12 +225,12 @@ First of all, we need to make sure that the branch we want to build is in pre-re
 pnpm changeset pre enter experimental-bitcoin
 ```
 
-Once this is done and committed, it is only a matter of triggering the [PreRelease Desktop](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prerelease.yml) or [PreReleaseMobile](https://github.com/LedgerHQ/ledger-live-build/actions/workflows/pre-mobile.yml) workflow manually, using the name of the branch as `ref` input.
+Once this is done and committed, it is only a matter of triggering the [Release Prerelease](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prerelease.yml)workflow manually, using the name of the branch as `ref` input.
 
 It will:
 
 - create a version of the libraries tagged `@experimental-bitcoin` (in this case)
-- trigger a [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) or [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) build
+- trigger a [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) or [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) build (if they are affected by some changesets)
 - publish it to s3 (desktop) or Testflight/AppStore (mobile)
 - make it accessible on our CDN with the same convention as explained earlier (desktop)
 
