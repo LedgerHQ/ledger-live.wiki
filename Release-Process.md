@@ -236,6 +236,8 @@ It will:
 
 `http://download.live.ledger.com/experimental-bitcoin/{os}`
 
+⚠️ We shouldn't, usually, commit those pre-release  steps. Once we are done with testing, it **should** be a good idea to drop those commits and come back to a clean state before merging.
+
 # Nightlies
 
 We have automated the process of releasing nightly versions. It is based on the [Nightly](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-final-nightly.yml) workflow ran as a **cron** every night, and the long lived `nightly` branch.
