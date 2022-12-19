@@ -225,7 +225,7 @@ First of all, we need to make sure that the branch we want to build is in pre-re
 pnpm changeset pre enter experimental-bitcoin
 ```
 
-Once this is done and committed, it is only a matter of triggering the [Release Prerelease](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prerelease.yml)workflow manually, using the name of the branch as `ref` input.
+Once this is done and committed, it is only a matter of triggering the [Release Prerelease](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prerelease.yml) workflow manually, using the name of the branch as `ref` input.
 
 It will:
 
