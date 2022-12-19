@@ -236,7 +236,9 @@ It will:
 
 `http://download.live.ledger.com/experimental-bitcoin/{os}`
 
-⚠️ We shouldn't, usually, commit those pre-release  steps. Once we are done with testing, it **should** be a good idea to drop those commits and come back to a clean state before merging.
+### ⚠️ Important considerations when making manual pre-releases
+
+We shouldn't, usually, commit those pre-release  steps. Once we are done with testing, it **should** be a good idea to drop those commits and come back to a clean state before merging.
 
 # Nightlies
 
