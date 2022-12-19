@@ -238,7 +238,7 @@ It will:
 
 ### ⚠️ Important considerations when making manual pre-releases
 
-We shouldn't, usually, commit those pre-release  steps. Once we are done with testing, it **should** be a good idea to drop those commits and come back to a clean state before merging.
+We shouldn't, commit those pre-release steps. Once we are done with testing, it **should** be a good idea to drop those commits and come back to a clean state before merging, so they don't end up in develop
 
 # Nightlies
 
