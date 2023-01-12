@@ -26,34 +26,34 @@
 
 ## Getting started
 
-(0) You need `ledger-live` as documented in [cli.md](https://github.com/LedgerHQ/ledger-live-common/blob/master/docs/cli.md)
+1. You need `ledger-live` as documented in [cli.md](https://github.com/LedgerHQ/ledger-live-common/blob/master/docs/cli.md)
 
-(1) You need a docker instance. on Mac you can install with:
+2. You need a docker instance. on Mac you can install with:
 
 ```
 brew cask install docker
 ```
 
-(2) You need to grab latest 'speculos' image
+3. You need to grab latest 'speculos' image
 
 ```
 docker pull ghcr.io/ledgerhq/speculos
 ```
 
-(2.1) ⚠️ If you're using a mac m1, you'll need build the 'speculos' image yourself
+⚠️ If you're using a mac M1, you'll need to build the 'speculos' image yourself
 
 ```
 git clone https://github.com/LedgerHQ/speculos
 docker build ./speculos -t speculos
 ```
 
-(3) generate a SEED (for instance with https://iancoleman.io/bip39/) and put it in your environment (or `.env` file)
+4. generate a SEED (for instance with https://iancoleman.io/bip39/) and put it in your environment (or `.env` file)
 
 ```
 export SEED="all the words"
 ```
 
-(4) Start the bot
+5. Start the bot
 
 ```
 ledger-live bot
