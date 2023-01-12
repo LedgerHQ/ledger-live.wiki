@@ -40,6 +40,13 @@ brew cask install docker
 docker pull ghcr.io/ledgerhq/speculos
 ```
 
+(2.1) ⚠️ If you're using a mac m1, you'll need build the 'speculos' image yourself
+
+```
+git clone https://github.com/LedgerHQ/speculos
+docker build ./speculos -t speculos
+```
+
 (3) generate a SEED (for instance with https://iancoleman.io/bip39/) and put it in your environment (or `.env` file)
 
 ```
