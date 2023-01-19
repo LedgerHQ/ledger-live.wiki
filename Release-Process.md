@@ -41,11 +41,12 @@ If affected by a changeset [**Ledger Live Mobile**](https://github.com/LedgerHQ/
 If any errors or blocking issues for a particular release is found fixes will be pushed directly on the `release` branch.
 Each push will trigger the delivery of pre-release versions and desktop/mobile builds if they were **affected.**
 
-Adding **changelogs** during this step is also very much encouraged.
+Adding **changelogs** during this step is also very much encouraged. 
+When the pre-release is ready for QA, you can ask QA to validate this pre-releases build.
 
 ### Prepare Release
 
-When pre-releases have been validated and ready to go to **production** the next step is to trigger [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare.yml) workflow using the `release` branch as `ref` input.
+When pre-releases have been validated by QA team and ready to go to **production** the next step is to trigger [Prepare Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare.yml) workflow using the `release` branch as `ref` input.
 
 #### 👋 Before triggering the "prepare release" actions
 
@@ -202,6 +203,7 @@ From there, pushing to this branch will create a pre-release version of the affe
 
 > Don't forget about changelogs !
 
+Then, we can ask for QA validation for this pre-release build if necessary.
 Once we are done fixing the issue, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
 
 **Here is what the CI does:**
