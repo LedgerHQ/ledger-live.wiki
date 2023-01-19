@@ -80,7 +80,7 @@ cf. image bellow for difference between a required job and a non required one
 
 ##### Version numbers are good in package.json files
 
-If version is bad in package.json, there is probably a problem in changesets. Please fix it in this case.
+If the version number is bad in a package.json file, there is probably a problem in changesets. Please fix it in this case.
 
 ##### 🚨 A hotfix targeting `main` happened while the current `release` branch was alive
 
@@ -207,7 +207,7 @@ From there, pushing to this branch will create a pre-release version of the affe
 > Don't forget about changelogs !
 
 Then, we can ask for QA validation for this pre-release build if necessary.
-Once we are done fixing the issue, we do the check as that in "prepare release" in normal release process if applicable.
+Once we are done fixing the issue, we do the checks as those in "prepare release" in normal release process if applicable.
 At this point, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
 
 **Here is what the CI does:**
