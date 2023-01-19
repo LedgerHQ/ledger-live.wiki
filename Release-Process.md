@@ -78,7 +78,7 @@ cf. image bellow for difference between a required job and a non required one
 
 ![Screenshot 2022-11-30 at 12 16 32](https://user-images.githubusercontent.com/9203826/204782437-d028a790-e0f7-4d94-97a1-213384006bee.png)
 
-##### Version numbers are good in package.json files
+##### Version numbers are good in package.json files (especially LLD and LLM)
 
 If the version number is bad in a package.json file, there is probably a problem in changesets. Please fix it in this case.
 
