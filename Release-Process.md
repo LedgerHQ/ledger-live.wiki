@@ -82,6 +82,9 @@ cf. image bellow for difference between a required job and a non required one
 
 If the version number is bad in a package.json file, there is probably a problem in changesets. Please fix it in this case.
 
+
+E.g. For a normal release, if the previous version of LLM is "3.12.X" and you want to release "3.13" LLM, the "package.json" should have the version number "3.13.0-next.X" in release branch at that time. For a hot fix release, if you want to make a hot fix release based on "3.12.0", the "package.json" should have the version number "3.12.1-next.X" in hotfix branch.
+
 ##### 🚨 A hotfix targeting `main` happened while the current `release` branch was alive
 
 Make sure that the hotfix code/commites exist on the `release` branch. To do that:
