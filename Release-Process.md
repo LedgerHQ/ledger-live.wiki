@@ -5,13 +5,10 @@
 ### Create Release
 
 Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create.yml) workflow is the first thing that needs to be run.  
-You need to select the app you want to release, either `LLD` or `LLM`.
 
 **Here is what happens under the hood:**
 
 First a new branch called `release` is created from the `develop` head.
-
-The `.changetset/config.json` is updated to ignore the correct app depending on the chosen app to release (avoiding non wanted builds of LLD or LLM).
 
 Then **changesets** is used to enter a pre-release stage:
 
@@ -57,19 +54,6 @@ Some checks are necessary.
 Follow [Translation Generate translations from Smartling](https://github.com/LedgerHQ/ledger-live-build/wiki/Translation---Generate-translations-from-Smartling) to generate a PR from Smarling targeting `release`. And merge it
 (This has to be done by the Delivery team member in charge of the release)
 
-##### 🗂 Check all the changesets files
-
-Check for any changeset with both mobile and desktop in them.
-
-If there are changeset with both mobile and desktop in the same changeset file, for each bad changeset file:
-
-- manually create a new changeset file, and write in it + delete from the former file either the `ledger-live-desktop` line or the `live-mobile` line
-- add this new changeset file into the array `changesets` of `.changeset/pre.json`
-
-After all the bad changeset files are fixed:
-
-- commit and push to `release`
-
 ##### 🤖 All `required` test must pass
 
 All tests tagged as `Required` must pass. If a job is not required and fails (is red), this does not block the release process (it should still be shared with the rest of the team on Slack).
@@ -83,13 +67,13 @@ cf. image bellow for difference between a required job and a non required one
 If the version number is bad in a package.json file, there is probably a problem in changesets. Please fix it in this case.
 
 
-E.g. For a normal release, if the previous version of LLM is "3.12.X" and you want to release "3.13" LLM, the "package.json" should have the version number "3.13.0-next.X" in release branch at that time. For a hot fix release, if you want to make a hot fix release based on "3.12.0", the "package.json" should have the version number "3.12.1-next.X" in hotfix branch.
+E.g. For a normal release, if the previous version of LLM is "3.12.X" and you want to release "3.13" LLM, the "package.json" should have the version number "3.13.0-next.X" in release branch at that time. For a hot fix release, if you want to make a hot fix release based on "3.12.0", the "package.json" should have the version number "3.12.1-hotfix.X" in hotfix branch.
 
 ##### 🚨 A hotfix targeting `main` happened while the current `release` branch was alive
 
-Make sure that the hotfix code/commites exist on the `release` branch. To do that:
+Make sure that the hotfix code/commits exist on the `release` branch.
 
-Check for any hotfix that happened, resurect the `hotfix` branch, rebase on `release` and create a PR targetting `hotfix` to `release`. Finally merge.
+If it's not present, you should find a PR in order to resolve the merge conflicts titled `🚨 Hotfix Release merge conflicts`.
 
 ##### 🫵 Important for LLD release
 
@@ -100,8 +84,8 @@ This is the last step before the branch gets merged back into `main` and `develo
 - The `release` branch is checked out and becomes the active branch
 - Changesets is called to exit the pre-release mode
 - Affected packages and versions are bumped
-- Chosen app (either Mobile or Desktop) will be bumped as well
-- Chosen app is tagged
+- Affected app(s) (Mobile and/or Desktop) will be bumped as well
+- Affected app(s) is tagged
 
 In other words in terms of shell commands:
 
@@ -112,27 +96,28 @@ pnpm changeset version
 
 - Once this is done the changes are committed to the `release` branch
 - `release` is merged into `main` and `develop`
+- In case of conflict between `release` and `develop`, a new PR is created with the title `🚨 Release merge conflicts`
 - Changes are persisted and pushed to the git repository
 
-#### 😅 Dealing with conflicts while merging `release` on `develop` or `main`
+#### 😅 Dealing with conflicts while merging `release` on `develop`
 
 ##### 🧑‍💻 Manual process
 
-As you can see [here for the "prepare release"](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prepare.yml), the `release` branch is merged on `develop` and then `main`.
+As you can see [here for the "prepare release"](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/release-prepare.yml), the `release` branch is merged on `main` and then `develop`.
 
-If the github action fails during one of those merge, you will need to do it manually: (for `develop`)
+If the merge fails for `develop`, we create a PR in order to resolve the conflicts with the title: `🚨 Release merge conflicts`
 
 ```Bash
-git checkout release && git pull
-
 git checkout develop && git pull
 
-git merge release
+git checkout support/release-merge-conflicts
+
+git merge develop
 ```
 
 And then you will have to manually deal with all the conflicts.
 
-After that, you can do the same for `main`. And finally push first `develop` and then `main`
+And finally push `support/release-merge-conflicts`, you can then merge the PR when checks are green.
 
 ##### 🕵️ Checks while dealing with pre-release and release versions
 
@@ -191,13 +176,10 @@ pnpm changeset publish
 
 If we need to patch something already in production, we have prepared a hotfix flow.  
 Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create-hotfix.yml) action.  
-You need to select the app you want to release, either `LLD` or `LLM`.
 
 **Here is what happens under the hood:**
 
 First a new branch called `hotfix` is created from the `main` head.
-
-The `.changetset/config.json` is updated to ignore the correct app depending on the chosen app to release (avoiding non wanted builds of LLD or LLM).
 
 Then **changesets** is used to enter a pre-release stage:
 
@@ -211,7 +193,7 @@ From there, pushing to this branch will create a pre-release version of the affe
 
 Then, we can ask for QA validation for this pre-release build if necessary.
 Once we are done fixing the issue, we do the checks as those in "prepare release" in normal release process if applicable.
-At this point, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches
+At this point, we can use the [Prepare Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-prepare-hotfix.yml) to exit `pre` mode and version the package, then merge it back into `main` and `develop` branches (also `release` if present)
 
 **Here is what the CI does:**
 
@@ -220,7 +202,9 @@ pnpm changeset pre exit
 pnpm changeset version
 ```
 
-The changes are now committed and merged to both `main` and `develop`. From there, we can then use the [Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-final.yml) to create and publish new releases.
+The changes are now committed and merged to both `main` and `develop` (also `release` if present).
+In case of conflicts on `develop` or `release` a PR will be created.
+From there, we can then use the [Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-final.yml) to create and publish new releases.
 
 # Pre-releasing
 
@@ -247,7 +231,7 @@ It will:
 
 ### ⚠️ Important considerations when making manual pre-releases
 
-We shouldn't, commit those pre-release steps. Once we are done with testing, it **should** be a good idea to drop those commits and come back to a clean state before merging, so they don't end up in develop
+We shouldn't, commit those pre-release steps. Once we are done with testing, it **should** be a good idea to drop those commits and come back to a clean state before merging, so they don't end up in develop. Another solution is to create branch just to enter pre-release mode and drop it when done with the test.
 
 # Nightlies
 
