@@ -27,6 +27,7 @@ Here is a quick step by step guide:
 4. open the logs file in your favorite editor and search for your debug logs to investigate
 5. rince and repeat until you isolate the root cause of your issue
 
+---
 
 Note:
 
