@@ -26,3 +26,8 @@ Here is a quick step by step guide:
 3. extract the logs from the app (either through the settings or through the "save logs" button of the error screen if the app has crashed)
 4. open the logs file in your favorite editor and search for your debug logs to investigate
 5. rince and repeat until you isolate the root cause of your issue
+
+
+Note:
+
+One might want to take a deeper look at [this issue](https://github.com/LedgerHQ/ledger-live/issues/987) to enable local developement test and debugging of deeplinks 🔍 
