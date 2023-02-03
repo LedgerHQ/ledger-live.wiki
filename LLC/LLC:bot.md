@@ -189,6 +189,12 @@ Essentially, 95% of the focus of Ledger-Live Bot is about maintaining and defini
 - It does not assert in ONE TIME all possible transactions, it would be impossible to do.
 - It only works for one app. will not work for more complex flow involving disconnections / dashboard.
 
+### Known current limitations
+
+- The bot does not run on neither Live Desktop nor Live Mobile environements, and therefore can not detect issues specific to these environements (e.g UI-related)
+- The bot isn't able to perform swaps
+- The bot only performs transactions supported by Ledger Live and will not test accounts containing unsupported transaction types
+
 ## What does a spec looks like
 
 - types: https://github.com/LedgerHQ/ledger-live-internal-tests/blob/master/speculos-bot/src/engine/types.js
