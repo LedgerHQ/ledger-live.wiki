@@ -4,13 +4,12 @@ We start a new project and add live-common and some helpers
 
 ```bash
 yarn add @ledgerhq/live-common
-yarn add rxjs   # for Observable
+yarn add react # somehow an implicit dep of live-common
 ```
 
-Now we need a concrete implementation of libcore and a Transport to use the ledger device with. _In our example we're going to do a Node.js script that works with USB_, so we're just going to install these:
+Now we need a concrete implementation of a Transport to use the ledger device with. _In our example we're going to do a Node.js script that works with USB_, so we're just going to install these:
 
 ```bash
-yarn add @ledgerhq/ledger-core
 yarn add @ledgerhq/hw-transport-node-hid-noevents
 ```
 
@@ -22,11 +21,12 @@ const {
   getCryptoCurrencyById,
   formatCurrencyUnit,
   parseCurrencyUnit,
-} = require("@ledgerhq/live-common/lib/currencies");
+  setSupportedCurrencies,
+} = require("@ledgerhq/live-common/lib/currencies/index");
 const {
   getCurrencyBridge,
   getAccountBridge,
-} = require("@ledgerhq/live-common/lib/bridge");
+} = require("@ledgerhq/live-common/lib/bridge/index");
 
 // our small example is a script that takes 3 params.
 // example: node send.ts bitcoin bc1abc..def 0.001
@@ -34,32 +34,24 @@ if (!process.argv[4]) {
   console.log(`Usage: currencyId recipient amount`);
   process.exit(1);
 }
-const currencyId = process.argv[2];
+const currencyId = process.argv[2]; // example "ethereum"
 const currency = getCryptoCurrencyById(currencyId);
-const recipient = process.argv[3];
+const recipient = process.argv[3]; // example "0.1234"
 const amount = parseCurrencyUnit(currency.units[0], process.argv[4]);
+// ^the amount is actually stored as a BigNumber of the value in "smallest unit" of the currency. (eg. in wei or in satoshi)
 const deviceId = ""; // in HID case
 
 //////////////////////////////////
 // live-common requires some setup. usually we put that in a live-common-setup.js
 
-const { registerTransportModule } = require("@ledgerhq/live-common/lib/hw");
-const TransportNodeHid = require("@ledgerhq/hw-transport-node-hid-noevents")
-  .default;
-const implementLibcore = require("@ledgerhq/live-common/lib/libcore/platforms/nodejs")
-  .default;
 const {
-  setSupportedCurrencies,
-} = require("@ledgerhq/live-common/lib/currencies");
+  registerTransportModule,
+} = require("@ledgerhq/live-common/lib/hw/index");
+const TransportNodeHid =
+  require("@ledgerhq/hw-transport-node-hid-noevents").default;
 
 // configure which coins to enable
 setSupportedCurrencies([currencyId]);
-
-// provide a libcore implementation
-implementLibcore({
-  lib: () => require("@ledgerhq/ledger-core"),
-  dbPath: "./dbdata",
-});
 
 // configure which transport are available
 registerTransportModule({
@@ -71,6 +63,9 @@ registerTransportModule({
 /////////////////////////
 
 async function main() {
+  ///////////////////
+  // we scan the device to find an account with a balance
+
   // currency bridge is the interface to scan accounts of the device
   const currencyBridge = getCurrencyBridge(currency);
 
@@ -108,25 +103,50 @@ async function main() {
     `with balance of ${formatCurrencyUnit(account.unit, account.balance)}`
   );
 
+  ////////////////////////////////////////////////////////////////////////
   // We prepare a transaction
+
+  // we initialize a transaction object to work on a given account
+  // this bootstraps a JSON object with the right shape
   let t = accountBridge.createTransaction(account);
+
+  // we update the transaction with the recipient and amount
+  // you can update as much field as needed and this may depends on each coin
+  // usually you can see this being documented through the Transaction type of each coin
+  // amount and recipient are part of the 'common' fields
+  // they can be updated separately too
   t = accountBridge.updateTransaction(t, { amount, recipient });
+
+  // each time we update the fields, we need to "prepare" the transaction
+  // if we want to get any feedback that "the transaction is ready to be signed"
+  // or if we need to show the UI its errors
+
+  // prepareTransaction deal with asynchronous network calls typically necessary to updates fees information OR calculate any coin specific work.
   t = await accountBridge.prepareTransaction(account, t);
 
-  // We can always get the status. used for form validation and meta info (like calculated fees)
+  // From a prepared transaction, we are able to get the status of the transaction
+  // The status contains all derived data or meta information (like calculated fees)
+  // but more importantly will contain all the warnings and errors for the UI to display
   const status = await accountBridge.getTransactionStatus(account, t);
   console.log({ status });
 
-  // we can't broadcast the transaction if there are errors
+  // example: status.warnings.recipient for Ethereum when you don't respect EIP55 checksum
+  // example: status.errors.amount if you don't have enough balance
+
+  // The important rule being: we can't broadcast the transaction if there are errors
   const errors = Object.values(status.errors);
   if (errors.length) {
     throw errors[0];
   }
 
+  // but if there are no error the contract of a coin is that
+  // it means the transaction is possible and ready to sign and broadcast
+
   // We're good now, we can sign the transaction with the device
   const signedOperation = await accountBridge
     .signOperation({ account, transaction: t, deviceId })
     .pipe(
+      // it is a stream of events where you can notify the UI with progress, etc..
       tap((e) => console.log(e)), // log events
       // there are many events. we just take the final signed
       first((e) => e.type === "signed"),
@@ -134,7 +154,7 @@ async function main() {
     )
     .toPromise();
 
-  // We can then broadcast it
+  // we now have a signed operation, and notably a signature that we can then broadcast to the network
   const operation = await accountBridge.broadcast({ account, signedOperation });
 
   // the transaction is broadcasted!
