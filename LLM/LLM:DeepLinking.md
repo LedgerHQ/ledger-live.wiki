@@ -27,6 +27,8 @@ Keep in mind that everything after an anchor tag is client side (in this case Le
 
   `?currency` param can be name or ticker of the currency targeted
 
+  `ledgerlive://accounts?currency={{currency}}&address={{my_address}}` should redirect to the corresponding account page if address matching an account is found, if not it falls back to the {{currency}} asset page
+
 - **_send?currency_** 🠒 Send Flow
 
   `ledgerlive://send` will redirect to send page
