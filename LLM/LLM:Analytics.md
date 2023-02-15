@@ -1,6 +1,6 @@
 # Table of contents
-  * [**_Adjust integration_** 🠒 Installs data analytics](#adjust-integration--installs-data-analytics)
-  * [**_Segment integration_** 🠒 General use analytics](#segment-integration--general-use-analytics)
+  * [_Adjust integration_ 🠒 Installs data analytics](#adjust-integration--installs-data-analytics)
+  * [_Segment integration_ 🠒 General use analytics](#segment-integration--general-use-analytics)
     + [Debugging Analytics with the in-app Analytics Console](#debugging-analytics-with-the-in-app-analytics-console)
   * [How to implement a tracking plan from its specification (Segment)](#how-to-implement-a-tracking-plan-from-its-specification-segment)
     + ["screen" events](#screen-events)
@@ -12,7 +12,7 @@ We use a lightweight opt-out analytics layer composed of different APIs and SDKs
 
 These tools are targeted towards internal contributors only or with
 
-## **_Adjust integration_** 🠒 Installs data analytics
+## _Adjust integration_ 🠒 Installs data analytics
 
   Several dev environments are available to track installs of apps
   Debug, Staging and Prod
@@ -25,7 +25,7 @@ These tools are targeted towards internal contributors only or with
 
   For more details on how to work with the SDK check the adjust doc [here](https://github.com/adjust/react_native_sdk)
 
-## **_Segment integration_** 🠒 General use analytics
+## _Segment integration_ 🠒 General use analytics
 
 in order to track events we use segment API with specific react API
 
