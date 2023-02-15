@@ -59,7 +59,11 @@ You can toggle the analytics console visibility by tapping on the floating butto
 - hidden: to use the app without having the UI being masked by the analytics console.
 
 
-https://user-images.githubusercontent.com/91890529/219007075-a2fd0afc-fdee-48e4-8ce8-2d638780e923.mov
+Video here:
+https://user-images.githubusercontent.com/91890529/219014185-1de8495c-e517-4800-96a8-bdc9bc07103e.mp4
+
+<img width="1074" alt="Screenshot 2023-02-15 at 12 24" src="https://user-images.githubusercontent.com/91890529/219014803-0a218531-8efb-445d-9488-606fb3ee3e68.png">
+
 
 
 ## How to implement a tracking plan from its specification (Segment)
