@@ -1,4 +1,10 @@
-# Analytics
+# Table of contents
+  * [**_Adjust integration_** 🠒 Installs data analytics](#---adjust-integration-------installs-data-analytics)
+  * [**_Segment integration_** 🠒 General use analytics](#---segment-integration-------general-use-analytics)
+    + [Debugging Analytics with the in-app Analytics Console](#debugging-analytics-with-the-in-app-analytics-console)
+  * [How to implement a tracking plan from its specification (Segment)](#how-to-implement-a-tracking-plan-from-its-specification--segment-)
+    + ["screen" events](#-screen--events)
+    + ["track" events](#-track--events)
 
 We use a lightweight opt-out analytics layer composed of different APIs and SDKs.
 
