@@ -6,6 +6,8 @@
     + ["screen" events](#-screen--events)
     + ["track" events](#-track--events)
 
+___ 
+
 We use a lightweight opt-out analytics layer composed of different APIs and SDKs.
 
 These tools are targeted towards internal contributors only or with
