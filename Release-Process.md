@@ -87,6 +87,7 @@ This is the last step before the branch gets merged back into `main` and `develo
 ```
 The bare minimum should be to at least update the `new_in_version` section of the file with the release notes.
 Please refer to the [Solana Dapp Store Publishing Doc](https://github.com/solana-mobile/dapp-publishing/blob/main/docs/PUBLISHING.md#configure-the-publishing-details-for-your-dapp) for more informations
+Also make sure there are enough Solana on the release account.
 
  
 #### 🧑‍🎓 Here is what happens under the hood when triggering the "Prepare Release" action
