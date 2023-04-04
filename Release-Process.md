@@ -79,6 +79,16 @@ If it's not present, you should find a PR in order to resolve the merge conflict
 
 This is the last step before the branch gets merged back into `main` and `develop`. Before doing this, make sure the `RELEASE_NOTES.md` have been updated with the latest notes provided by the PO/Delivery Managers.
 
+##### 🫵 Important for LLM release (Solana Dapp Store)
+
+This is the last step before the branch gets merged back into `main` and `develop`. Before doing this, make sure the **Solana Dapp Store** config file has been updated accordingly. It is found in:
+```
+./apps/ledger-live-mobile/android/dapp-store/config.yml
+```
+The bare minimum should be to at least update the `new_in_version` section of the file with the release notes.
+Please refer to the [Solana Dapp Store Publishing Doc](https://github.com/solana-mobile/dapp-publishing/blob/main/docs/PUBLISHING.md#configure-the-publishing-details-for-your-dapp) for more informations
+
+ 
 #### 🧑‍🎓 Here is what happens under the hood when triggering the "Prepare Release" action
 
 - The `release` branch is checked out and becomes the active branch
