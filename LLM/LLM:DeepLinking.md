@@ -79,6 +79,7 @@ Keep in mind that everything after an anchor tag is client side (in this case Le
 ```
   adb shell am start -W -a android.intent.action.VIEW -d "ledgerlive://{{YOUR_URL}}" com.ledger.live.debug
 ```
+Beware of escaping the query parameters starting with "&", otherwise you will lose them :) 
 
 ### **_Testing on ios_** in order to test your link run using xcrun
 
