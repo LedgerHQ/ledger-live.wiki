@@ -267,6 +267,20 @@ Source code: https://github.com/LedgerHQ/ledger-live-internal-tests/tree/master/
 
 ![Untitled-2021-05-24-1611](https://user-images.githubusercontent.com/211411/191263250-141d023c-c019-4139-b1db-5b2988eecca6.png)
 
+## The different bots
+
+| Github Secret ID | codename       | current purpose                                                                                                                                                                                                                                                                                                            |
+| ---------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SEED1`          | **Mère Denis** | **stability tests** decommissioned for the bot itself but useful for its huge accounts. We still call it once per week to detect possible extra checks but it will likely find no transactions to do anymore (funds are out).                                                                                              |
+| `SEED2`          | **Carbone**    | **non regression on main branch, Staging explorers** <br/> - Triggered **once per week day** for **bitcoin** and **ethereum** families on staging explorers.                                                                                                                                                               |
+| `SEED3`          | **Silicium**   | **designed to be used for coin development** <br/> - runs on PRs, for a specific coin development. at the service of the blockchain team. funds are limited and exclusive to the coin actively in development.                                                                                                             |
+| `SEED4`          | **Mooncake**   | **designed to be used for coin evolutions** <br/> unclear frontier between Silicium and Mooncake, both are interchangeable in term of usecases. <br/> - we can basically run it on any PR that do evolution on the coins or on the bot engine.                                                                             |
+| `SEED5`          | **Oxygen**     | used for **costly** non regression on develop branch with Production explorers. <br/> it have Bitcoin and Ethereum funds, we don’t want to run it too often like Phosphore do.                                                                                                                                             |
+| `SEED6`          | **Phosphore**  | **non regression on develop branch, with Production explorers** <br/> - Triggered on each commit on develop (aka PR merged). debounced by cancelling successive push when one is already scheduled. <br/> ⚠️ the goal is to try not to use it for coin evolutions / development as it acts more as develop non regression. |
+| `SEED7`          | **Nitrogen**   | 🚧 in construction. is going to replace progressively Phosphore.                                                                                                                                                                                                                                                           |
+
+On top of these, all the seeds are rotated to run as non regression against develop so we can detect more problems with all the seeds. This happens every 8 hours.
+
 ## Glossary
 
 ### Spec
