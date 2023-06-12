@@ -8,6 +8,7 @@ In the devtools console :
     let win = remote.getCurrentWindow()
     win.send('deep-linking','ledgerlive://what/you/want')
 
+
 # Testing and debugging deep linking in LLD - the painful way
 
 -> go this way when it mostly works, but you want to test/debug real integration.
