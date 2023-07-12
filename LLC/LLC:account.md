@@ -24,7 +24,7 @@ Most of the time, a transaction "contains" one operation. But in some blockchain
 
 ## The types
 
-In live-common, there are currently 3 types of accounts that are defined in [types/account](/libs/ledgerjs/packages/types-live/src/account.ts):
+In live-common, there are currently 3 types of accounts that are defined in [types/account](../libs/ledgerjs/packages/types-live/src/account.ts):
 
 - `Account` which is a top level account associated to a `CryptoCurrency`.
 - `TokenAccount` which is a nested level account, **inside** an Account and that is associated to a `TokenCurrency`.
