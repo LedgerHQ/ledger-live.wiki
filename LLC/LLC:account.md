@@ -6,13 +6,13 @@ import {} from "@ledgerhq/live-common/lib/account";
 
 **Semantic: What is an Account?**
 
-An account refers to a wallet in wich a user detains assets of a given crypto currency.
+An account refers to a wallet in which a user detains assets of a given crypto currency.
 
 Ledger Live model is essentially an array of `Account`, as many accounts can be created even within the same crypto currency.
 
-More technically, an account is a view of the blockchain in the context of a specific user. While a blockchain tracks the series of transactions and assets activity that happen between addresses, an account interprets that from the point of view of a user who owns a set of addresses and wants to view the associated funds or perform transactions.
+More technically, an account is a view of the blockchain in the context of a specific user. While a blockchain tracks the series of transactions and assets activity that happen between addresses, an account interprets that from the point of view of a user who owns a set of addresses and wants to view the associated funds or performs transactions.
 
-In the end, what the user wants to see is his balance, a historic graph, and a series of past operations that were performed. Nevertheless, moving from the blockchain to the concept of account is not a straightforward process (in blockchains like Bitcoin, the concept of account does not exist – you don't create or destroy, this concept is a view, a lense, that we abstract for the user).
+In the end, what the user wants to see is his balance, a historical graph and past operations. Nevertheless, moving from the blockchain to the concept of account is not a straightforward process (in blockchains like Bitcoin, the concept of account does not exist – you don't create or destroy, this concept is a view, a lens, that we abstract for the user).
 
 **Semantic: What is an Operation?**
 
