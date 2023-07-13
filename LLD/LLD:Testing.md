@@ -81,7 +81,11 @@ pnpm desktop test:playwright apps/ledger-live-desktop/tests/specs/onboarding/
 ```
 Run all the tests
 ```
-pnpm desktop test:playwright
+pnpm desktop test:playwright:all
+```
+Run smoke tests
+```
+pnpm desktop test:playwright:smoke
 ```
 Run all tests matching a tag
 ```
