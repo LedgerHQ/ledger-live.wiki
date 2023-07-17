@@ -1,6 +1,6 @@
 # `CurrencyBridge`: scan accounts with a device
 
-> Prerequisite: [Currency](./currency.md).
+> Prerequisite: [Currency](./LLC:currency.md).
 
 CurrencyBridge offers a generic abstraction (for all crypto currencies) to add accounts with a Ledger device.
 
@@ -45,12 +45,12 @@ scanAccounts({
 }): Observable<ScanAccountEvent>;
 ```
 
-This technically will derivate addresses/xpubs with the device and iterate on paths while there are accounts. To offer a simple experience for users, it unifies all possible [derivation scheme](./derivation.md) and will emit accounts found in different contexts (for instance legacy, segwit, native segwit, derivation paths of MyEtherWallet,...)
+This technically will derivate addresses/xpubs with the device and iterate on paths while there are accounts. To offer a simple experience for users, it unifies all possible [derivation scheme](./LLC:derivation.md) and will emit accounts found in different contexts (for instance legacy, segwit, native segwit, derivation paths of MyEtherWallet,...)
 
-- `currency`: [CryptoCurrency](./currency.md). The crypto currency to start accounts on.
-- `deviceId`: string. identify a [device](./hw.md) to use for scanning accounts.
+- `currency`: [CryptoCurrency](./LLC:currency.md). The crypto currency to start accounts on.
+- `deviceId`: string. identify a [device](./LLC:hw.md) to use for scanning accounts.
 - `syncConfig`: [SyncConfig](../src/types/pagination.ts). Configure user specifics like pagination,...
-- `scheme`: ?[DerivationMode](./derivation.md). Optionally filter a specific mode to filter.
+- `scheme`: ?[DerivationMode](./LLC:derivation.md). Optionally filter a specific mode to filter.
 
 It emits an observable of `ScanAccountEvent`, which at the moment is only one event:
 
@@ -81,7 +81,7 @@ takes in parameter the same data that is returned by `preload()` (serialized for
 
 > N.B. Both preload() and hydrate() implementation are expected to have side effects in live-common (with caches). That technically makes live-common a [non-pure library](https://webpack.js.org/guides/tree-shaking/).
 
-In live-common lifecycle, Preload/Hydrate must have been resolved before doing scan accounts or using [AccountBridge](./AccountBridge.md) of the associated currency.
+In live-common lifecycle, Preload/Hydrate must have been resolved before doing scan accounts or using [AccountBridge](./LLC:AccountBridge.md) of the associated currency.
 
 **This allows to implement cache system and typically make Ledger Live resilient to network being down.** The fact it's guaranteed that preload() was done as soon as accounts were loaded makes it possible to have data cached and hydrated without network.
 

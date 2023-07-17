@@ -1,6 +1,6 @@
 # `AccountBridge`: synchronize an account and perform transaction
 
-> - Prerequisite: [Account](./account.md).
+> - Prerequisite: [Account](./LLC:account.md).
 > - See also: [gist: transaction with a Ledger device](./docs/gist-tx.md)
 
 AccountBridge offers a generic abstraction to synchronize accounts and perform transactions.
@@ -117,7 +117,7 @@ For two reasons at least:
 
 The `AccountBridge` allow to create and perform blockchain transactions.
 
-Each AccountBridge and typically each [cryptocurrency family](./currency.md) will have a great variety of fields. Different blockchains have different purposes: Bitcoin is a store of value, Ethereum is a smart contract system where you can also have tokens, Tezos have a delegation mechanism (Proof of Stake),...
+Each AccountBridge and typically each [cryptocurrency family](./LLC:currency.md) will have a great variety of fields. Different blockchains have different purposes: Bitcoin is a store of value, Ethereum is a smart contract system where you can also have tokens, Tezos have a delegation mechanism (Proof of Stake),...
 
 As we want our _live-common_ library to be as typed as possible, we want to express this in types without having to define too much super type that would not scale many coin integrations. Each Bridge implementation, under the different [src/families](../src/families), can provide their own Transaction type.
 
