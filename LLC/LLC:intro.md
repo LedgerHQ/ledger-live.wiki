@@ -10,11 +10,11 @@ Contributing to Ledger Live is actually likely going to happen in this library.
 
 We can highlight this library have:
 
-- [**Currency models**](./LLC:currency.md) logic: Fiat and Crypto currencies data, icons and logic (formatters, parsers,...).
-- [**Account models**](./LLC:account.md) logic: all helpers to display accounts and portfolio to the user.
+- [**Currency models**](./LLC:currency) logic: Fiat and Crypto currencies data, icons and logic (formatters, parsers,...).
+- [**Account models**](./LLC:account) logic: all helpers to display accounts and portfolio to the user.
 - **Hardware Wallet logic** for all interaction with our devices.
-- **Manager logic** including [apps store logic](./LLC:apps.md) and firmware updates.
-- [CurrencyBridge](./LLC:CurrencyBridge.md) and [AccountBridge](./LLC:AccountBridge.md) logic: All the logic needed for **Add Accounts** (scan accounts from Ledger devices), **Receive flow** (get account addresses), **Send flow** (blockchain transactions), and beyond... (specific currency feature are possible. Tezos staking is one example)
+- **Manager logic** including [apps store logic](./LLC:apps) and firmware updates.
+- [CurrencyBridge](./LLC:CurrencyBridge) and [AccountBridge](./LLC:AccountBridge) logic: All the logic needed for **Add Accounts** (scan accounts from Ledger devices), **Receive flow** (get account addresses), **Send flow** (blockchain transactions), and beyond... (specific currency feature are possible. Tezos staking is one example)
 - Countervalues logic: converting crypto currencies amount to fiat amounts.
 
 ### What remains on user land
@@ -38,7 +38,7 @@ For instance, the Manager apps logic is imported from `@ledgerhq/live-common/lib
 
 Ledger Live Common is designed to have very generic models (for currencies, accounts) but to also facilitate new coin integrations and via different ways (pure JS implementation, lib-ledger-core integrations,...).
 
-[More information in Coin Integration Introduction...](./LLC:ci-intro.md)
+[More information in Coin Integration Introduction...](./LLC:ci-intro)
 
 ### The tech stack
 

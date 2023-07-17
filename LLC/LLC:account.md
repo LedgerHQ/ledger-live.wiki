@@ -30,7 +30,7 @@ In live-common, there are currently 3 types of accounts that are defined in [typ
 - `TokenAccount` which is a nested level account, **inside** an Account and that is associated to a `TokenCurrency`.
 - `ChildAccount` which is a variant of TokenAccount but more in context of a `CryptoCurrency` (typically used for Tezos)
 
-Like for [Currency](./LLC:currency.md), we also have a discriminator `.type` field.
+Like for [Currency](./LLC:currency), we also have a discriminator `.type` field.
 
 ### Account
 
@@ -61,17 +61,17 @@ type Account = {
 ```
 
 - `id` is a unique account identifier that we build up with many pieces of information. It's generally composed of 5 parts split by a `:` with:
-  - `implementation` the implementation that the account is using (typically `js` or `libcore`). It directly maps the account to use the corresponding [AccountBridge](./LLC:AccountBridge.md).
+  - `implementation` the implementation that the account is using (typically `js` or `libcore`). It directly maps the account to use the corresponding [AccountBridge](./LLC:AccountBridge).
   - `version` a version number required to allow a migration system (changing it usually will force a recalculation of operations).
   - `currencyId` tracks the unique id of currency.
   - `xpubOrAddress` is the "restore key" which is either an xpub or an address. Basically a way (combined with some other fields) to restore the account information.
-  - `derivationMode` will be one of the derivation modes associated with the currency. See [derivation documentation](./LLC:derivation.md).
+  - `derivationMode` will be one of the derivation modes associated with the currency. See [derivation documentation](./LLC:derivation).
 - `seedIdentifier` is a unique way to identify a seed associated with the account. The important criteria is it MUST be different between 2 seeds but it SHOULD be the same within siblings accounts inside a given `derivationMode`. We will usually use, in the context of BIP44, the pubKey at `purpose'/coinType'`. For other accounts that don't use BIP44, we have simply used the account address.
 - `xpub` is the xpub if relevant. This information is redundant with the `id` and might be eventually dropped.
-- `derivationMode` identifies the derivation scheme that is used. See [derivation documentation](./LLC:derivation.md). example of values: `segwit`, `unsplit`, `native_segwit`,...
+- `derivationMode` identifies the derivation scheme that is used. See [derivation documentation](./LLC:derivation). example of values: `segwit`, `unsplit`, `native_segwit`,...
 - `index` is the index of the account among a given `derivationMode`.
 - `freshAddress` is the "next" public address where a user should receive funds. In the context of Bitcoin, the address is "renewed" each time funds are received in order to allow some privacy. In other blockchains, the address might never change.
-- `freshAddressPath` represents the ["derivation path"](./LLC:derivation.md) where the `freshAddress` was taken from.
+- `freshAddressPath` represents the ["derivation path"](./LLC:derivation) where the `freshAddress` was taken from.
 - `freshAddresses` is an array of "future" fresh addresses. It is a generalization of `freshAddress` and `freshAddressPath` (which will eventually deprecate them).
 - `name` is the name of the account that the user has set. It is not saved or restored from any place but is defined by the user and locally saved.
 - `balance` represents the total amount of assets that this account holds.
