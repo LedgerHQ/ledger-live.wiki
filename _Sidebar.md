@@ -5,8 +5,6 @@
 ---
 
 - **Ledger Live Desktop**
-  - [Architecture]()
-  - [Analytics]()
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking)
     - [Test and debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking:TestAndDebug)
   - [Mocking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Mocking)
