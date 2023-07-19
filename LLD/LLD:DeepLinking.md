@@ -85,3 +85,13 @@ Keep in mind that everything after an anchor tag is client side (in this case Le
 
         - *APP_ID* => the url param app id
         - *?params* => the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
+
+- **_earn_** 🠒 Earn Dashboard
+
+  `ledgerlive://earn` will redirect to earn dashboard page
+
+  `ledgerlive://earn?action=stake` will open staking flow
+
+  `ledgerlive://earn?action=stake-account&accountId=1` will open staking flow with selected account prefilled
+
+  `ledgerlive://earn?action=get-funds&currencyId=ethereum` will open buy drawer with specified currency
