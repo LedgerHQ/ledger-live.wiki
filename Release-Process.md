@@ -4,7 +4,7 @@
 
 ### Create Release
 
-Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create.yml) workflow is the first thing that needs to be run.  
+Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create.yml) workflow is the first thing that needs to be run.
 
 **Here is what happens under the hood:**
 
@@ -38,7 +38,7 @@ If affected by a changeset [**Ledger Live Mobile**](https://github.com/LedgerHQ/
 If any errors or blocking issues for a particular release is found fixes will be pushed directly on the `release` branch.
 Each push will trigger the delivery of pre-release versions and desktop/mobile builds if they were **affected.**
 
-Adding **changelogs** during this step is also very much encouraged. 
+Adding **changelogs** during this step is also very much encouraged.
 When the pre-release is ready for QA, you can ask QA to validate this pre-releases build.
 
 ### Prepare Release
@@ -66,7 +66,6 @@ cf. image bellow for difference between a required job and a non required one
 
 If the version number is bad in a package.json file, there is probably a problem in changesets. Please fix it in this case.
 
-
 E.g. For a normal release, if the previous version of LLM is "3.12.X" and you want to release "3.13" LLM, the "package.json" should have the version number "3.13.0-next.X" in release branch at that time. For a hot fix release, if you want to make a hot fix release based on "3.12.0", the "package.json" should have the version number "3.12.1-hotfix.X" in hotfix branch.
 
 ##### 🚨 A hotfix targeting `main` happened while the current `release` branch was alive
@@ -82,14 +81,15 @@ This is the last step before the branch gets merged back into `main` and `develo
 ##### 🫵 Important for LLM release (Solana Dapp Store)
 
 This is the last step before the branch gets merged back into `main` and `develop`. Before doing this, make sure the **Solana Dapp Store** config file has been updated accordingly. It is found in:
+
 ```
 ./apps/ledger-live-mobile/android/dapp-store/config.yml
 ```
+
 The bare minimum should be to at least update the `new_in_version` section of the file with the release notes, as well as the `short_description` field where we need to replace the version number.
 Please refer to the [Solana Dapp Store Publishing Doc](https://github.com/solana-mobile/dapp-publishing/blob/main/docs/PUBLISHING.md#configure-the-publishing-details-for-your-dapp) for more informations
 Also make sure there are enough Solana on the release account.
 
- 
 #### 🧑‍🎓 Here is what happens under the hood when triggering the "Prepare Release" action
 
 - The `release` branch is checked out and becomes the active branch
@@ -185,8 +185,8 @@ pnpm changeset publish
 
 # Hotfix
 
-If we need to patch something already in production, we have prepared a hotfix flow.  
-Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create-hotfix.yml) action.  
+If we need to patch something already in production, we have prepared a hotfix flow.
+Use the [Create Hotfix](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create-hotfix.yml) action.
 
 **Here is what happens under the hood:**
 
@@ -201,6 +201,8 @@ pnpm changeset pre enter hotfix
 From there, pushing to this branch will create a pre-release version of the affected apps and libs under the `hotfix` pre-release channel.
 
 > Don't forget about changelogs !
+
+> ⚠ A PR has been created from the hotfix branch to main, make sure to check the changes it contains before the next step, espacially make sure develop wasn't merged in hotfix by mistake
 
 Then, we can ask for QA validation for this pre-release build if necessary.
 Once we are done fixing the issue, we do the checks as those in "prepare release" in normal release process if applicable.
@@ -268,5 +270,5 @@ Every night, the cron will perform all the necessary steps to publish libraries 
 
 ### Downloads
 
-**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/latest/{os}`.  
+**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/latest/{os}`.
 **Ledger Live Mobile** will be pushed to their respective stores.
