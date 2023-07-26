@@ -21,6 +21,7 @@ pnpm mobile detox clean-framework-cache && pnpm mobile detox build-framework-cac
 pnpm mobile e2e:build -c android.emu.debug
 pnpm mobile e2e:build -c ios.sim.debug
 ```
+
 It's also a good idea to build the Dummy Live Apps as they are used in the Live SDK and Wallet API E2E tests for both LLM and LLD:
 `pnpm test-utils dummy-apps:install && pnpm test-utils dummy-apps:build`
 
