@@ -17,7 +17,6 @@ pnpm clean
 pnpm i --filter="live-mobile..." --filter="ledger-live" --no-frozen-lockfile --unsafe-perm
 pnpm mobile pod
 pnpm build:llm:deps
-pnpm mobile detox clean-framework-cache && pnpm mobile detox build-framework-cache
 pnpm mobile e2e:build -c android.emu.debug
 pnpm mobile e2e:build -c ios.sim.debug
 ```
@@ -46,7 +45,7 @@ Most of the setup is taken care of in the React Native docs, but you will have t
 - XCode and XCode command line tools - run `xcode-select -v` and `xcrun --version` to make sure these are working
 - `rbenv` is installed and `which ruby` points to an `rbenv` shim, not `usr/bin/ruby`. Be sure to follow the steps in the RN guide to add `rbenv` to your shell profile.
 - An iPhone simulator for iPhone 13 - open Xcode > Window > Devices and Simulators > Simulators > Add a new device from the '+' sign in the bottom right corner.
-- `applesimutils` is installed via npm.
+- `applesimutils` is installed. ( https://github.com/wix/AppleSimulatorUtils )
 
 ### Tips for Android setup
 
