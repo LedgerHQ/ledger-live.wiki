@@ -4,7 +4,7 @@ Before considering using a library or contributing to it, it's important to unde
 
 ### The entry to Ledger Live
 
-Ledger Live Common is [Ledger Live](https://github.com/LedgerHQ/ledger-live-desktop)'s business logic library.
+Ledger Live Common is [Ledger Live](https://github.com/LedgerHQ/ledger-live)'s business logic library.
 
 Contributing to Ledger Live is actually likely going to happen in this library.
 
@@ -21,12 +21,12 @@ We can highlight this library have:
 
 This library does not have/is agnostic of:
 
-- The actual HW transport you use. But you can easily find one on [ledgerjs libraries](https://github.com/LedgerHQ/ledgerjs) (or implement your own). _There are many communication channel possible: webusb, u2f, webhid, webble, node-hid, react-native-hid, react-native bluetooth,...)_
+- The actual HW transport you use. But you can easily find one on [ledgerjs libraries](https://github.com/LedgerHQ/ledger-live/tree/main/libs/ledgerjs#ledgerhqhw-transport-) (or implement your own). _There are many communication channel possible: webusb, u2f, webhid, webble, node-hid, react-native-hid, react-native bluetooth,...)_
 - A [lib-ledger-core](https://github.com/LedgerHQ/lib-ledger-core) implementation (but you can attach a binding easily)
 
-### One library, multiple usecases
+### One library, multiple use cases
 
-Ledger Live is one monolithic library that glue everything together, yet things are decoupled in a way that you can still use it for specific usecase without importing everything in the final bundle.
+Ledger Live is one monolithic library that glues everything together, yet things are decoupled in a way that you can still use it for specific use cases without importing everything in the final bundle.
 
 This works by having multiple entry points.
 
@@ -42,10 +42,7 @@ Ledger Live Common is designed to have very generic models (for currencies, acco
 
 ### The tech stack
 
-We use FlowType for type safety. There are plan to eventually migrate to TypeScript but no ETA yet.
-
-On top of Flowtype, we also use a extended set of JS incoming features like React, import syntax, class properties,... Therefore Babel is used to transpile our code from `src/` folder to `lib/` folder. (see
-`.babelrc`)
+We use TypeScript.
 
 > This is purely an internal technology, the target module is a regular JavaScript package and `@ledgerhq/live-common` can totally be used in JS context.
 
