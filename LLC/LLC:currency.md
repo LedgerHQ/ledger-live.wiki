@@ -5,7 +5,7 @@ They all share similar concepts but have specifics.
 
 ## The types
 
-The types are defined in [types/currencies](../src/types/currencies.ts).
+The types are defined in [types/currencies](https://github.com/LedgerHQ/ledger-live/blob/main/libs/ledgerjs/packages/types-cryptoassets/src/index.ts).
 
 live-common exposes 3 different types: `CryptoCurrency`, `TokenCurrency` and `FiatCurrency`.
 It also exposes a union type `Currency` that is either of these 3 types. _Make sure you use the correct type, sometimes you want the union type Currency, sometimes you are really in the context of a CryptoCurrency_.
