@@ -69,6 +69,11 @@ pnpm desktop build:testing
 
 > It must generate bundles in `apps/ledger-live-desktop/.webpack/` directory.
 
+Install the playwright dependencies
+```
+pnpm desktop exec playwright install --with-deps chromium
+```
+
 ## Run tests
 
 Run a single test
