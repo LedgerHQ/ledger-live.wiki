@@ -273,10 +273,10 @@ Source code: https://github.com/LedgerHQ/ledger-live-internal-tests/tree/master/
 | ---------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SEED1`          | **Mère Denis** | **stability tests** decommissioned for the bot itself but useful for its huge accounts. We still call it once per week to detect possible extra checks but it will likely find no transactions to do anymore (funds are out).                                                                                              |
 | `SEED2`          | **Carbone**    | **Non regression on main branch, Staging explorers** <br/> - Triggered **once per week day** for **bitcoin** and **ethereum** families on staging explorers.                                                                                                                                                               |
-| `SEED3`          | **Silicium**   | **Role to be defined**                                                                                                          |
-| `SEED4`          | **Mooncake**   | **Role to be defined**                                                                             |
+| `SEED3`          | **Silicium**   | Available for manual runs                                                                                                         |
+| `SEED4`          | **Mooncake**   | Available for manual runs                                                                            |
 | `SEED5`          | **Oxygen**     | Used for **costly** non regression on develop branch **weekly** with Production explorers. <br/>We don’t want to run it as often as Nitrogen.                                                                                                                                             |
-| `SEED6`          | **Phosphore**  | Was used for non regression on develop, can be used for its big history |
+| `SEED6`          | **Phosphore**  | Available for manual runs |
 | `SEED7`          | **Nitrogen**   | **Daily non regression on develop**                                                                                                                                                                                                                                                         |
 
 On top of these, all the seeds are rotated to run as non regression against develop so we can detect more problems with all the seeds. This happens every 8 hours.
