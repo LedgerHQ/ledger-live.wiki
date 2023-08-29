@@ -86,7 +86,7 @@ pnpm desktop test:playwright apps/ledger-live-desktop/tests/specs/onboarding/
 ```
 Run all the tests
 ```
-pnpm desktop test:playwright:all
+pnpm desktop test:playwright
 ```
 Run smoke tests
 ```
