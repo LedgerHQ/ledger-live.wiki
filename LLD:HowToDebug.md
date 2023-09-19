@@ -4,7 +4,7 @@ LLD is an Electron app that have 3 processes: the **main process** (which initia
 
 Each kind of bug may requires different approach and it will require you to first identify where you need to investigate (on which process).
 
-## How to access logs
+## How to access logs / general way to investigate things
 
 Ledger Live produces logs that can be useful to understand the state and behaviour of a Ledger Live instance. We may ask users to "export the logs" to also be able to put ourself in the foot of the user. There are therefore two kinds of logs investigation:
 
