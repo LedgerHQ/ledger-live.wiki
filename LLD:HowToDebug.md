@@ -15,6 +15,8 @@ Ledger Live produces logs that can be useful to understand the state and behavio
   - you can do so at any point in time using Ctrl+E. Some in-app button can also appear to do the same action (typically in context of a crash)
   - Once you have saved the associated text/json file, it can be opened with https://live.ledger.tools/logsviewer . The tools offer useful feature like: the ability to see the logs, the ease to export the APDU (binary exchange with the device), the ability to recompose a "app.json" to facilitate an engineer to open Ledger Live with _similar_ user data.
 
+- `ELECTRON_ENABLE_LOGGING=1` can also be used to display logs from renderer directly on the terminal.
+
 ## How to debug: "Ledger Live window never appears"
 
 If Ledger Live window never appears, you are possibly looking at a bug in `ledger-live-desktop/src/main`. you will want to look at the Terminal logs. you need to deeply look at the logs from your console after running `pnpm lld:dev`. If it's on a Release, you also will need to run the binary with the terminal (for instance on Mac, you run `/Applications/Ledger\ Live.app/Contents/MacOS/Ledger\ Live` on a terminal)
