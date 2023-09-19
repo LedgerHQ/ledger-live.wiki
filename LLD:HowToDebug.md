@@ -19,6 +19,8 @@ Ledger Live produces logs that can be useful to understand the state and behavio
 
 If Ledger Live window never appears, you are possibly looking at a bug in `ledger-live-desktop/src/main`. you will want to look at the Terminal logs. you need to deeply look at the logs from your console after running `pnpm lld:dev`. If it's on a Release, you also will need to run the binary with the terminal (for instance on Mac, you run `/Applications/Ledger\ Live.app/Contents/MacOS/Ledger\ Live` on a terminal)
 
+Still stuck in dev mode? You may want to comment out `show: false,` in window-lifecycle.ts to force the appearance of the window straight from the beginning before a possible failure to eventually `.show()` it.
+
 ## How to debug: "Ledger Live never loads, splash screen forever"
 
 If Ledger Live window keep showing you a spinner and never loads, you are possibly looking at a bug in `ledger-live-desktop/src/renderer` init scripts. It can mean anything but basically the JavaScript boot scripts likely have an error (a library critically fail to load, a syntax error somewhere, issues in the root components, etc..). you will want to look at the Chromium Dev Tools logs (run again with DEV_TOOLS=1 and look at the console). If you didn't change anything, you can try to clean and rebuild the app, or reset the user data folder (corrupted app.json?)
