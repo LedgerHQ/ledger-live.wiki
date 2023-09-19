@@ -9,6 +9,7 @@
     - [Test and debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking:TestAndDebug)
   - [Mocking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Mocking)
   - [Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Testing)
+  - [How to Debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:HowToDebug)
 - **Ledger Live Mobile**
   - [Detailed Linux Setup](https://github.com/LedgerHQ/ledger-live/wiki/LLM:LinuxSetup)
   - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
