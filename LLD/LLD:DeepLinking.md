@@ -14,7 +14,7 @@ Some routes allow you to use query params to pass additional context.
 
 ⚠️ You **should not** use anchor tag inside your deeplink ⚠️ 
 
-This is especially true for [discover related deeplinks](#discover---live-discover-catalog).
+This is especially true for [discover related deeplinks](#discoverliveappid---live-discover-catalog).
  
 Keep in mind that everything after an anchor tag is client side (in this case Ledger Live) and will then not be forwarded to the liveApp (even query params). Have a look at [this](https://stackoverflow.com/questions/12682952/proper-url-forming-with-a-query-string-and-an-anchor-hashtag) resource for more context.
 
