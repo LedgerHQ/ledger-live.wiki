@@ -14,7 +14,7 @@ Some routes allow you to use query params to pass additional context.
 
 ⚠️ You **should not** use anchor tag inside your deeplink ⚠️ 
 
-This is especially true for discover related deeplinks (cf. **_discover_** entries bellow)
+This is especially true for [discover related deeplinks](#discover---live-discover-catalog).
  
 Keep in mind that everything after an anchor tag is client side (in this case Ledger Live) and will then not be forwarded to the liveApp (even query params). Have a look at [this](https://stackoverflow.com/questions/12682952/proper-url-forming-with-a-query-string-and-an-anchor-hashtag) resource for more context.
 
@@ -73,10 +73,14 @@ Only currency supported is currently tezos.
 
 ### `buy` - Buy Crypto Flow
 
+Parameters: None
+
 Examples:
 - `ledgerlive://buy` will redirect to buy page
 
 ### `swap` - Swap Crypto Flow
+
+Parameters: None
 
 Examples:
 - `ledgerlive://swap` will redirect to swap page
@@ -84,7 +88,7 @@ Examples:
 ### `myledger` - Device Management Flow
 
 Parameters:
-- *installApp* (**optional**): the search query to be pre-filled when MyLedger opens
+- *installApp*: the search query to be pre-filled when MyLedger opens
 
 Examples:
 - `ledgerlive://myledger` will redirect to MyLedger page
@@ -93,8 +97,8 @@ Examples:
 ### `discover` - Live Discover Catalog
 
 Parameters:
-- *APP_ID*: the url param app id
-- *&{params}*: the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
+- *APP_ID*:  the url param app id
+- *&{params}*:  the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
 
 Examples:
 - `ledgerlive://discover` will redirect to discover page
@@ -108,3 +112,10 @@ Examples:
 - `ledgerlive://earn?action=stake` will open staking flow
 - `ledgerlive://earn?action=stake-account&accountId=1` will open staking flow with selected account prefilled
 - `ledgerlive://earn?action=get-funds&currencyId=ethereum` will open buy drawer with specified currency
+
+### `market` - Live Market Page
+
+Parameters: None
+
+Examples:
+- `ledgerlive://market` will redirect to market page
