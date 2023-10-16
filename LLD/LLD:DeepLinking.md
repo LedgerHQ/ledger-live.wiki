@@ -20,21 +20,21 @@ Keep in mind that everything after an anchor tag is client side (in this case Le
 
 ### `portfolio` - Portfolio Page (default landing)
 
-Parameters: None
+Query String Parameters: None
 
 Examples: 
 - `ledgerlive://` _or_ `ledgerlive://portfolio`
 
 ### `accounts` - Accounts Page
 
-Parameters: None
+Query String Parameters: None
 
 Examples:
 - `ledgerlive://accounts` will redirect to accounts page
 
 ### `account` - Account Page
 
-Parameters:
+Query String Parameters:
   - _currency_ (**required**): the ticker or name of the currency 
 
 Examples:
@@ -42,7 +42,7 @@ Examples:
 
 ### `send` - Send Flow
 
-Parameters:
+Query String Parameters:
   - *currency* (**required**): the ticker of the currency 
   - *amount*: the amount to send
   - *recipient*: the address to send to
@@ -51,11 +51,11 @@ Examples:
 
 - `ledgerlive://send` will redirect to send page
 - `ledgerlive://send?currency=ethereum` will redirect to send page with the first ethereum account found
-- `ledgerlive://send?currency=ethereum&recipient=0xex...xxx&amount=3` will redirect to send page with the first ethereum account found and recipient and amount prefilled
+- `ledgerlive://send?currency=ethereum&recipient=0xex...xxx&amount=3` will redirect to send page with the first ethereum account found and recipient and amount pre-filled
 
 ### `receive` - Receive Flow
 
-Parameters:
+Query String Parameters:
 - *currency* (**required**): the ticker or name of the currency 
 
 Examples:
@@ -63,7 +63,7 @@ Examples:
 
 ### `delegate` - Delegate Flow
 
-Parameters:
+Query String Parameters:
 - *currency* (**required**): the ticker or name of the currency 
 
 Examples:
@@ -73,32 +73,34 @@ Only currency supported is currently tezos.
 
 ### `buy` - Buy Crypto Flow
 
-Parameters: None
+Query String Parameters: None
 
 Examples:
 - `ledgerlive://buy` will redirect to buy page
 
 ### `swap` - Swap Crypto Flow
 
-Parameters: None
+Query String Parameters: None
 
 Examples:
 - `ledgerlive://swap` will redirect to swap page
 
 ### `myledger` - Device Management Flow
 
-Parameters:
+Query String Parameters: None
 - *installApp*: the search query to be pre-filled when MyLedger opens
 
 Examples:
 - `ledgerlive://myledger` will redirect to MyLedger page
 - `ledgerlive://myledger?installApp=bitcoin` will redirect to MyLedger page with a pre-filled search for bitcoin
 
-### `discover` - Live Discover Catalog
+### `discover/:liveAppId/` - Live Discover Catalog
 
-Parameters:
-- *APP_ID*:  the url param app id
-- *&{params}*:  the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
+Url Parameter:
+- *liveAppId* (**optional):  the liveApp id
+
+Query String Parameters:
+- *&{params}*: the url query params that will be transmitted to the liveApp (please refer to each apps documentation in order to use them).
 
 Examples:
 - `ledgerlive://discover` will redirect to discover page
@@ -115,7 +117,7 @@ Examples:
 
 ### `market` - Live Market Page
 
-Parameters: None
+Query String Parameters: None
 
 Examples:
 - `ledgerlive://market` will redirect to market page
