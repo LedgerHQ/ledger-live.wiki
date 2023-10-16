@@ -8,91 +8,103 @@ Currently, Ledger Live will open with this scheme:
 
 ## Routing
 
-_Every route is preceded by the protocol `ledgerlive://`
+Every route is preceded by the protocol `ledgerlive://`.
 
 Some routes allow you to use query params to pass additional context.
 
 ⚠️ You **should not** use anchor tag inside your deeplink ⚠️ 
 
-This is especially true for discover / platform related deeplinks (cf. **_discover_** entries bellow)
+This is especially true for discover related deeplinks (cf. **_discover_** entries bellow)
  
-Keep in mind that everything after an anchor tag is client side (in this case Ledger Live) and will then not be forwarded to the platform app (even query params). Have a look at [this](https://stackoverflow.com/questions/12682952/proper-url-forming-with-a-query-string-and-an-anchor-hashtag) resource for more context.
+Keep in mind that everything after an anchor tag is client side (in this case Ledger Live) and will then not be forwarded to the liveApp (even query params). Have a look at [this](https://stackoverflow.com/questions/12682952/proper-url-forming-with-a-query-string-and-an-anchor-hashtag) resource for more context.
 
-- **_portfolio_** 🠒 Portfolio page (default landing)
+### `portfolio` - Portfolio Page (default landing)
 
-  `ledgerlive://` _or_ `ledgerlive://portfolio`
+Parameters: None
 
-- **_accounts_** 🠒 Accounts Page
+Examples: 
+- `ledgerlive://` _or_ `ledgerlive://portfolio`
 
-  `ledgerlive://accounts` will redirect to accounts page
+### `accounts` - Accounts Page
 
-- **_account?currency_** 🠒 Account Page
+Parameters: None
 
-  `ledgerlive://account?currency=btc` will open first bitcoin account found
+Examples:
+- `ledgerlive://accounts` will redirect to accounts page
 
-  - _currency_ => the ticker or name of the currency **required**
+### `account` - Account Page
 
-- **_send?currency?amount?recipient_** 🠒 Send Flow
+Parameters:
+  - _currency_ (**required**): the ticker or name of the currency 
 
-  `ledgerlive://send` will redirect to send page
+Examples:
+ - `ledgerlive://account?currency=btc` will open the first bitcoin account found
 
-      	`ledgerlive://send?currency=ethereum` will redirect to send page with the first ethereum account found
+### `send` - Send Flow
 
-  `ledgerlive://send?currency=ethereum&recipient=0xex...xxx&amount=3` will redirect to send page with the first ethereum account found and recipient and amount prefilled
+Parameters:
+  - *currency* (**required**): the ticker of the currency 
+  - *amount*: the amount to send
+  - *recipient*: the address to send to
 
-      	- *currency* => the ticker of the currency **required**
-      	- *amount* => the amount to send
-      	- *recipient* => the address to send to
+Examples:
 
-- **_receive?currency_** 🠒 Receive Flow
+- `ledgerlive://send` will redirect to send page
+- `ledgerlive://send?currency=ethereum` will redirect to send page with the first ethereum account found
+- `ledgerlive://send?currency=ethereum&recipient=0xex...xxx&amount=3` will redirect to send page with the first ethereum account found and recipient and amount prefilled
 
-  `ledgerlive://receive?currency=ethereum` will redirect to receive page with the first ethereum account found
+### `receive` - Receive Flow
 
-      	- *currency* => the ticker or name of the currency **required**
+Parameters:
+- *currency* (**required**): the ticker or name of the currency 
 
-- **delegate?currency\_** 🠒 Delegate Flow
+Examples:
+- `ledgerlive://receive?currency=ethereum` will redirect to receive page with the first ethereum account found
 
-      	`ledgerlive://delegate?currency=tezos` will redirect to delegation page with the first tezos account found
+### `delegate` - Delegate Flow
 
-      	- *currency* => the ticker or name of the currency **required**
+Parameters:
+- *currency* (**required**): the ticker or name of the currency 
+
+Examples:
+- `ledgerlive://receive?currency=tezos` will redirect to receive page with the first tezos account found
 
 Only currency supported is currently tezos.
 
-* **\_buy** 🠒 Buy Crypto Flow
+### `buy` - Buy Crypto Flow
 
-  `ledgerlive://buy` will redirect to buy page
+Examples:
+- `ledgerlive://buy` will redirect to buy page
 
-* **_swap_** 🠒 Swap Crypto Flow
+### `swap` - Swap Crypto Flow
 
-  `ledgerlive://swap` will redirect to swap page
+Examples:
+- `ledgerlive://swap` will redirect to swap page
 
-* **_manager_** 🠒 Device Management Flow
+### `myledger` - Device Management Flow
 
-  `ledgerlive://manager` will redirect to manager page
+Parameters:
+- *installApp* (**optional**): the search query to be pre-filled when MyLedger opens
 
-* **_manager?installApp_** 🠒 Device Management Flow
+Examples:
+- `ledgerlive://myledger` will redirect to MyLedger page
+- `ledgerlive://myledger?installApp=bitcoin` will redirect to MyLedger page with a pre-filled search for bitcoin
 
-  `ledgerlive://manager?installApp=bitcoin` will redirect to manager page with a pre-filled search for bitcoin
+### `discover` - Live Discover Catalog
 
-        - *installApp* => the search query to be pre-filled when the manager opens
+Parameters:
+- *APP_ID*: the url param app id
+- *&{params}*: the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
 
-- **_discover_** 🠒 Live discover catalog
+Examples:
+- `ledgerlive://discover` will redirect to discover page
+- `ledgerlive://discover/paraswap` will redirect to the discover catalog page of Paraswap
+- `ledgerlive://discover/paraswap?accountId=1` will redirect to the discover catalog page of Paraswap with a pre-selected first account
 
-  `ledgerlive://discover` will redirect to discover page
+### `earn` - Earn Dashboard
 
-- **_discover/:APP_ID?params..._** 🠒 Live discover catalog
-
-  `ledgerlive://discover/paraswap?accountId=1` will redirect to the discover catalog page of paraswa with a pre-selected first account
-
-        - *APP_ID* => the url param app id
-        - *?params* => the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
-
-- **_earn_** 🠒 Earn Dashboard
-
-  `ledgerlive://earn` will redirect to earn dashboard page
-
-  `ledgerlive://earn?action=stake` will open staking flow
-
-  `ledgerlive://earn?action=stake-account&accountId=1` will open staking flow with selected account prefilled
-
-  `ledgerlive://earn?action=get-funds&currencyId=ethereum` will open buy drawer with specified currency
+Examples:
+- `ledgerlive://earn` will redirect to earn dashboard page
+- `ledgerlive://earn?action=stake` will open staking flow
+- `ledgerlive://earn?action=stake-account&accountId=1` will open staking flow with selected account prefilled
+- `ledgerlive://earn?action=get-funds&currencyId=ethereum` will open buy drawer with specified currency
