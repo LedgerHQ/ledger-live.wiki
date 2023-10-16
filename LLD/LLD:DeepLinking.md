@@ -97,7 +97,7 @@ Examples:
 ### `discover/:liveAppId/` - Live Discover Catalog
 
 Url Parameter:
-- *liveAppId* (**optional):  the liveApp id
+- *liveAppId* (**optional**):  the liveApp id
 
 Query String Parameters:
 - *&{params}*: the url query params that will be transmitted to the liveApp (please refer to each apps documentation in order to use them).
