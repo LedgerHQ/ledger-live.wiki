@@ -8,7 +8,7 @@ Currently, Ledger Live will open with this scheme:
 
 ## Routing
 
-_Every route is preceded by the protocol \*\*\_ledgerlive://_\*\*\_
+_Every route is preceded by the protocol `ledgerlive://`
 
 Some routes allow you to use query params to pass additional context.
 
@@ -50,12 +50,13 @@ Keep in mind that everything after an anchor tag is client side (in this case Le
 
       	- *currency* => the ticker or name of the currency **required**
 
-- **delegate?currency\_** 🠒 Send Flow
+- **delegate?currency\_** 🠒 Delegate Flow
 
-      	`ledgerlive://delegate?currency=tron` will redirect to delegation page with the first tron account found
+      	`ledgerlive://delegate?currency=tezos` will redirect to delegation page with the first tezos account found
 
       	- *currency* => the ticker or name of the currency **required**
-      	- *validators* => TBD - no ready yet
+
+Only currency supported is currently tezos.
 
 * **\_buy** 🠒 Buy Crypto Flow
 
