@@ -73,7 +73,7 @@ Only currency supported is currently tezos.
 
 ### `buy` - Buy Crypto Flow
 
-Query String Parameters: None
+Query String Parameters: See liveApp documentation
 
 Examples:
 - `ledgerlive://buy` will redirect to buy page
