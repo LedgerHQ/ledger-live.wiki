@@ -1,10 +1,9 @@
-# Deep Linking Ledger Live
+# Deep Linking Ledger Live Desktop 🔗
 
-## Protocols
+It is possible to launch Ledger Live Desktop and open a specific section or modal by using a deep link.
 
-Currently, Ledger Live will open with this scheme:
+All Ledger Live deep links start with the `ledgerlive://` URI.
 
-- ledgerlive://
 
 ## Routing
 
