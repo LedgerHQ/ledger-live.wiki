@@ -1,78 +1,87 @@
-### Deep Linking 🔗
+# Deep Linking Ledger Live Mobile 🔗
 
 [Full documentation is available here](https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-mobile/docs/linking.md)
 ***
 
+It is possible to launch Ledger Live Mobile and open a specific section or modal by using a deep link.
 
-Several URI schemes are available for deep linking from external sources
-They all are prefixed by **_ledgerlive://_**
+All Ledger Live deep links start with the `ledgerlive://` URI.
+
+## Routing
+
+Every route is preceded by the protocol `ledgerlive://`.
 
 Some routes allow you to use query params to pass additional context.
 
 ⚠️ You **should not** use anchor tag inside your deeplink ⚠️ 
 
-This is especially true for discover / platform related deeplinks (cf. **_discover_** entries bellow)
+This is especially true for [discover related deeplinks](#discoverliveappid---live-discover-catalog).
  
-Keep in mind that everything after an anchor tag is client side (in this case Ledger Live) and will then not be forwarded to the platform app (even query params). Have a look at [this](https://stackoverflow.com/questions/12682952/proper-url-forming-with-a-query-string-and-an-anchor-hashtag) resource for more context.
+Keep in mind that everything after an anchor tag is client side (in this case Ledger Live) and will then not be forwarded to the liveApp (even query params). Have a look at [this](https://stackoverflow.com/questions/12682952/proper-url-forming-with-a-query-string-and-an-anchor-hashtag) resource for more context.
 
-- **_portfolio_** 🠒 Portfolio page (default landing)
+### `portfolio` - Portfolio Page (default landing)
 
-  `ledgerlive://` _or_ `ledgerlive://portfolio`
+Query String Parameters: None
 
-- **_account?currency_** 🠒 Account Page
+Examples: 
+- `ledgerlive://` _or_ `ledgerlive://portfolio`
 
-  `ledgerlive://account` will redirect to accounts page
+### `accounts` - Accounts and Account Page
 
-  `ledgerlive://account?currency=btc` will open first bitcoin account found
+Examples:
+ - `ledgerlive://accounts` will redirect to accounts page
+ - `ledgerlive://accounts?currency=btc` will open the first bitcoin account found
+ - `ledgerlive://accounts?currency={{currency}}&address={{my_address}}` should redirect to the corresponding account page if address matching an account is found, if not it falls back to the {{currency}} account page
 
-  `?currency` param can be name or ticker of the currency targeted
+### `send` - Send Flow
 
-  `ledgerlive://accounts?currency={{currency}}&address={{my_address}}` should redirect to the corresponding account page if address matching an account is found, if not it falls back to the {{currency}} asset page
+Examples:
 
-- **_send?currency_** 🠒 Send Flow
+- `ledgerlive://send` will redirect to send page
+- `ledgerlive://send?currency=ethereum` will redirect to send page with ethereum accounts search pre-filled
 
-  `ledgerlive://send` will redirect to send page
+### `receive` - Receive Flow
 
-  `ledgerlive://send?currency=ethereum` will redirect to send page with ethereum accounts search prefilled
+Examples:
+- `ledgerlive://receive` will redirect to receive page
+- `ledgerlive://receive?currency=ethereum` will redirect to receive page with ethereum accounts search pre-filled
 
-- **_receive?currency_** 🠒 Receive Flow
-
-  `ledgerlive://receive` will redirect to receive page
-
-  `ledgerlive://receive?currency=ethereum` will redirect to receive page with ethereum accounts search prefilled
-
-- **_buy/:currency_** 🠒 Buy Crypto Flow
+### `buy` - Buy Crypto Flow
 
   `ledgerlive://buy` will redirect to buy page
 
   `ledgerlive://buy/bitcoin` will redirect to buy page with bitcoin accounts search prefilled
 
-- **_sell/:currency_** 🠒 Sell Crypto Flow
+### `sell` - Sell Crypto Flow
 
   `ledgerlive://sell` will redirect to sell page
 
   `ledgerlive://sell/bitcoin` will redirect to sell page with bitcoin accounts search prefilled
 
-- **_manager_** 🠒 Manager page
+### `myledger` - Device Management Flow
 
   `ledgerlive://manager` will redirect to manager page
 
   `ledgerlive://manager?installApp=bitcoin` will redirect to manager page with "bitcoin" app search prefilled
 
-- **_swap_** 🠒 Swap Crypto Flow
+### `swap` - Swap Crypto Flow
 
   `ledgerlive://swap` will redirect to swap page
 
-- **_discover_** 🠒 Live discover catalog
+### `discover/:liveAppId/` - Live Discover Catalog
 
-  `ledgerlive://discover` will redirect to discover page
+Url Parameter:
+- *liveAppId* (**optional**): the liveApp id
 
-- **_discover/:APP_ID?params..._** 🠒 Live discover catalog
+Query String Parameters:
+- *&{params}*: the url query params that will be transmitted to the liveApp (please refer to each apps documentation in order to use them).
 
-  `ledgerlive://discover/paraswap?accountId=1` will redirect to the discover catalog page of paraswa with a pre-selected first account
+Examples:
+- `ledgerlive://discover` will redirect to discover page
+- `ledgerlive://discover/paraswap` will redirect to the discover catalog page of Paraswap
+- `ledgerlive://discover/paraswap?accountId=1` will redirect to the discover catalog page of Paraswap with a pre-selected first account
 
-        - *APP_ID* => the url param app id
-        - *?params* => the url query params that will be transmitted to the app, you should refer to each apps documentation in order to use them.
+
 
 ### **_Testing on android_** in order to test in debug your link run using [**_adb_**](https://developer.android.com/training/app-links/deep-linking#testing-filters)
 
