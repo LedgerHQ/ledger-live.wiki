@@ -66,7 +66,7 @@ Query String Parameters:
 - *currency* (**required**): the ticker or name of the currency 
 
 Examples:
-- `ledgerlive://receive?currency=tezos` will redirect to receive page with the first tezos account found
+- `ledgerlive://delegate?currency=tezos` will redirect to receive page with the first tezos account found
 
 Only currency supported is currently tezos.
 
