@@ -60,9 +60,12 @@ Examples:
 
 ### `myledger` - Device Management Flow
 
-  `ledgerlive://manager` will redirect to manager page
+Query String Parameters: None
+- *installApp*: the search query to be pre-filled when MyLedger opens
 
-  `ledgerlive://manager?installApp=bitcoin` will redirect to manager page with "bitcoin" app search prefilled
+Examples:
+- `ledgerlive://myledger` will redirect to MyLedger page
+- `ledgerlive://myledger?installApp=bitcoin` will redirect to MyLedger page with a pre-filled search for bitcoin
 
 ### `swap` - Swap Crypto Flow
 
