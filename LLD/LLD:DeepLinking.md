@@ -42,23 +42,24 @@ Examples:
 ### `send` - Send Flow
 
 Query String Parameters:
-  - *currency* (**required**): the ticker of the currency 
+  - *currency* (**optional**): the ticker of the currency 
   - *amount*: the amount to send
   - *recipient*: the address to send to
 
 Examples:
 
-- `ledgerlive://send` will redirect to send page
-- `ledgerlive://send?currency=ethereum` will redirect to send page with the first ethereum account found
+- `ledgerlive://send` will redirect to send page (modal)
+- `ledgerlive://send?currency=ethereum` will redirect to send page with the first ethereum account found, if no account then redirect to Add Account flow with the currency pre-filled
 - `ledgerlive://send?currency=ethereum&recipient=0xex...xxx&amount=3` will redirect to send page with the first ethereum account found and recipient and amount pre-filled
 
 ### `receive` - Receive Flow
 
 Query String Parameters:
-- *currency* (**required**): the ticker or name of the currency 
+- *currency* (**optional**): the ticker or name of the currency 
 
 Examples:
-- `ledgerlive://receive?currency=ethereum` will redirect to receive page with the first ethereum account found
+- `ledgerlive://receive` will redirect to receive page (modal)
+- `ledgerlive://receive?currency=ethereum` will redirect to receive page with the first ethereum account found, if no account then redirect to Add Account flow with the currency pre-filled
 
 ### `delegate` - Delegate Flow
 
