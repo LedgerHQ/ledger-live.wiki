@@ -38,6 +38,16 @@ Query String Parameters:
 
 Examples:
  - `ledgerlive://account?currency=btc` will open the first bitcoin account found
+ - `ledgerlive://account?currency=ethereum&address=0x1fd2c4d9e5Fd4f9B4B..Ec9C40F88324fB` Open 0x1fd2c4d9e5Fd4f9B4B..Ec9C40F88324fB's Account page. If you have same account but on **Polygon** and you change currency with `polygon` then you go to Polygon's Account page
+
+### `add-account` - Add Account Modal
+
+Query String Parameters:
+  - _currency_ (**optional**): the ticker or name of the currency 
+
+Examples:
+ - `ledgerlive://add-account` Opens Add Account Modal
+ - `ledgerlive://add-account?currency=bitcoin` Opens Add Account Modal with Bitcoin pre-filled
 
 ### `send` - Send Flow
 
