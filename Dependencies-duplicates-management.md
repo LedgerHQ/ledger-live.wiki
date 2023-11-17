@@ -27,5 +27,5 @@ pnpm i
 When a dependency, denoted as `<dep>`, is used by multiple packages with specified dependency patterns (e.g., `1.2.*`), and these packages have locked versions at slightly different points (e.g., 1.2.3 and 1.2.4), you can instruct `pnpm` to unify them under a single version, such as 1.2.4. Execute the following command for the desktop project, or use `pnpm -r` to apply it across all libraries:
 
 ```bash
-pnpm desktop <dep>
+pnpm -r up <dep>
 ```
