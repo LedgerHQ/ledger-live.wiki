@@ -1,7 +1,7 @@
 # `AccountBridge`: synchronize an account and perform transaction
 
 > - Prerequisite: [Account](./LLC:account).
-> - See also: [gist: transaction with a Ledger device](./docs/gist-tx.md)
+> - See also: [gist: transaction with a Ledger device](./LLC:gist-tx)
 
 AccountBridge offers a generic abstraction to synchronize accounts and perform transactions.
 
