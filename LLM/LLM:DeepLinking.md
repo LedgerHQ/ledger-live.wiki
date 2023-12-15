@@ -33,6 +33,12 @@ Examples:
  - `ledgerlive://accounts?currency=btc` will open the first bitcoin account found
  - `ledgerlive://accounts?currency={{currency}}&address={{my_address}}` should redirect to the corresponding account page if address matching an account is found, if not it falls back to the {{currency}} account page
 
+### `nftgallery` - NFT Gallery Tab
+
+Examples:
+
+- `ledgerlive://nftgallery` will redirect to NFT Gallery Tab page
+
 ### `send` - Send Flow
 
 Examples:
@@ -83,7 +89,6 @@ Examples:
 - `ledgerlive://discover` will redirect to discover page
 - `ledgerlive://discover/paraswap` will redirect to the discover catalog page of Paraswap
 - `ledgerlive://discover/paraswap?accountId=1` will redirect to the discover catalog page of Paraswap with a pre-selected first account
-
 
 
 ### **_Testing on android_** in order to test in debug your link run using [**_adb_**](https://developer.android.com/training/app-links/deep-linking#testing-filters)
