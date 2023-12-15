@@ -33,6 +33,16 @@ Examples:
  - `ledgerlive://accounts?currency=btc` will open the first bitcoin account found
  - `ledgerlive://accounts?currency={{currency}}&address={{my_address}}` should redirect to the corresponding account page if address matching an account is found, if not it falls back to the {{currency}} account page
 
+### `add-account` - Add Account Modal
+
+Query String Parameters:
+  - _currency_ (**optional**): the ticker or name of the currency 
+
+Examples:
+ - `ledgerlive://add-account` Opens Add Account Modal
+ - `ledgerlive://add-account?currency=bitcoin` Opens Add Account Modal with Bitcoin pre-filled
+
+
 ### `nftgallery` - NFT Gallery Tab
 
 Examples:
