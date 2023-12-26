@@ -2,6 +2,24 @@ A **non-exhaustive** list of things we had to do in order to make the monorepo w
 
 ## Non specific
 
+### I'm having conflicts on pnpm-lock.yaml
+
+This is one of the most common issues we have when rebasing develop into our working branches.  
+To fix those, the best process is:
+
+```sh
+git checkout develop
+git pull origin develop --rebase
+git checkout my-current-branch
+git checkout develop pnpm-lock.yaml
+pnpm i
+```
+What this does is get the latest code from the `develop` branch, switching back to our working branch, getting the pnpm-lock.yaml from `develop` and then reinstalling the package which will update the pnpm-lock.yaml accordingly.
+
+#### Why not just deleting the pnpm-lock.yaml
+
+Because we track certain version in this file, which when deleted and regenerated, might update without our consent some transitive dependencies, which can break our apps and libs.
+
 ### A lot of packages are not declaring their dependencies properly
 
 **Why:** `pnpm` is stricter compared to `yarn` when handling transitive dependencies. 
