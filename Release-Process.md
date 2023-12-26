@@ -22,7 +22,7 @@ Pushing to this branch will create a prerelease version of all the **affected** 
 
 It will also trigger a build and prerelease of [**Ledger Live Desktop**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-desktop) (again, using the same channel name and only if affected) and publish the binaries for all 3 platforms (mac, windows, linux). They will be available for download on our CDN following this convention:
 
-`http://download.live.ledger.com/{channel}/{os}`
+`https://download.live.ledger.com/{channel}/{os}`
 
 If affected by a changeset [**Ledger Live Mobile**](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/ledger-live-mobile) will also be built and pushed to either Apple Testflight or the Google Play Console.
 
@@ -240,7 +240,7 @@ It will:
 - publish it to s3 (desktop) or Testflight/AppStore (mobile)
 - make it accessible on our CDN with the same convention as explained earlier (desktop)
 
-`http://download.live.ledger.com/experimental-bitcoin/{os}`
+`https://download.live.ledger.com/experimental-bitcoin/{os}`
 
 ### ⚠️ Important considerations when making manual pre-releases
 
@@ -272,10 +272,10 @@ Every night, the cron will perform all the necessary steps to publish libraries 
 
 #### Production
 
-**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/latest/{os}`.  
+**Ledger Live Desktop** build will be accessible on `https://download.live.ledger.com/latest/{os}`.  
 **Ledger Live Mobile** will be pushed to their respective stores.
 
 #### Nightly
 
-**Ledger Live Desktop** build will be accessible on `http://download.live.ledger.com/nightly/{os}`.  
+**Ledger Live Desktop** build will be accessible on `https://download.live.ledger.com/nightly/{os}`.  
 **Ledger Live Mobile** will be pushed to their respective stores.
