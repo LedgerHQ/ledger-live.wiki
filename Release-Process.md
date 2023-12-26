@@ -56,11 +56,11 @@ Follow [Translation Generate translations from Smartling](https://github.com/Led
 
 ##### 🤖 All `required` test must pass
 
-All tests tagged as `Required` must pass. If a job is not required and fails (is red), this does not block the release process (it should still be shared with the rest of the team on Slack).
+As for PRs, the `@Gate` job must pass. If a job is not required (not tracked by `@Gate`) and fails (is red), this does not block the release process (it should still be shared with the rest of the team on Slack).
 
-cf. image bellow for difference between a required job and a non required one
+cf. image bellow for the passing `@Gate` job.
 
-![Screenshot 2022-11-30 at 12 16 32](https://user-images.githubusercontent.com/9203826/204782437-d028a790-e0f7-4d94-97a1-213384006bee.png)
+![CleanShot 2023-12-26 at 14 25 26@2x](https://github.com/LedgerHQ/ledger-live/assets/671786/96102f2a-a81a-4f00-9bc6-03bbed9e49a6)
 
 ##### Version numbers are good in package.json files (especially LLD and LLM)
 
