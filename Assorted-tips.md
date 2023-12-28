@@ -33,14 +33,3 @@ You can list, on macOS, all available real and simulated iOS devices by running:
 ```
 xcrun xctrace list devices
 ```
-
-## Safely recover a broken pnpm-lock.yaml
-
-From time to time, pnpm-lock.yaml diverges to something that break the app / create weird bugs.
-
-A way to safely regenerate the pnpm-lock.yaml, is to grab back `develop`'s pnpm-lock.yaml and run pnpm install over it.
-
-```
-git checkout origin/develop pnpm-lock.yaml
-pnpm i
-```
