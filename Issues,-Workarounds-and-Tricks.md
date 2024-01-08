@@ -97,6 +97,7 @@ Because we track certain version in this file, which when deleted and regenerate
 
 ### Issues in CI to build iOS app or renew certificates (on our `internal` build repo)
 
+Having issues on the `match` action (which gets our Apple's credentials):
 ![CleanShot 2024-01-08 at 14 10 48@2x](https://github.com/LedgerHQ/ledger-live/assets/671786/146a4bb8-e640-43ac-962d-282f6ca4da46)
 
 This usually means the CGU have been updated on Apple Developer's account and need to be reviewed and accepted by the account holder.
