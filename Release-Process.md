@@ -2,6 +2,9 @@
 
 **Note: Most of the process defined in this document has been automated using Github Actions.**
 
+![paths](https://github.com/LedgerHQ/ledger-live/assets/145363160/1eda4fee-f278-40bd-a485-2606ecca50b2)
+[Lucidspark](https://lucid.app/lucidspark/6e644379-eae3-4c66-9a55-13d25360fc1d/edit?viewport_loc=83%2C-704%2C1777%2C725%2Cm-5o7ONTd-nK&invitationId=inv_428d0728-db04-47c5-8ccb-33ca8a55aeab)
+
 ### Create Release
 
 Once a release is ready the [Create Release](https://github.com/LedgerHQ/ledger-live/actions/workflows/release-create.yml) workflow is the first thing that needs to be run.
