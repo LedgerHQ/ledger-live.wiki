@@ -25,7 +25,6 @@
   - [Currency Bridge](https://github.com/LedgerHQ/ledger-live/wiki/LLC:CurrencyBridge)
   - [Account](https://github.com/LedgerHQ/ledger-live/wiki/LLC:account)
   - [Account Bridge](https://github.com/LedgerHQ/ledger-live/wiki/LLC:AccountBridge)
-  - [Adding Libcore Bindings](https://github.com/LedgerHQ/ledger-live/wiki/LLC:adding-libcore-bindings)
   - [apps](https://github.com/LedgerHQ/ledger-live/wiki/LLC:apps)
   - [appsCheckAllAppVersions](https://github.com/LedgerHQ/ledger-live/wiki/LLC:appsCheckAllAppVersions)
   - [ledger-live bot](https://github.com/LedgerHQ/ledger-live/wiki/LLC:bot)
