@@ -39,7 +39,6 @@
   - [Gist Firmware Update](https://github.com/LedgerHQ/ledger-live/wiki/LLC:gist-firmware)
   - [Gist Transaction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:gist-tx)
   - [Hardware Wallet Logic](https://github.com/LedgerHQ/ledger-live/wiki/LLC:hw)
-  - [Push Libcore Bump](https://github.com/LedgerHQ/ledger-live/wiki/LLC:push_libcore_bump)
   - [Socket](https://github.com/LedgerHQ/ledger-live/wiki/LLC:socket)
 - **Ledger JS**
   - [Migrate to WebUSB](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
