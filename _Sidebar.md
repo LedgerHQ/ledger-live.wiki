@@ -41,7 +41,6 @@
   - [Socket](https://github.com/LedgerHQ/ledger-live/wiki/LLC:socket)
 - **Ledger JS**
   - [Migrate to WebUSB](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
-  - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
 - [**Assorted tips**](https://github.com/LedgerHQ/ledger-live/wiki/Assorted-tips)
 - [Integration Tests](https://github.com/LedgerHQ/ledger-live/wiki/LLC:integration-Tests)
 
@@ -72,5 +71,10 @@
 - [**Issues, Workaround and Tricks**](https://github.com/LedgerHQ/ledger-live/wiki/Issues,-Workarounds-and-Tricks)
 - [**Common CI Troubleshooting**](https://github.com/LedgerHQ/ledger-live/wiki/Common-CI-Troubleshooting)
 - [**Create staging builds using the CI**](https://github.com/LedgerHQ/ledger-live/wiki/Create-staging-builds-using-CI)
+
+---
+
+- **Deprecated**
+  - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
 
 <br/>
