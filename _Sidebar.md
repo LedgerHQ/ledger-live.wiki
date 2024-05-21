@@ -8,12 +8,11 @@
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking)
     - [Test and debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking:TestAndDebug)
   - [Mocking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Mocking)
-  - [Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Testing)
+  - [E2E Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Testing)
   - [How to Debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:HowToDebug)
 - **Ledger Live Mobile**
-  - [Detailed Linux Setup](https://github.com/LedgerHQ/ledger-live/wiki/LLM:LinuxSetup)
-  - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLM:DeepLinking)
+  - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
   - [Post Onboarding](https://github.com/LedgerHQ/ledger-live/wiki/LLM:PostOnboarding)
   - [Storyly Stories](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Storyly.md)
   - [Theming](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Theming)
@@ -52,6 +51,7 @@
     - [**All**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Linux:All)
     - [**Live Mobile**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Linux:LLM)
     - [**Live Desktop**](https://github.com/LedgerHQ/ledger-live/wiki/Onboarding:Linux:LLD)
+    - [Detailed Linux Setup](https://github.com/LedgerHQ/ledger-live/wiki/LLM:LinuxSetup)
 
 ---
 
