@@ -1,25 +1,8 @@
-# Countervalues v2
-
-## Paradigm shift from previous Countervalues API (redux)
-
-There are couple of changes we made from V1.
-
-### BigNumber -> number
-There is a peformance issue we faced when converting BigNumber to js and viceversa. Plus precision isn't necessary in the countervalue usecase. Therefore pure JS number is used entierly.
-
-### Redux -> React context
-Countervalues v2 souce code is decoupled from Redux for flexibility. Now it is easier to integrate with CLI or any other clients.
-
-### No "intermediary" currencies
-The v1 implementation has option for user to decide which currency to use as a intermediary when calculating a pair such as DAI and EUR. Now everything is handled by Kaiko, our data provider. Overall, client API gets much simpler and performant.
-
-### New Backend API
-Backend API also involved and the old API is no longer maintained. The new backend no longer has knowledge of magnitude which ease support of colliding tickers.
-(e.g: USDT can have different magnitude on different chains. We were doing conversion on both side)
+# Countervalues
 
 ## Quick Examples
 
-### Example 1: Calculate coutervalue
+### Example 1: Calculate countervalue
 
 First of all, wrap your app component with `Countervalues` provider and provide trackingPairs as a prop.
 
@@ -27,7 +10,7 @@ First of all, wrap your app component with `Countervalues` provider and provide 
 import {
   Countervalues,
   useTrackingPairForAccounts
-} from "@ledgerhq/live-common/lib/countervalues/react"
+} from "@ledgerhq/live-countervalues-react"
 
 
 function App() {
@@ -51,12 +34,12 @@ function App() {
 }
 ```
 
-*Currently in Ledger Live, `accounts` and `countervalueCurrency` are managed by two different implementation on desktop and mobile side. Therefore, `useTrackingPairForAccounts` still has to accept these as arguments. In the future we may want to move all the logic inside live-common to provide even simpler API.
+*Currently in Ledger Live, `accounts` and `countervalueCurrency` are managed by two different implementations on desktop and mobile side. Therefore, `useTrackingPairForAccounts` still has to accept these as arguments. In the future we may want to move all the logic inside live-common to provide even simpler API.
 
 useCalculate hook inside a React component or a custom hook.
 
 ```js
-import { useCalculate } from "@ledgerhq/live-common/lib/countervalues/react"
+import { useCalculate } from "@ledgerhq/live-countervalues-react"
 
 // inside component or custom hook
 const countervalue = useCalculate({
@@ -68,9 +51,9 @@ const countervalue = useCalculate({
 });
 ```
 
-### Example 2: Store raw coutnervalues state locally
+### Example 2: Store raw countervalues state locally
 ```jsx
-import { useCountervaluesExport } from "@ledgerhq/live-common/lib/countervalues/react"
+import { useCountervaluesExport } from "@ledgerhq/live-countervalues-react"
 
 // inside component or custom hook
 const rawState = useCountervaluesExport()
@@ -83,12 +66,12 @@ useCallback(() => {
 }, [rawState])
 ```
 
-### Example 3: Controll polling mechanism
+### Example 3: Control polling mechanism
 
 For example, when the app window goes to background it may be ideal to stop polling to save some network traffics. Or you may want to wipe all the current state and re-poll all the state. For those situations, `useCountervaluesPolling` hook comes in handy. You can also utilize `pending` flag to see if polling is in progress.
 
 ```jsx
-import { useCountervaluesPolling } from "@ledgerhq/live-common/lib/countervalues/react"
+import { useCountervaluesPolling } from "@ledgerhq/live-countervalues-react"
 
 // inside component or custom hook
 const { wipe, poll, start, stop, pending, error } = useCountervaluesPolling();
@@ -110,7 +93,7 @@ const { wipe, poll, start, stop, pending, error } = useCountervaluesPolling();
 
 ## Core and helper API
 
-In most of cases, it's enough to use hooks which are exported from `@ledgerhq/live-common/lib/countervalues/react`.
+In most of cases, it's enough to use hooks which are exported from `@ledgerhq/live-countervalues-react`.
 
 But core (`@ledgerhq/live-common/lib/countervalues/logic`) module comes in handy when you want to use these logic outside React component or inside some callback functions.
 
