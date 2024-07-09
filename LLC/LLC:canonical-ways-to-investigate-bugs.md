@@ -8,7 +8,7 @@ The particularity of Ledger is that we have many users that have various compute
 
 ### It's a bug on Ledger Live Desktop?
 
-If the bug is related to UI issues or is specific to the desktop platform, users can either contact our Customer support (preferred way) or [create an issue on GitHub](https://github.com/LedgerHQ/ledger-live-desktop).
+If the bug is related to UI issues or is specific to the desktop platform, users should contact our Customer support.
 
 If it's not, we generally will suspect the bugs can be reproduced in Live Common and using our CLI.
 
@@ -16,7 +16,7 @@ In that case, we will ask users to **Export Logs** in the app (either via a butt
 
 ### It's a bug on Ledger Live Mobile?
 
-If the bug is related to UI issues, users can either contact our Customer support (preferred way) or [create an issue on GitHub](https://github.com/LedgerHQ/ledger-live-mobile).
+If the bug is related to UI issues, users should contact our Customer support.
 
 We assume that most of the bugs on the mobile app, unless they are mobile platform-specific or UI issues, are going to be common with what can be experienced on Desktop as we use the same stack shared with our Live Common library. We will therefore usually invite users to go back to desktop, try to reproduce the issue with the same set of accounts and issue or not we ask users to Export Logs from desktop (on our side we can try to export them back to mobile to see if we reproduce the issue).
 
@@ -24,11 +24,7 @@ We assume that most of the bugs on the mobile app, unless they are mobile platfo
 
 A logfile from Ledger Live Desktop is essentially a list of JSON objects separated by newlines.
 
-From our [tools](../tools) project, we have a /logsviewer page that allows visualizing a log file:
-
-https://ledger-live-tools.now.sh/logsviewer
-
-This page allows us to quickly browse and search through the logs.
+Use our [log viewer](https://live.ledger.tools/logsviewer) to be able to quickly browser and search through the logs.
 Logs are ordered from the most recent to the oldest.
 
 One of the important log that appears at the end is the "exportLogsMeta", which has some important user contextual information (Typically we want to check which envs has been used)
