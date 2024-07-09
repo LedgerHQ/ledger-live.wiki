@@ -95,14 +95,9 @@ const { wipe, poll, start, stop, pending, error } = useCountervaluesPolling();
 
 In most of cases, it's enough to use hooks which are exported from `@ledgerhq/live-countervalues-react`.
 
-But core (`@ledgerhq/live-common/lib/countervalues/logic`) module comes in handy when you want to use these logic outside React component or inside some callback functions.
+But core (`@ledgerhq/live-countervalues/logic`) module comes in handy when you want to use these logic outside React component or inside some callback functions.
 
-`@ledgerhq/live-common/lib/countervalues/helper` also export some useful util funcitons although it is mostly consumed internaly by core module.
-
-## Internal: modules system
-
-Although you might not need to use, it is worth mentioning that there is a module system takes place internaly in order to modify specific logic for certain pairs such as fetching mechanism, custom mapRate and so on. For example in Ledger Live, we have custom module for caclulating BTC <-> ETH pair which is not originally provided by Kaiko.
-Check out `@ledgerhq/live-common/lib/countervalues/modules` for more details.
+`@ledgerhq/live-countervalues/helpers` also exports some useful functions.
 
 ## Testing countervalues with CLI
 
@@ -201,9 +196,7 @@ XLM to USD   availability=97%
 Total availability: 96%
 ```
 
-We'll try to add more metrics in future. (like request times)
-
-### Environement variables
+### Environnement variables
 
 If you want a lot of more verbosity, you can run with
 
