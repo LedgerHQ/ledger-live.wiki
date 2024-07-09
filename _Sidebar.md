@@ -38,8 +38,6 @@
   - [Gist Transaction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:gist-tx)
   - [Hardware Wallet Logic](https://github.com/LedgerHQ/ledger-live/wiki/LLC:hw)
   - [Socket](https://github.com/LedgerHQ/ledger-live/wiki/LLC:socket)
-- **Ledger JS**
-  - [Migrate to WebUSB](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
 - [**Assorted tips**](https://github.com/LedgerHQ/ledger-live/wiki/Assorted-tips)
 - [Integration Tests](https://github.com/LedgerHQ/ledger-live/wiki/LLC:integration-Tests)
 
@@ -76,5 +74,5 @@
 
 - **Deprecated**
   - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
-
+  - [LedgerJS U2F Deprecation](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
 <br/>
