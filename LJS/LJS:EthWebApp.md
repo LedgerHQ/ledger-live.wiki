@@ -1,4 +1,4 @@
-# How to integrate the Ledger device with a Ethereum Web Application
+# [DEPRECATED] How to integrate the Ledger device with a Ethereum Web Application
 
 This is a quick guide to show how to integrate Ledger Ethereum libraries into an existing web application.
 
