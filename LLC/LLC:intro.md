@@ -15,14 +15,12 @@ We can highlight this library have:
 - **Hardware Wallet logic** for all interaction with our devices.
 - **Manager logic** including [apps store logic](./LLC:apps) and firmware updates.
 - [CurrencyBridge](./LLC:CurrencyBridge) and [AccountBridge](./LLC:AccountBridge) logic: All the logic needed for **Add Accounts** (scan accounts from Ledger devices), **Receive flow** (get account addresses), **Send flow** (blockchain transactions), and beyond... (specific currency feature are possible. Tezos staking is one example)
-- Countervalues logic: converting crypto currencies amount to fiat amounts.
 
 ### What remains on user land
 
 This library does not have/is agnostic of:
 
-- The actual HW transport you use. But you can easily find one on [ledgerjs libraries](https://github.com/LedgerHQ/ledger-live/tree/main/libs/ledgerjs#ledgerhqhw-transport-) (or implement your own). _There are many communication channel possible: webusb, u2f, webhid, webble, node-hid, react-native-hid, react-native bluetooth,...)_
-- A [lib-ledger-core](https://github.com/LedgerHQ/lib-ledger-core) implementation (but you can attach a binding easily)
+- The actual HW transport you use. But you can easily find one on [ledgerjs libraries](https://github.com/LedgerHQ/ledger-live/tree/main/libs/ledgerjs#ledgerhqhw-transport-) (or implement your own). _There are many communication channel possible: webusb, webhid, webble, node-hid, react-native-hid, react-native bluetooth,...)_
 
 ### One library, multiple use cases
 
@@ -30,14 +28,12 @@ Ledger Live is one monolithic library that glues everything together, yet things
 
 This works by having multiple entry points.
 
-For instance, the Manager apps logic is imported from `@ledgerhq/live-common/lib/apps` and the currencies logic is in `@ledgerhq/live-common/lib/currencies`.
+For instance, the Manager apps logic is imported from `@ledgerhq/live-common/apps` and the currencies logic is in `@ledgerhq/live-common/currencies`.
 
-> Some of the bricks have different requirements. For instance `@ledgerhq/live-common/lib/bridge` will require you to provide a [lib-ledger-core](https://github.com/LedgerHQ/lib-ledger-core) implementation (Node bindings or React Native bindings) while other utility like `@ledgerhq/live-common/lib/countervalues` just requires networking and can run on the web.
 
 ### Modular coins support architecture
 
-Ledger Live Common is designed to have very generic models (for currencies, accounts) but to also facilitate new coin integrations and via different ways (pure JS implementation, lib-ledger-core integrations,...).
-
+Ledger Live Common is designed to have very generic models (for currencies, accounts) but to also facilitate new coin integrations.
 [More information in Coin Integration Introduction...](./LLC:ci-intro)
 
 ### The tech stack
