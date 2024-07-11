@@ -1,7 +1,7 @@
 # The account models
 
 ```
-import {} from "@ledgerhq/live-common/lib/account";
+import {} from "@ledgerhq/live-common/account";
 ```
 
 **Semantic: What is an Account?**
@@ -24,11 +24,10 @@ Most of the time, a transaction "contains" one operation. But in some blockchain
 
 ## The types
 
-In live-common, there are currently 3 types of accounts that are defined in [types/account](https://github.com/LedgerHQ/ledger-live/blob/develop/libs/ledgerjs/packages/types-live/src/account.ts):
+In live-common, there are currently 2 types of accounts that are defined in [types/account](https://github.com/LedgerHQ/ledger-live/blob/develop/libs/ledgerjs/packages/types-live/src/account.ts):
 
 - `Account` which is a top level account associated to a `CryptoCurrency`.
 - `TokenAccount` which is a nested level account, **inside** an Account and that is associated to a `TokenCurrency`.
-- `ChildAccount` which is a variant of TokenAccount but more in context of a `CryptoCurrency` (typically used for Tezos)
 
 Like for [Currency](./LLC:currency), we also have a discriminator `.type` field.
 
@@ -119,54 +118,12 @@ TODO
 }
 ```
 
-TODO EACH SINGLE FIELD TO BE DETAILED
-
-### ChildAccount
-
-```js
-{
-  type: "ChildAccount",
-  id: string,
-  name: string,
-  parentId: string,
-  currency: CryptoCurrency,
-  address: string,
-  balance: BigNumber,
-  operationsCount: number,
-  operations: Operation[],
-  pendingOperations: Operation[],
-  balanceHistory?: BalanceHistoryMap
-}
-```
-
-**Why does it differ from TokenAccount?**
-
-First of all, `TokenAccount` is associated with a `TokenCurrency` which allows a series of constraints, not with a `CryptoCurrency`.
-
-The key differences are:
-
-- A TokenAccount will always use the parent address to receive funds,
-- A TokenAccount only exists in the context of the parent account and is highly associated with it.
-
-On the other hand:
-
-- A ChildAccount is more standalone,
-- A ChildAccount has its own address (example of Tezos KT addresses).
-
-Apart from this important distinction, the two notions share many concepts and fields, that's why we have `SubAccount` an union type between the two.
-
 ### union and utility types
 
 ```js
-type SubAccount = TokenAccount | ChildAccount;
+export type AccountLike<A extends Account = Account> = A | TokenAccount;
 
-type AccountLike = Account | SubAccount;
-
-type AccountLikeArray =
-  | AccountLike[]
-  | TokenAccount[]
-  | ChildAccount[]
-  | Account[];
+export type AccountLikeArray = AccountLike[] | TokenAccount[] | Account[];
 ```
 
 > NB: `AccountLikeArray` is here because `AccountLike[]` does not practically works because FlowType limitation.
@@ -183,8 +140,7 @@ type ChildAccountRaw = ...
 type AccountRaw = ...;
 type OperationRaw = ...;
 // as well as union types
-type SubAccountRaw = TokenAccountRaw | ChildAccountRaw;
-type AccountRawLike = AccountRaw | SubAccountRaw;
+type AccountRawLike = AccountRaw | TokenAccountRaw;
 ```
 
 Typically, BigNumber will be serialized to a decimal string.
@@ -207,8 +163,7 @@ The action to update Account data is called a Synchronization.
 
 ### Convention with sub accounts
 
-An account can have sub accounts.
-A sub account can be either a token account or a child account in some blockchain.
+An account can have sub accounts that is an array of TokenAccount
 
 By convention, a `SubAccount` is living inside an `Account` but is not an entity that exists on its own. Therefore, there is no `.parentAccount` in it, which will mean you will need to always have a tuple of `(parentAccount, account)`.
 We will transport that `(parentAccount, account)` everywhere because a sub account is not enough and you need the full context with this tuple.
