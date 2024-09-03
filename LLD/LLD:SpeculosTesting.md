@@ -43,7 +43,7 @@ To optimize the test execution time, especially during CI runs, we employ a shar
 
 A nightly run of the full test suite is scheduled to ensure ongoing stability. The result of this run is visible in the `#live-repo-health` slack channel.
 
-You can also execute Speculos tests in the CI using the [@Desktop - UI e2e - Test App](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/test-ui-e2e-only-desktop.yml) workflow.Ò
+You can also execute Speculos tests in the CI using the [@Desktop - UI e2e - Test App](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/test-ui-e2e-only-desktop.yml) workflow.
 [[/images/speculos-e2e-workflow.png]]
 
 ## Workflow Inputs
@@ -55,7 +55,7 @@ Input 1: Send notification on slack channel
 [[/images/slack-input.png]]
 
 Input 2: Send results to Xray:
-[[/Users/victor.alber/ledger-live.wiki/images/xray-inputs.png]]
+[[/images/xray-inputs.png]]
 
 Imput 3: Enable Broadcast input:
 [[/images/broadcast-input.png]]
