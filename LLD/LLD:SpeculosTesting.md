@@ -85,7 +85,7 @@ This ensures that the members of the channel are immediately informed of any iss
 
 # Xray
 To send test results to Xray, ensure that the "Send tests results to Xray" option is checked in the workflow input fields. Additionally, you must provide a valid Jira Test Execution ticket ID in the "Test Execution ticket ID" field.
-[[/Users/victor.alber/ledger-live.wiki/images/xray-inputs.png]]
+[[/images/xray-inputs.png]]
 
 # Contribution
 
