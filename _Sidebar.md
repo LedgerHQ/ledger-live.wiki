@@ -10,6 +10,7 @@
   - [Mocking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Mocking)
   - [E2E Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Testing)
   - [How to Debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:HowToDebug)
+  - [Speculos E2E tests](https://github.com/LedgerHQ/ledger-live/wiki/LLD:SpeculosTesting)
 - **Ledger Live Mobile**
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLM:DeepLinking)
   - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
