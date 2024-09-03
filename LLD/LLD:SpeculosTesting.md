@@ -96,6 +96,7 @@ We welcome contributions to this project. Whether it's adding new test scenarios
 While this testing strategy offers significant benefits, there are some limitations to be aware of:
 
 ## Speculos Emulation Scope: 
+
     The primary limitation is that Speculos can only emulate the applications (apps) running on Nano devices, not the underlying operating system (OS) of the devices themselves. As a result, certain functionalities of Ledger Live cannot be fully covered by Speculos-based tests. For example:
         App Installation: It is not possible to simulate the downloading and installation of apps onto the Nano device.
         My Ledger Section: Operations that involve interacting with the "My Ledger" section, such as managing apps on the device, cannot be tested using Speculos.
