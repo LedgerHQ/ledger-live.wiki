@@ -131,3 +131,21 @@ Query String Parameters: None
 
 Examples:
 - `ledgerlive://market` will redirect to market page
+
+
+### `Misc` - To be updated later in proper sections
+
+`ledgerlive://wc`
+`ledgerlive://post-onboarding`
+`ledgerlive://storyly`
+`ledgerlive://settings`
+`ledgerlive://settings/general`
+`ledgerlive://settings/accounts`
+`ledgerlive://settings/about`
+`ledgerlive://settings/help`
+`ledgerlive://settings/experimental`
+`ledgerlive://ledgersync`
+`ledgerlive://bridge`
+
+
+
