@@ -100,6 +100,35 @@ Examples:
 - `ledgerlive://discover/paraswap` will redirect to the discover catalog page of Paraswap
 - `ledgerlive://discover/paraswap?accountId=1` will redirect to the discover catalog page of Paraswap with a pre-selected first account
 
+### `Misc` - List to be cleaned later
+
+Wallet Connect
+`ledgerlive://wc?uri=${encodeURIComponent(url)}`
+`ledgerlive://post-onboarding`
+Example: `ledgerlive://post-onboarding?device=stax`
+
+Settings
+`ledgerlive://settings/`
+`ledgerlive://settings/general`
+`ledgerlive://settings/accounts`
+`ledgerlive://settings/about`
+`ledgerlive://settings/help`
+`ledgerlive://settings/developer`
+`ledgerlive://settings/notifications`
+`ledgerlive://settings/experimental`
+`ledgerlive://custom-image`
+`ledgerlive://scan-accounts`
+
+Landing Pages
+`ledgerlive://landing-page`
+Example: `ledgerlive://landing-page?useCase=LP_Generic`
+
+`ledgerlive://newsfeed`
+
+`ledgerlive://ledgersync`
+`ledgerlive://sync-onboarding`
+`ledgerlive://hw-purchase-success`
+
 
 ### **_Testing on android_** in order to test in debug your link run using [**_adb_**](https://developer.android.com/training/app-links/deep-linking#testing-filters)
 
