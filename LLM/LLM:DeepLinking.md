@@ -107,31 +107,40 @@ Query String Parameters:
 Example:
 - `ledgerlive://wc?uri=${encodeURIComponent(url)}`
 
+### `settings` - Settings
+
+* `ledgerlive://settings/`
+* `ledgerlive://settings/general`
+* `ledgerlive://settings/accounts`
+* `ledgerlive://settings/about`
+* `ledgerlive://settings/help`
+* `ledgerlive://settings/developer`
+* `ledgerlive://settings/notifications`
+* `ledgerlive://settings/experimental`
+* `ledgerlive://custom-image`
+* `ledgerlive://scan-accounts`
+
+### `sync-onboarding` - Onboarding
+
+`ledgerlive://sync-onboarding`
+
+## `post-onboarding` - Post Onboarding
+
+Query String Parameters:
+- *device* :  type of device
+
+Example: 
+* `ledgerlive://post-onboarding?device=stax`
+
+
 ### `Misc` - List to be cleaned later
-
-`ledgerlive://post-onboarding`
-Example: `ledgerlive://post-onboarding?device=stax`
-
-Settings
-`ledgerlive://settings/`
-`ledgerlive://settings/general`
-`ledgerlive://settings/accounts`
-`ledgerlive://settings/about`
-`ledgerlive://settings/help`
-`ledgerlive://settings/developer`
-`ledgerlive://settings/notifications`
-`ledgerlive://settings/experimental`
-`ledgerlive://custom-image`
-`ledgerlive://scan-accounts`
 
 Landing Pages
 `ledgerlive://landing-page`
 Example: `ledgerlive://landing-page?useCase=LP_Generic`
 
-`ledgerlive://newsfeed`
-
 `ledgerlive://ledgersync`
-`ledgerlive://sync-onboarding`
+
 `ledgerlive://hw-purchase-success`
 
 
