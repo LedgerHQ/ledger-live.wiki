@@ -99,10 +99,16 @@ Examples:
 - `ledgerlive://discover/paraswap` will redirect to the discover catalog page of Paraswap
 - `ledgerlive://discover/paraswap?accountId=1` will redirect to the discover catalog page of Paraswap with a pre-selected first account
 
+### `wc` - Wallet Connect
+
+Query String Parameters:
+- *uri* : uri to be passed
+
+Example:
+- `ledgerlive://wc?uri=${encodeURIComponent(url)}`
+
 ### `Misc` - List to be cleaned later
 
-Wallet Connect
-`ledgerlive://wc?uri=${encodeURIComponent(url)}`
 `ledgerlive://post-onboarding`
 Example: `ledgerlive://post-onboarding?device=stax`
 
