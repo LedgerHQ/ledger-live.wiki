@@ -1,6 +1,5 @@
 # Deep Linking Ledger Live Mobile 🔗
 
-[Full documentation is available here](https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-mobile/docs/linking.md)
 ***
 
 It is possible to launch Ledger Live Mobile and open a specific section or modal by using a deep link.
