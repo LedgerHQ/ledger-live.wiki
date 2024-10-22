@@ -117,8 +117,7 @@ Example:
 * `ledgerlive://settings/developer`
 * `ledgerlive://settings/notifications`
 * `ledgerlive://settings/experimental`
-* `ledgerlive://custom-image`
-* `ledgerlive://scan-accounts`
+
 
 ### `sync-onboarding` - Onboarding
 
@@ -142,6 +141,9 @@ Example: `ledgerlive://landing-page?useCase=LP_Generic`
 `ledgerlive://ledgersync`
 
 `ledgerlive://hw-purchase-success`
+
+* `ledgerlive://custom-image`
+* `ledgerlive://scan-accounts`
 
 
 ### **_Testing on android_** in order to test in debug your link run using [**_adb_**](https://developer.android.com/training/app-links/deep-linking#testing-filters)
