@@ -150,15 +150,5 @@ type TokenCurrency = CurrencyCommon & {
   tokenType: string
 };
 ```
-
 TO BE DETAILED MORE.
 
-## The utility functions
-
-live-common exposes a lot of utility functions to access and manipulate currencies.
-
-TO DO.
-
-### ..
-
-### ..
