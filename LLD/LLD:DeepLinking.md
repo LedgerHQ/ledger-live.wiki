@@ -5,6 +5,16 @@ It is possible to launch Ledger Live Desktop and open a specific section or moda
 All Ledger Live deep links start with the `ledgerlive://` URI.
 
 
+## MacOS Settings & Dev builds
+
+On mac the Dev builds will override the default deeplink for LLD prod.
+
+So if you want/need to reset the deeplink you can use this tool: https://github.com/Lord-Kamina/SwiftDefaultApps
+It allows you to change the target for the ledgerlive deeplink, as seen in the image below.
+
+![image (1)](https://github.com/user-attachments/assets/1d4550bc-8635-4fbf-b844-01f33911b732)
+
+
 ## Routing
 
 Every route is preceded by the protocol `ledgerlive://`.
