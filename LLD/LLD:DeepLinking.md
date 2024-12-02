@@ -153,15 +153,13 @@ Examples:
 * `ledgerlive://settings/experimental`
 
 
-### `Misc` - To be updated later in proper sections
+### Misc
 
-`ledgerlive://wc`
-`ledgerlive://post-onboarding`
-`ledgerlive://storyly`
-
-
-`ledgerlive://ledgersync`
-`ledgerlive://bridge`
+* Ledger Sync: `ledgerlive://ledgersync`
+* Wallet Connect: `ledgerlive://wc`
+* Post Onboarding: `ledgerlive://post-onboarding`
+* Storyly: `ledgerlive://storyly`
+* Bridge (sunset): `ledgerlive://bridge`
 
 
 
