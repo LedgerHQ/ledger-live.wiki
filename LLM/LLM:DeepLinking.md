@@ -132,16 +132,11 @@ Example:
 * `ledgerlive://post-onboarding?device=stax`
 
 
-### `Misc` - List to be cleaned later
+### Misc
 
-Landing Pages
-`ledgerlive://landing-page`
-Example: `ledgerlive://landing-page?useCase=LP_Generic`
-
-`ledgerlive://ledgersync`
-
-`ledgerlive://hw-purchase-success`
-
+* Landing Pages: `ledgerlive://landing-page` (Example: `ledgerlive://landing-page?useCase=LP_Generic`)
+* Ledger Sync: `ledgerlive://ledgersync`
+* `ledgerlive://hw-purchase-success`
 * `ledgerlive://custom-image`
 * `ledgerlive://scan-accounts`
 
