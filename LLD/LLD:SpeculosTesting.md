@@ -24,6 +24,11 @@ Currently, we maintain over 70 UI end-to-end test scenarios executed using Specu
 
 ## How It Works:
 
+Speculos is a launcher. In the context of e2e tests on Ledger Live, our goal is to instantiate it  with the correct libraries that will be used later on during the test scenario.
+In the context of swaps, up to 2 libraries will be needed to perform the operations (app to swap from and app to swap to).
+If a swap is to be performed from ETH to USDT, only one library will be needed (ETH one as USDT is an erc20). To make it work seamlessly, we add the app candidates (based on the device and last apps versions) to a map to make sure every lib is present no more than once.
+The swap dependencies are loaded at the beginning of a scenario, within the exchange app.
+
 Spawning Speculos: For each cryptocurrency (coin), a dedicated Speculos instance is spawned. This instance emulates the specific Nano app needed for the tests.
 
 Running Tests: The test scenarios are then executed, interacting with the Speculos instance to simulate real blockchain operations.
