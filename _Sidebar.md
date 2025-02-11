@@ -8,9 +8,9 @@
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking)
     - [Test and debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:DeepLinking:TestAndDebug)
   - [Mocking](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Mocking)
-  - [E2E Testing](https://github.com/LedgerHQ/ledger-live/wiki/LLD:Testing)
+  - [Mocked Tests](https://github.com/LedgerHQ/ledger-live/wiki/LLD:MockTesting)
   - [How to Debug](https://github.com/LedgerHQ/ledger-live/wiki/LLD:HowToDebug)
-  - [Speculos E2E tests](https://github.com/LedgerHQ/ledger-live/wiki/LLD:SpeculosTesting)
+  - [E2E testing](https://github.com/LedgerHQ/ledger-live/wiki/LLD:E2ETesting)
 - **Ledger Live Mobile**
   - [Deep Linking](https://github.com/LedgerHQ/ledger-live/wiki/LLM:DeepLinking)
   - [Analytics](https://github.com/LedgerHQ/ledger-live/wiki/LLM:Analytics)
@@ -76,4 +76,4 @@
 - **Deprecated**
   - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
   - [LedgerJS U2F Deprecation](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
-<br/>
+    <br/>
