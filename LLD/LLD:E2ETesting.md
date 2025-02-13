@@ -43,7 +43,7 @@ This project is maintained by the [QAA squad](https://ledger.enterprise.slack.co
 
 ## Testing strategy
 
-To enhance our testing framework and better align with user experience, we created a new testing framework leveraging Speculos.
+To enhance our testing framework and better align with user experience, we are leveraging Speculos.
 
 [Speculos](https://github.com/LedgerHQ/speculos) is an emulator for Nano apps that allows interaction with the blockchain, including verifying addresses, sending, swapping, and more.
 
@@ -61,6 +61,10 @@ Spawning Speculos: For each cryptocurrency (coin), a dedicated Speculos instance
 Running Tests: The test scenarios are then executed, interacting with the Speculos instance to simulate real blockchain operations.
 
 Terminating Speculos: Once the tests are completed, the Speculos instance is terminated to free up resources.
+
+Test data preparation: Before running tests, we use the CLI to create the required test data. This step ensures that the necessary data is set up correctly for the test scenarios. Users can also leverage the CLI for test data preparation to customize or set up different environments for their tests. For detailed instructions on how to use the CLI for test data creation, please refer to the [CLI documentation](https://github.com/LedgerHQ/ledger-live/tree/develop/apps/cli).
+
+Transaction Broadcasting on CI: We only broadcast transactions on Monday nightly as part of the CI process. This is because broadcasting transactions every day would incur high fees, which would be too expensive. By limiting it to once a week, we ensure that we don’t exhaust the funds on the Speculos seed and can maintain the necessary balance for the following test scenarios.
 
 This strategy allows us to remove mocks and conduct tests that closely mimic real user interactions, providing more reliable test results.
 
@@ -114,7 +118,10 @@ export SEED="secret"
 export SPECULOS_IMAGE_TAG=speculos
 ```
 
-> 📝 Note: The command export COINAPPS="/Users/firstname.lastname/coin-apps" should be adjusted according to the location where the repository is cloned
+> 📝 Notes:
+>
+> - The command export COINAPPS="/Users/firstname.lastname/coin-apps" should be adjusted according to the location where the repository is cloned.
+> - Since we using using specific salt, you will have to reach out with QAA team to get the Speculos seed.
 
 # Local Execution
 
@@ -159,7 +166,7 @@ To optimize the test execution time, we employ a sharding strategy. This is done
 
 A nightly run of the full test suite is scheduled to ensure ongoing bug detection. The result of this run is visible in the `#live-repo-health` slack channel.
 
-You can also execute Speculos tests on the CI using the [@Desktop - UI e2e - Test App](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/test-ui-e2e-only-desktop.yml) workflow.
+You can also execute Speculos tests on the CI using the [@Desktop - UI e2e - Test App](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/test-ui-e2e-only-desktop.yml) workflow. Additionally, it’s possible to filter the tests to run by specifying the name of the test suite (e.g., swap). Moreover, you can select the backend on which to execute the tests (JS for production).
 
 [[/images/speculos-e2e-workflow.png]]
 
@@ -198,6 +205,17 @@ Rerun the Test: If needed, rerun the specific failed test in isolation to reprod
 ## Allure
 
 All test results are collected and reported through Allure. The Allure dashboard provides detailed reports on each test case, including steps executed, screenshots, and logs. This enables easy tracking of test performance and quick identification of issues.
+
+It is also possible to generate and access the Allure report locally (requires [allure-commandline](https://allurereport.org/docs/install/)), follow these steps:
+
+- Run the test suite.
+- Navigate to Ledger-live-desktop: Open your terminal and navigate to the directory:
+
+  `cd apps/ledger-live-desktop`
+
+- Generate the Report: Use the Allure command-line tool to generate the report from the test results:
+
+  `allure serve`
 
 ## Slack
 
@@ -322,6 +340,7 @@ Let's say you want to create a test file for the onboarding flow.
     );
   });
   ```
+- Don't forget to link the test case to the corresponding XTAY ticket (replace B2CQA-xxx By the correct number). Every test case should be linked to the test case ticket in XRAY!
 
 **🚨 Important 🚨:** In order to use onboarding.clickGetStarted() in your test, make sure it is imported and instantiated in the app object (located at ledger-live/apps/ledger-live-desktop/tests/page/index.ts).
 
@@ -370,18 +389,6 @@ To access the Allure report after a workflow run, you need to be connected to th
 
 - Ensure VPN Connection: Make sure you are connected to the green VPN. If you need assistance with VPN setup, refer to the VPN setup guide on Confluence.
 - Try Incognito Mode: If the report is not accessible in normal browser mode, try opening it in incognito mode. This can help bypass any cached issues that might be preventing access.
-
-**Generating Allure Report Locally**
-To generate and access the Allure report locally (requires [allure-commandline](https://allurereport.org/docs/install/)), follow these steps:
-
-- Run the test suite.
-- Navigate to Ledger-live-desktop: Open your terminal and navigate to the directory:
-
-  `cd apps/ledger-live-desktop`
-
-- Generate the Report: Use the Allure command-line tool to generate the report from the test results:
-
-  `allure serve`
 
 ## Local issues
 
