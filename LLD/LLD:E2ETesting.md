@@ -1,8 +1,8 @@
 # Table of Contents
 
 - [Introduction](#introduction)
-- [Testing strategie](#testing-strategie)
-- [How it works?](#how-it-works)
+- [Testing strategy](#testing-strategie)
+- [How does it work?](#how-it-works)
 - [Installation and Configuration](#installation-and-configuration)
   - [Prerequisites](#prerequisites)
   - [Setup](#setup)
@@ -39,21 +39,21 @@
 
 # Introduction
 
-This project is maintained by the [QAA squad](https://ledger.enterprise.slack.com/archives/C081T58FFHA). Feel free to reach out if you have any questions. Thank you in advance for your contributions!
+This project is maintained by the [QAA squad](https://ledger.enterprise.slack.com/archives/C081T58FFHA). Please feel free to contact us if you have any questions. Thank you in advance for your contributions!
 
-## Testing strategie
+## Testing strategy
 
-To enhance our testing framework and better align with user experience, we decided to create a new test suite leveraging Speculos.
+To enhance our testing framework and better align with user experience, we created a new testing framework leveraging Speculos.
 
-[Speculos](https://github.com/LedgerHQ/speculos) is an emulator for Nano apps, allowing interaction with the blockchain, including verifying addresses, sending, swapping, and more.
+[Speculos](https://github.com/LedgerHQ/speculos) is an emulator for Nano apps that allows interaction with the blockchain, including verifying addresses, sending, swapping, and more.
 
 Currently, we maintain 150+ UI end-to-end test scenarios executed using Speculos in conjunction with Playwright.
 
-## How it works?
+## How does it work?
 
 Speculos is a launcher. In the context of e2e tests on Ledger Live, our goal is to instantiate it with the correct libraries that will be used later on during the test scenario.
-In the context of swaps, up to 2 libraries will be needed to perform the operations (app to swap from and app to swap to).
-If a swap is to be performed from ETH to USDT, only one library will be needed (ETH one as USDT is an erc20). To make it work seamlessly, we add the app candidates (based on the device and last apps versions) to a map to make sure every lib is present no more than once.
+In the context of swaps, up to two libraries (the app to swap from and the app to swap to) will be needed to perform the operations.
+If a swap is to be performed from ETH to USDT, only one library will be needed (ETH one as USDT is an ERC20). To make it work seamlessly, we add the app candidates (based on the device and last apps versions) to a map to make sure every lib is present no more than once.
 The swap dependencies are loaded at the beginning of a scenario, within the exchange app.
 
 Spawning Speculos: For each cryptocurrency (coin), a dedicated Speculos instance is spawned. This instance emulates the specific Nano app needed for the tests.
@@ -62,7 +62,7 @@ Running Tests: The test scenarios are then executed, interacting with the Specul
 
 Terminating Speculos: Once the tests are completed, the Speculos instance is terminated to free up resources.
 
-This strategy allows us to remove mocks and conduct tests that closely mirror real user interactions, providing more reliable test results.
+This strategy allows us to remove mocks and conduct tests that closely mimic real user interactions, providing more reliable test results.
 
 [[/images/speculos-e2e-schema.png]]
 
@@ -75,7 +75,7 @@ This strategy allows us to remove mocks and conduct tests that closely mirror re
 ## Prerequisites
 
 - Docker Desktop
-- Speculos seed phrase
+- Testing seed phrase
 
 ## Setup
 
@@ -120,7 +120,7 @@ export SPECULOS_IMAGE_TAG=speculos
 
 ## Build
 
-Before executing any test, don’t forget to build the app and the dependencies, do it whenever the source code changed.
+Before executing any test, don’t forget to build the app and the dependencies, do it whenever the source code changes.
 
 ```
 pnpm build:lld
@@ -152,24 +152,24 @@ pnpm desktop test:playwright:speculos
 
 ## Sharding in CI
 
-To optimize the test execution time, especially during CI runs, we employ a sharding strategy. This involves splitting the test suite into smaller shards, which are run in parallel across multiple instances. This approach reduces the overall execution time and ensures faster feedback. Today we are using 3 shards.
+To optimize the test execution time, we employ a sharding strategy. This is done by using the built-in Playwright feature which involves splitting the test suite into smaller shards, which are run in parallel across multiple instances. This approach reduces the overall execution time and ensures faster feedback. Today we are using three shards.
 [[/images/speculos-workflow-summary.png]]
 
 ## Nightly Run
 
-A nightly run of the full test suite is scheduled to ensure ongoing stability. The result of this run is visible in the `#live-repo-health` slack channel.
+A nightly run of the full test suite is scheduled to ensure ongoing bug detection. The result of this run is visible in the `#live-repo-health` slack channel.
 
-You can also execute Speculos tests in the CI using the [@Desktop - UI e2e - Test App](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/test-ui-e2e-only-desktop.yml) workflow.
+You can also execute Speculos tests on the CI using the [@Desktop - UI e2e - Test App](https://github.com/LedgerHQ/ledger-live/blob/develop/.github/workflows/test-ui-e2e-only-desktop.yml) workflow.
 
 [[/images/speculos-e2e-workflow.png]]
 
 ## Workflow Inputs
 
-The workflow use specific inputs that can be configured before execution:
+The workflow uses specific inputs that can be configured before execution:
 
 [[/images/speculos-workflow-inputs.png]]
 
-Input 1: Send notification on slack channel:
+Input 1: Send notification on Slack channel:
 
 [[/images/slack-input.png]]
 
@@ -177,7 +177,7 @@ Input 2: Send results to Xray:
 
 [[/images/xray-inputs.png]]
 
-Imput 3: Enable Broadcast input:
+Input 3: Enable Broadcast input:
 
 [[/images/broadcast-input.png]]
 
