@@ -90,24 +90,8 @@ To run the tests, you need to set up several things:
   **HTTPS:** `git clone https://github.com/LedgerHQ/coin-apps.git`
   **SSH:** `git clone git@github.com\:LedgerHQ/coin-apps.git`
 
-- Clone Speculos repository:
-  **HTTPS:** `git clone git@github.com\:LedgerHQ/speculos.git`
-  **SSH:** `git clone git@github.com\:LedgerHQ/speculos.git`
-
-Once the Speculos repository is cloned, follow these steps:
-
-- Open Dockerfile: Replace line #7:
-
-  ```
-  - FROM ghcr.io/ledgerhq/speculos-builder\:latest AS builder
-  + FROM speculos-builder\:latest AS builder
-  ```
-
-- Then, in your terminal:
-  ```
-  docker build -t speculos-builder\:latest -f build.Dockerfile .
-  docker build -f Dockerfile -t speculos\:latest .
-  ```
+- Pull Speculos image:
+  `docker pull ghcr.io/ledgerhq/speculos:master`
 
 Next, export the environment variables:
 
@@ -115,7 +99,7 @@ Next, export the environment variables:
 export MOCK=0
 export COINAPPS="/Users/firstname.lastname/coin-apps"
 export SEED="secret"
-export SPECULOS_IMAGE_TAG=speculos
+export SPECULOS_IMAGE_TAG=ghcr.io/ledgerhq/speculos:master
 ```
 
 > 📝 Notes:
@@ -187,6 +171,12 @@ Input 2: Send results to Xray:
 Input 3: Enable Broadcast input:
 
 [[/images/broadcast-input.png]]
+
+It is also possible to filter the tests you want to execute in the CI. For example, if you only want to run the SWAP tests, you need to specify the name of the test suite (e.g., "swap") in the input field labeled:
+
+> "Filter test pattern to execute only tests suites named according to pattern(s) separated by '|' (e.g., to execute accounts and settings describe blocks 'Accounts @smoke' or 'Accounts @smoke|Settings')"
+
+This allows you to focus on specific test suites and optimize the CI execution process.
 
 ## Investigating Failures
 
