@@ -118,6 +118,9 @@ Example:
 * `ledgerlive://settings/notifications`
 * `ledgerlive://settings/experimental`
 
+### `ledgersync` - Ledger Sync
+
+`ledgerlive://ledgersync`
 
 ### `sync-onboarding` - Onboarding
 
