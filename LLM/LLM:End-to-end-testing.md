@@ -118,6 +118,114 @@ Make sure you have the correct iPhone simulator that is listed in `e2e/mobile/de
 
 ---
 
+## CI
+
+> :warning: Android and iOS tests are currently switched **off** on the CI for PRs due to issues installing the app on the emulators and general flakiness with the runners. However the tests are running at [midday and midnight daily](https://github.com/LedgerHQ/ledger-live/actions/workflows/test-mobile-e2e.yml)
+
+## Triggering Release Runs from GitHub Actions
+
+You can trigger mobile E2E tests manually using the GitHub Actions workflow. This is useful for running tests on specific branches, with different configurations, or for targeted testing scenarios.
+
+### Workflow Location
+
+`.github/workflows/test-mobile-e2e-reusable.yml`
+
+This is a reusable workflow designed to be called from another workflow via `uses:`.
+
+### How to Trigger
+
+1. Go to the [GitHub Actions page](https://github.com/LedgerHQ/ledger-live/actions) for the ledger-live repository
+2. Select the **"Mobile E2E Tests"** workflow
+3. Click **"Run workflow"**
+4. Configure the inputs as needed
+5. Click **"Run workflow"** to start the execution
+
+### Workflow Inputs
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| **Branch** | String | `develop` | Git ref to check out. For PR runs use `refs/pull/{PR}/merge`, otherwise use branch name. |
+| **Build configuration** | String | `develop` | Build flavor / scheme (e.g. debug, release). |
+| **Base branch** | String | (empty) | The branch into which your chosen head will be merged. Usually left blank for feature branch. |
+| **Tests type** | String | `E2E - iOS & Android` | Which platforms to run: `E2E - iOS`, `E2E - Android`, or `E2E - iOS & Android`. |
+| **Enable transaction broadcast** | Boolean | `false` | If checked, broadcast transactions will be enabled. |
+| **Target Firebase Production env** | Boolean | `false` | If checked, to use prod Firebase env setting. |
+| **Filter to execute only test suite** | String | (empty) | A substring/regex to match spec filenames (e.g. `addAccount`, or `swap`). Leave empty to run the full suite of tests. |
+| **Send tests results to Xray** | Boolean | `false` | If checked, post pass/fail and artifacts to Xray for 🐞 tracking. |
+| **🤖 Test Execution** | String | (empty) | Xray execution ID for Android tests (e.g. `B2CQA-2461`). |
+| **🍎 Test Execution** | String | (empty) | Xray execution ID for iOS tests (e.g. `B2CQA-2462`). |
+| **Device to be used** | String | `nanoSP` | Which Ledger Nano model to attach in Speculos (e.g. `nanoS`, `nanoSP`, `blue`). |
+
+### Example Invocation
+
+```yaml
+# .github/workflows/ci-mobile.yml
+name: CI – Mobile E2E
+
+on:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    uses: LedgerHQ/ledger-live/.github/workflows/test-mobile-e2e-reusable.yml@main
+    with:
+      branch: develop
+      buildConfiguration: release
+      baseBranch:          # leave blank or set e.g. "develop"
+      testType: 'E2E - iOS & Android'
+      enableBroadcast: 'true'
+      firebaseTestTarget: 'true'
+      testSuiteFilter:  # leave blank or name of tests to run "swap"
+      sendToXray:
+      testExecAndroid: 'B2CQA-2461'
+      testExeciOS:     'B2CQA-2462'
+      device: 'nanoSP'
+```
+
+### Detailed Field Reference
+
+#### `branch`
+Git ref to check out. For manual PR runs use `refs/pull/{PR_NUMBER}/merge` to simulate the actual merge commit.
+
+#### `buildConfiguration`
+- **iOS**: Xcode scheme (Debug or Release)
+- **Android**: Gradle build variant (debug or release)
+
+#### `baseBranch`
+The "base" into which your branch will be merged for a PR‐style test. Leave blank to skip merging.
+
+#### `testType`
+Which platform(s) to target:
+- `E2E - iOS`
+- `E2E - Android`
+- `E2E - iOS & Android`
+
+#### `enableBroadcast`
+Toggles log/screenshot streaming to Detox Cloud or equivalent test‐reporting dashboard.
+
+#### `firebaseTestTarget`
+Name of the Firebase env to target ("prod" vs "stg").
+
+#### `testSuiteFilter`
+A substring or regex passed to Jest/Detox's `--testNamePattern`, e.g. `addAccount` only runs that suite.
+
+#### `sendToXray`
+When true, test results (pass/fail + artifacts) are posted to Xray (JIRA) for both platforms.
+
+#### `testExecAndroid` / `testExeciOS`
+Provide your Xray execution IDs so we can group Android/iOS results under the right test cycle.
+
+#### `device`
+The Speculos emulated Ledger device:
+- `nanoS`
+- `nanoSP`
+- `blue`
+- (etc.)
+
+---
+
+---
+
 ## Project Structure
 
 Most files for the tests are in the `/e2e/mobile` directory.
@@ -246,10 +354,6 @@ Coming soon... :construction:
 ---
 
 ---
-
-## CI
-
-> :warning: Android and iOS tests are currently switched **off** on the CI for PRs due to issues installing the app on the emulators and general flakiness with the runners. However the tests are running at [midday and midnight daily](https://github.com/LedgerHQ/ledger-live/actions/workflows/test-mobile-e2e.yml)
 
 ## Tips
 
