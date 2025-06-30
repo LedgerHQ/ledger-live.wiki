@@ -92,7 +92,7 @@ pnpm build:llm:deps
 
 ### Android Tests
 
-Verify you have an emulator [installed](https://developer.android.com/studio/run/managing-avds) and have that match the Detox `avdName` (currently 'Pixel_5_API_31') in the `detox.config.js` file. Be sure to make the device the correct architecture and system image. Currently this is `x86_64` if you are on an Intel mac and `arm64_v8a` if you are on an M1 Mac (\*info required for Windows and Linux\*). If you are on an Intel Mac, you must run `export CI=1` in the terminal session before
+Verify you have an emulator [installed](https://developer.android.com/studio/run/managing-avds) and have that match the Detox `avdName` (currently 'Android_Emulator') in the `e2e/mobile/detox.config.js` file. Be sure to make the device the correct architecture and system image. Currently this is `x86_64` if you are on an Intel mac and `arm64_v8a` if you are on an M1 Mac (\*info required for Windows and Linux\*). If you are on an Intel Mac, you must run `export CI=1` in the terminal session before
 
 - Build the apps
   - Debug: `pnpm mobile e2e:build -c android.emu.debug`
@@ -105,7 +105,7 @@ Verify you have an emulator [installed](https://developer.android.com/studio/run
 
 ### iOS Tests
 
-Make sure you have the correct iPhone simulator that is listed in `detox.config.js` installed (currently 'iPhone 13'). You can check if you do with `applesimutils --list`. Also make sure you have an iOS version installed for simulators by going to Xcode > Preferences > Components. You can try whichever version you like, but iOS 13.0 is known to work locally.
+Make sure you have the correct iPhone simulator that is listed in `e2e/mobile/detox.config.js` installed (currently 'iOS Simulator'). You can check if you do with `applesimutils --list`. Also make sure you have an iOS version installed for simulators by going to Xcode > Preferences > Components. You can try whichever version you like, but iOS 13.0 is known to work locally.
 
 - Build the apps
   - Debug: `pnpm mobile e2e:build -c ios.sim.debug`
@@ -120,7 +120,7 @@ Make sure you have the correct iPhone simulator that is listed in `detox.config.
 
 ## Project Structure
 
-Most files for the tests are in the `/e2e` LLM app folder.
+Most files for the tests are in the `/e2e/mobile` directory.
 
 - `/bridge`: This contains the code to setup a websocket which allows communication between the test process and the LLM app. This allows us to:
 
@@ -130,21 +130,19 @@ Most files for the tests are in the `/e2e` LLM app folder.
 
 - `/models`: The models contain logic for interacting with elements on specific pages in the application. They roughly follow the Page Object Model that is standard in UI testing.
 
-- `/setups`: This is the application data that will be used to start the session, it contains all the information regarding user settings, existing accounts, operations, balances, etc. It allows us to test different scenarios with independent configurations.
+- `/userdata`: This is the application data that will be used to start the session, it contains all the information regarding user settings, existing accounts, operations, balances, etc. It allows us to test different scenarios with independent configurations.
 
 - `/specs`: The test suites themselves. We make use of the helpers and combine the snippets from the flows to build the different test scenarios. Ideally we should be able to reuse parts from flows in the specs.
 
-- `/jest.config.js`: Configuration for Detox. Contains settings like what the setup and teardown files are, how long the timeout is, what test runner to use, etc.
+- `/jest.config.ts`: Configuration for Detox. Contains settings like what the setup and teardown files are, how long the timeout is, what test runner to use, etc.
 
-- `/e2e-bridge-setup`: Used to start the websocket bridge on the client (app) side.
-
-- `/helpers.ts`: Convenience methods for use in the models/tests to make writing tests easier.
+- `/helpers`: Convenience methods for use in the models/tests to make writing tests easier.
 
 - `/setup.ts`: Run after the global setup. It starts the websocket bridge, sets up the emulators to be more consistent in the test run (for example sets the time to 12.00), and shuts down the websocket bridge. Any logic to be run before and after a test run would go here.
 
-### Other important files outside `/e2e`
+### Other important files outside `/e2e/mobile`
 
-- `apps/ledger-live-mobile/detox.config.js`: Contains the configurations for the emulators when running `detox test` and the build artifacts to be used when running `detox build`
+- `e2e/mobile/detox.config.js`: Contains the configurations for the emulators when running `detox test` and the build artifacts to be used when running `detox build`
 
 - `.github/workflows/test-mobile.yml`: The workflow file to kick off tests in the Github servers.
 
@@ -179,8 +177,8 @@ Page objects are methods that group together behaviours so that tests are more r
 
 To create them:
 
-- Use the existing helper methods in `apps/ledger-live-mobile/e2e/models/helpers.js` for actions such as clicking, entering text...
-- Create a new `.ts` step file in the `apps/ledger-live-mobile/e2e/models` directory. Make sure it is named logically.
+- Use the existing helper methods in `e2e/mobile/helpers` for actions such as clicking, entering text...
+- Create a new `.ts` step file in the `e2e/mobile/models` directory. Make sure it is named logically.
 - Start creating methods using the following pattern:
 
 ```js
@@ -199,7 +197,7 @@ async chooseToSetupLedger() {
 
 ### Step 3: Create a test file
 
-Test files go in the `apps/ledger-live-mobile/e2e/specs` directory. Import the relevant page object model files and follow the example to create new tests:
+Test files go in the `e2e/mobile/specs` directory. Import the relevant page object model files and follow the example to create new tests:
 
 ```js
 import { expect, waitFor /* ... */ } from "detox";
