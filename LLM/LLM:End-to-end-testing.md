@@ -4,8 +4,6 @@ This project uses [Detox](https://github.com/wix/Detox) and [Jest](https://jestj
 
 ---
 
----
-
 ## Quick start script to install iOS and Android debug versions from scratch
 
 > Ensure you have Android Studio and Xcode installed with the relevant development/emulator tools installed (see 'Local Environment Setup' below).
@@ -23,8 +21,6 @@ pnpm mobile e2e:build -c ios.sim.debug
 
 It's also a good idea to build the Dummy Live Apps as they are used in the Live SDK and Wallet API E2E tests for both LLM and LLD:
 `pnpm test-utils dummy-apps:install && pnpm test-utils dummy-apps:build`
-
----
 
 ---
 
@@ -66,8 +62,6 @@ export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/tools/bin/sdkmanager:$AND
 
 ---
 
----
-
 ## Test Setup and Execution
 
 Clean your local environment to remove `node_modules` and previous iOS and Android mobile app builds:
@@ -92,7 +86,7 @@ pnpm build:llm:deps
 
 ### Android Tests
 
-Verify you have an emulator [installed](https://developer.android.com/studio/run/managing-avds) and have that match the Detox `avdName` (currently 'Pixel_5_API_31') in the `detox.config.js` file. Be sure to make the device the correct architecture and system image. Currently this is `x86_64` if you are on an Intel mac and `arm64_v8a` if you are on an M1 Mac (\*info required for Windows and Linux\*). If you are on an Intel Mac, you must run `export CI=1` in the terminal session before
+Verify you have an emulator [installed](https://developer.android.com/studio/run/managing-avds) and have that match the Detox `avdName` (currently 'Android_Emulator') in the `e2e/mobile/detox.config.js` file. Be sure to make the device the correct architecture and system image. Currently this is `x86_64` if you are on an Intel mac and `arm64_v8a` if you are on an M1 Mac (\*info required for Windows and Linux\*). If you are on an Intel Mac, you must run `export CI=1` in the terminal session before
 
 - Build the apps
   - Debug: `pnpm mobile e2e:build -c android.emu.debug`
@@ -105,7 +99,7 @@ Verify you have an emulator [installed](https://developer.android.com/studio/run
 
 ### iOS Tests
 
-Make sure you have the correct iPhone simulator that is listed in `detox.config.js` installed (currently 'iPhone 13'). You can check if you do with `applesimutils --list`. Also make sure you have an iOS version installed for simulators by going to Xcode > Preferences > Components. You can try whichever version you like, but iOS 13.0 is known to work locally.
+Make sure you have the correct iPhone simulator that is listed in `e2e/mobile/detox.config.js` installed (currently 'iOS Simulator'). You can check if you do with `applesimutils --list`. Also make sure you have an iOS version installed for simulators by going to Xcode > Preferences > Components. You can try whichever version you like, but iOS 13.0 is known to work locally.
 
 - Build the apps
   - Debug: `pnpm mobile e2e:build -c ios.sim.debug`
@@ -116,11 +110,115 @@ Make sure you have the correct iPhone simulator that is listed in `detox.config.
 
 ---
 
+## CI
+
+> :warning: Android and iOS tests are currently switched **off** on the CI for PRs due to issues installing the app on the emulators and general flakiness with the runners. However the tests are running at [midday and midnight daily](https://github.com/LedgerHQ/ledger-live/actions/workflows/test-mobile-e2e.yml)
+
+## Triggering Release Runs from GitHub Actions
+
+You can trigger mobile E2E tests manually using the GitHub Actions workflow. This is useful for running tests on specific branches, with different configurations, or for targeted testing scenarios.
+
+### Workflow Location
+
+`.github/workflows/test-mobile-e2e-reusable.yml`
+
+This is a reusable workflow designed to be called from another workflow via `uses:`.
+
+### How to Trigger
+
+1. Go to the [GitHub Actions page](https://github.com/LedgerHQ/ledger-live/actions) for the ledger-live repository
+2. Select the **"Mobile E2E Tests"** workflow
+3. Click **"Run workflow"**
+4. Configure the inputs as needed
+5. Click **"Run workflow"** to start the execution
+
+### Workflow Inputs
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| **Branch** | String | `develop` | Git ref to check out. For PR runs use `refs/pull/{PR}/merge`, otherwise use branch name. |
+| **Build configuration** | String | `develop` | Build flavor / scheme (e.g. debug, release). |
+| **Base branch** | String | (empty) | The branch into which your chosen head will be merged. Usually left blank for feature branch. |
+| **Tests type** | String | `E2E - iOS & Android` | Which platforms to run: `E2E - iOS`, `E2E - Android`, or `E2E - iOS & Android`. |
+| **Enable transaction broadcast** | Boolean | `false` | If checked, broadcast transactions will be enabled. |
+| **Target Firebase Production env** | Boolean | `false` | If checked, to use prod Firebase env setting. |
+| **Filter to execute only test suite** | String | (empty) | A substring/regex to match spec filenames (e.g. `addAccount`, or `swap`). Leave empty to run the full suite of tests. |
+| **Send tests results to Xray** | Boolean | `false` | If checked, post pass/fail and artifacts to Xray for 🐞 tracking. |
+| **🤖 Test Execution** | String | (empty) | Xray execution ID for Android tests (e.g. `B2CQA-2461`). |
+| **🍎 Test Execution** | String | (empty) | Xray execution ID for iOS tests (e.g. `B2CQA-2462`). |
+| **Device to be used** | String | `nanoSP` | Which Ledger Nano model to attach in Speculos (e.g. `nanoS`, `nanoSP`, `blue`). |
+
+### Example Invocation
+
+```yaml
+# .github/workflows/ci-mobile.yml
+name: CI – Mobile E2E
+
+on:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    uses: LedgerHQ/ledger-live/.github/workflows/test-mobile-e2e-reusable.yml@main
+    with:
+      branch: develop
+      buildConfiguration: release
+      baseBranch:          # leave blank or set e.g. "develop"
+      testType: 'E2E - iOS & Android'
+      enableBroadcast: 'true'
+      firebaseTestTarget: 'true'
+      testSuiteFilter:  # leave blank or name of tests to run "swap"
+      sendToXray:
+      testExecAndroid: 'B2CQA-2461'
+      testExeciOS:     'B2CQA-2462'
+      device: 'nanoSP'
+```
+
+### Detailed Field Reference
+
+#### `branch`
+Git ref to check out. For manual PR runs use `refs/pull/{PR_NUMBER}/merge` to simulate the actual merge commit.
+
+#### `buildConfiguration`
+- **iOS**: Xcode scheme (Debug or Release)
+- **Android**: Gradle build variant (debug or release)
+
+#### `baseBranch`
+The "base" into which your branch will be merged for a PR‐style test. Leave blank to skip merging.
+
+#### `testType`
+Which platform(s) to target:
+- `E2E - iOS`
+- `E2E - Android`
+- `E2E - iOS & Android`
+
+#### `enableBroadcast`
+Toggles log/screenshot streaming to Detox Cloud or equivalent test‐reporting dashboard.
+
+#### `firebaseTestTarget`
+Name of the Firebase env to target ("prod" vs "stg").
+
+#### `testSuiteFilter`
+A substring or regex passed to Jest/Detox's `--testNamePattern`, e.g. `addAccount` only runs that suite.
+
+#### `sendToXray`
+When true, test results (pass/fail + artifacts) are posted to Xray (JIRA) for both platforms.
+
+#### `testExecAndroid` / `testExeciOS`
+Provide your Xray execution IDs so we can group Android/iOS results under the right test cycle.
+
+#### `device`
+The Speculos emulated Ledger device:
+- `nanoS`
+- `nanoSP`
+- `blue`
+- (etc.)
+
 ---
 
 ## Project Structure
 
-Most files for the tests are in the `/e2e` LLM app folder.
+Most files for the tests are in the `/e2e/mobile` directory.
 
 - `/bridge`: This contains the code to setup a websocket which allows communication between the test process and the LLM app. This allows us to:
 
@@ -130,25 +228,21 @@ Most files for the tests are in the `/e2e` LLM app folder.
 
 - `/models`: The models contain logic for interacting with elements on specific pages in the application. They roughly follow the Page Object Model that is standard in UI testing.
 
-- `/setups`: This is the application data that will be used to start the session, it contains all the information regarding user settings, existing accounts, operations, balances, etc. It allows us to test different scenarios with independent configurations.
+- `/userdata`: This is the application data that will be used to start the session, it contains all the information regarding user settings, existing accounts, operations, balances, etc. It allows us to test different scenarios with independent configurations.
 
 - `/specs`: The test suites themselves. We make use of the helpers and combine the snippets from the flows to build the different test scenarios. Ideally we should be able to reuse parts from flows in the specs.
 
-- `/jest.config.js`: Configuration for Detox. Contains settings like what the setup and teardown files are, how long the timeout is, what test runner to use, etc.
+- `/jest.config.ts`: Configuration for Detox. Contains settings like what the setup and teardown files are, how long the timeout is, what test runner to use, etc.
 
-- `/e2e-bridge-setup`: Used to start the websocket bridge on the client (app) side.
-
-- `/helpers.ts`: Convenience methods for use in the models/tests to make writing tests easier.
+- `/helpers`: Convenience methods for use in the models/tests to make writing tests easier.
 
 - `/setup.ts`: Run after the global setup. It starts the websocket bridge, sets up the emulators to be more consistent in the test run (for example sets the time to 12.00), and shuts down the websocket bridge. Any logic to be run before and after a test run would go here.
 
-### Other important files outside `/e2e`
+### Other important files outside `/e2e/mobile`
 
-- `apps/ledger-live-mobile/detox.config.js`: Contains the configurations for the emulators when running `detox test` and the build artifacts to be used when running `detox build`
+- `e2e/mobile/detox.config.js`: Contains the configurations for the emulators when running `detox test` and the build artifacts to be used when running `detox build`
 
 - `.github/workflows/test-mobile.yml`: The workflow file to kick off tests in the Github servers.
-
----
 
 ---
 
@@ -179,8 +273,8 @@ Page objects are methods that group together behaviours so that tests are more r
 
 To create them:
 
-- Use the existing helper methods in `apps/ledger-live-mobile/e2e/models/helpers.js` for actions such as clicking, entering text...
-- Create a new `.ts` step file in the `apps/ledger-live-mobile/e2e/models` directory. Make sure it is named logically.
+- Use the existing helper methods in `e2e/mobile/helpers` for actions such as clicking, entering text...
+- Create a new `.ts` step file in the `e2e/mobile/models` directory. Make sure it is named logically.
 - Start creating methods using the following pattern:
 
 ```js
@@ -199,7 +293,7 @@ async chooseToSetupLedger() {
 
 ### Step 3: Create a test file
 
-Test files go in the `apps/ledger-live-mobile/e2e/specs` directory. Import the relevant page object model files and follow the example to create new tests:
+Test files go in the `e2e/mobile/specs` directory. Import the relevant page object model files and follow the example to create new tests:
 
 ```js
 import { expect, waitFor /* ... */ } from "detox";
@@ -248,10 +342,6 @@ Coming soon... :construction:
 ---
 
 ---
-
-## CI
-
-> :warning: Android and iOS tests are currently switched **off** on the CI for PRs due to issues installing the app on the emulators and general flakiness with the runners. However the tests are running at [midday and midnight daily](https://github.com/LedgerHQ/ledger-live/actions/workflows/test-mobile-e2e.yml)
 
 ## Tips
 
