@@ -134,19 +134,19 @@ This is a reusable workflow designed to be called from another workflow via `use
 
 ### Workflow Inputs
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| **Branch** | String | `develop` | Git ref to check out. For PR runs use `refs/pull/{PR}/merge`, otherwise use branch name. |
-| **Build configuration** | String | `develop` | Build flavor / scheme (e.g. debug, release). |
-| **Base branch** | String | (empty) | The branch into which your chosen head will be merged. Usually left blank for feature branch. |
-| **Tests type** | String | `E2E - iOS & Android` | Which platforms to run: `E2E - iOS`, `E2E - Android`, or `E2E - iOS & Android`. |
-| **Enable transaction broadcast** | Boolean | `false` | If checked, broadcast transactions will be enabled. |
-| **Target Firebase Production env** | Boolean | `false` | If checked, to use prod Firebase env setting. |
+| Field                                 | Type | Default | Description |
+|---------------------------------------|------|---------|-------------|
+| **Workflow Branch**                   | String | `develop` | Use workflow from branch |
+| **Branch**                            | String | `develop` | Build flavor / scheme (e.g. debug, release). |
+| **Base branch**                       | String | (empty) | The branch into which your chosen head will be merged. Usually left blank for feature branch. |
+| **Tests type**                        | String | `E2E - iOS & Android` | Which platforms to run: `E2E - iOS`, `E2E - Android`, or `E2E - iOS & Android`. |
+| **Enable transaction broadcast**      | Boolean | `false` | If checked, broadcast transactions will be enabled. |
+| **Target Firebase Production env**    | Boolean | `false` | If checked, to use prod Firebase env setting. |
 | **Filter to execute only test suite** | String | (empty) | A substring/regex to match spec filenames (e.g. `addAccount`, or `swap`). Leave empty to run the full suite of tests. |
-| **Send tests results to Xray** | Boolean | `false` | If checked, post pass/fail and artifacts to Xray for 🐞 tracking. |
-| **🤖 Test Execution** | String | (empty) | Xray execution ID for Android tests (e.g. `B2CQA-2461`). |
-| **🍎 Test Execution** | String | (empty) | Xray execution ID for iOS tests (e.g. `B2CQA-2462`). |
-| **Device to be used** | String | `nanoSP` | Which Ledger Nano model to attach in Speculos (e.g. `nanoS`, `nanoSP`, `blue`). |
+| **Send tests results to Xray**        | Boolean | `false` | If checked, post pass/fail and artifacts to Xray for 🐞 tracking. |
+| **🤖 Test Execution**                 | String | (empty) | Xray execution ID for Android tests (e.g. `B2CQA-2461`). |
+| **🍎 Test Execution**                 | String | (empty) | Xray execution ID for iOS tests (e.g. `B2CQA-2462`). |
+| **Device to be used**                 | String | `nanoSP` | Which Ledger Nano model to attach in Speculos (e.g. `nanoS`, `nanoSP`, `blue`). |
 
 ### Example Invocation
 
@@ -161,8 +161,8 @@ jobs:
   e2e:
     uses: LedgerHQ/ledger-live/.github/workflows/test-mobile-e2e-reusable.yml@main
     with:
-      branch: develop
-      buildConfiguration: release
+      workflowBranch: develop
+      branch: release
       baseBranch:          # leave blank or set e.g. "develop"
       testType: 'E2E - iOS & Android'
       enableBroadcast: 'true'
@@ -176,12 +176,11 @@ jobs:
 
 ### Detailed Field Reference
 
-#### `branch`
-Git ref to check out. For manual PR runs use `refs/pull/{PR_NUMBER}/merge` to simulate the actual merge commit.
+#### `workflow branch`
+Use workflow from branch
 
-#### `buildConfiguration`
-- **iOS**: Xcode scheme (Debug or Release)
-- **Android**: Gradle build variant (debug or release)
+#### `branch`
+The branch which triggered this workflow, Git ref to check out. For manual PR runs use `refs/pull/{PR_NUMBER}/merge` to simulate the actual merge commit.
 
 #### `baseBranch`
 The "base" into which your branch will be merged for a PR‐style test. Leave blank to skip merging.
