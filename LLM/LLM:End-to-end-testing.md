@@ -127,26 +127,24 @@ This is a reusable workflow designed to be called from another workflow via `use
 ### How to Trigger
 
 1. Go to the [GitHub Actions page](https://github.com/LedgerHQ/ledger-live/actions) for the ledger-live repository
-2. Select the **"Mobile E2E Tests"** workflow
+2. Select the **"[Mobile] E2E Only - Scheduled/Manual"** workflow
 3. Click **"Run workflow"**
 4. Configure the inputs as needed
 5. Click **"Run workflow"** to start the execution
 
 ### Workflow Inputs
 
-| Field                                 | Type | Default | Description |
-|---------------------------------------|------|---------|-------------|
-| **Workflow Branch**                   | String | `develop` | Use workflow from branch |
-| **Branch**                            | String | `develop` | Build flavor / scheme (e.g. debug, release). |
-| **Base branch**                       | String | (empty) | The branch into which your chosen head will be merged. Usually left blank for feature branch. |
-| **Tests type**                        | String | `E2E - iOS & Android` | Which platforms to run: `E2E - iOS`, `E2E - Android`, or `E2E - iOS & Android`. |
-| **Enable transaction broadcast**      | Boolean | `false` | If checked, broadcast transactions will be enabled. |
-| **Target Firebase Production env**    | Boolean | `false` | If checked, to use prod Firebase env setting. |
-| **Filter to execute only test suite** | String | (empty) | A substring/regex to match spec filenames (e.g. `addAccount`, or `swap`). Leave empty to run the full suite of tests. |
-| **Send tests results to Xray**        | Boolean | `false` | If checked, post pass/fail and artifacts to Xray for 🐞 tracking. |
-| **🤖 Test Execution**                 | String | (empty) | Xray execution ID for Android tests (e.g. `B2CQA-2461`). |
-| **🍎 Test Execution**                 | String | (empty) | Xray execution ID for iOS tests (e.g. `B2CQA-2462`). |
-| **Device to be used**                 | String | `nanoSP` | Which Ledger Nano model to attach in Speculos (e.g. `nanoS`, `nanoSP`, `blue`). |
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| **ref** | String | (empty) | The branch which triggered this workflow |
+| **test_filter** | String | (empty) | Filter to execute only test suite spec files according to pattern(s) (e.g. to execute nftGallery.spec.ts and deeplinks.spec.ts files "nftGallery deeplinks") |
+| **tests_type** | Choice | `iOS & Android` | Which tests to run: `Android Only`, `iOS Only`, or `iOS & Android` |
+| **speculos_device** | Choice | `nanoX` | Speculos device to use: `nanoS`, `nanoSP`, or `nanoX` |
+| **production_firebase** | Boolean | `false` | Target Firebase Production env |
+| **enable_broadcast** | Boolean | `false` | Enable transaction broadcast |
+| **export_to_xray** | Boolean | `false` | Send results to Xray |
+| **test_execution_android** | String | (empty) | Xray execution key for Android (optional) |
+| **test_execution_ios** | String | (empty) | Xray execution key for iOS (optional) |
 
 ### Example Invocation
 
@@ -161,57 +159,131 @@ jobs:
   e2e:
     uses: LedgerHQ/ledger-live/.github/workflows/test-mobile-e2e-reusable.yml@main
     with:
-      workflowBranch: develop
-      branch: release
-      baseBranch:          # leave blank or set e.g. "develop"
-      testType: 'E2E - iOS & Android'
-      enableBroadcast: 'true'
-      firebaseTestTarget: 'true'
-      testSuiteFilter:  # leave blank or name of tests to run "swap"
-      sendToXray:
-      testExecAndroid: 'B2CQA-2461'
-      testExeciOS:     'B2CQA-2462'
-      device: 'nanoSP'
+      ref: develop
+      test_filter: "nftGallery deeplinks"  # leave empty or specify test files
+      tests_type: 'iOS & Android'
+      speculos_device: 'nanoX'
+      production_firebase: true
+      enable_broadcast: true
+      export_to_xray: true
+      test_execution_android: 'B2CQA-2461'
+      test_execution_ios: 'B2CQA-2462'
 ```
 
 ### Detailed Field Reference
 
-#### `workflow branch`
-Use workflow from branch
+#### `ref`
+The branch which triggered this workflow. Leave empty to use the current branch.
 
-#### `branch`
-The branch which triggered this workflow, Git ref to check out. For manual PR runs use `refs/pull/{PR_NUMBER}/merge` to simulate the actual merge commit.
+#### `test_filter`
+A space-separated list of test file patterns to filter which tests to run. For example:
+- `"nftGallery"` - runs only nftGallery.spec.ts
+- `"nftGallery deeplinks"` - runs both nftGallery.spec.ts and deeplinks.spec.ts
+- Leave empty to run all tests
 
-#### `baseBranch`
-The "base" into which your branch will be merged for a PR‐style test. Leave blank to skip merging.
-
-#### `testType`
+#### `tests_type`
 Which platform(s) to target:
-- `E2E - iOS`
-- `E2E - Android`
-- `E2E - iOS & Android`
+- `Android Only` - runs tests only on Android
+- `iOS Only` - runs tests only on iOS  
+- `iOS & Android` - runs tests on both platforms
 
-#### `enableBroadcast`
-Toggles log/screenshot streaming to Detox Cloud or equivalent test‐reporting dashboard.
+#### `speculos_device`
+The Speculos emulated Ledger device to use for testing:
+- `nanoS` - Ledger Nano S
+- `nanoSP` - Ledger Nano S Plus
+- `nanoX` - Ledger Nano X
 
-#### `firebaseTestTarget`
-Name of the Firebase env to target ("prod" vs "stg").
+#### `production_firebase`
+When true, targets the Firebase Production environment instead of staging.
 
-#### `testSuiteFilter`
-A substring or regex passed to Jest/Detox's `--testNamePattern`, e.g. `addAccount` only runs that suite.
+#### `enable_broadcast`
+When true, enables transaction broadcasting during tests. This allows real transactions to be sent to the blockchain.
 
-#### `sendToXray`
-When true, test results (pass/fail + artifacts) are posted to Xray (JIRA) for both platforms.
+#### `export_to_xray`
+When true, test results (pass/fail + artifacts) are posted to Xray (JIRA) for tracking.
 
-#### `testExecAndroid` / `testExeciOS`
-Provide your Xray execution IDs so we can group Android/iOS results under the right test cycle.
+#### `test_execution_android` / `test_execution_ios`
+Provide your Xray execution keys so we can group Android/iOS results under the right test cycle in JIRA.
 
-#### `device`
-The Speculos emulated Ledger device:
-- `nanoS`
-- `nanoSP`
-- `blue`
-- (etc.)
+### Test Sharding
+
+The workflow automatically generates test shards to optimize execution time:
+
+- **Manual runs** (`workflow_dispatch`): Up to 3 shards (15 tests per shard)
+- **Release branches**: 6 shards
+- **Scheduled runs**: 12 shards
+
+The sharding is handled by the `generate-shards-matrix` action which:
+1. Scans the `e2e/mobile` directory for test files
+2. Applies the `test_filter` if specified
+3. Calculates the optimal number of shards based on the event type
+4. Distributes tests across shards for parallel execution
+
+### Generate Shards Matrix Action
+
+The `generate-shards-matrix` action is a composite action located at `tools/actions/composites/generate-shards-matrix/action.yml` that dynamically creates test execution matrices for parallel test runs.
+
+#### Purpose
+
+This action optimizes E2E test execution by:
+- **Reducing execution time**: Tests are distributed across multiple parallel runners
+- **Improving resource utilization**: Better use of available CI resources
+- **Enabling targeted testing**: Support for filtering specific test suites
+- **Adaptive sharding**: Different shard counts based on event type and branch
+
+#### How It Works
+
+1. **Test File Discovery**:
+   - Scans the `e2e/mobile` directory for `.spec.ts` files
+   - Uses the `shard-tests.js` script to identify test files
+   - Applies the `test_filter` parameter to include only matching tests
+
+2. **Shard Calculation**:
+   - Counts the total number of test files
+   - Calculates optimal shard count based on event type:
+     - `workflow_dispatch` (manual): `min(3, ceil(test_count / 15))`
+     - Release branches: 6 shards
+     - Scheduled runs: 12 shards
+
+3. **Matrix Generation**:
+   - Creates a JSON matrix with shard information
+   - Each shard contains: `{"shard": number, "total": total_shards}`
+   - Outputs both the matrix and test file list for downstream jobs
+
+#### Inputs
+
+| Input | Type | Required | Description |
+|-------|------|----------|-------------|
+| `test_directory` | String | No | Directory containing test files (default: `e2e/mobile`) |
+| `test_filter` | String | No | Space-separated test name filter |
+| `event_name` | String | Yes | GitHub event name (`workflow_dispatch` or `schedule`) |
+
+#### Outputs
+
+| Output | Description |
+|--------|-------------|
+| `matrix` | JSON array of shard objects for parallel execution |
+| `test_files_for_sharding` | Multi-line list of all test files for sharding |
+
+#### Example Matrix Output
+
+```json
+[
+  {"shard": 1, "total": 3},
+  {"shard": 2, "total": 3},
+  {"shard": 3, "total": 3}
+]
+```
+
+#### Usage in Workflow
+
+The action is used in the workflow to:
+1. **Generate execution matrix** for parallel test runs
+2. **Filter tests** based on user input
+3. **Optimize resource allocation** based on test count and event type
+4. **Enable targeted testing** for specific test suites or features
+
+This approach ensures efficient test execution while maintaining flexibility for different testing scenarios.
 
 ---
 
