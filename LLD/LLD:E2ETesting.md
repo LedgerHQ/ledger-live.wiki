@@ -114,6 +114,7 @@ export SPECULOS_IMAGE_TAG=ghcr.io/ledgerhq/speculos:master
 Before executing any test, don’t forget to build the app and the dependencies, do it whenever the source code changes.
 
 ```
+pnpm i
 pnpm build:lld
 pnpm build:cli
 pnpm desktop build:testing
@@ -122,7 +123,7 @@ pnpm desktop build:testing
 Install the playwright dependencies
 
 ```
-pnpm desktop test:playwright:setup
+pnpm e2e:desktop test:playwright:setup
 ```
 
 ## Run tests
@@ -130,13 +131,13 @@ pnpm desktop test:playwright:setup
 Run a single test
 
 ```
-pnpm desktop test:playwright:speculos <testFileName>
+pnpm e2e:desktop test:playwright <testFileName>
 ```
 
 Run all the tests
 
 ```
-pnpm desktop test:playwright:speculos
+pnpm e2e:desktop test:playwright
 ```
 
 # CI Execution
