@@ -100,12 +100,16 @@ export MOCK=0
 export COINAPPS="/Users/firstname.lastname/coin-apps"
 export SEED="secret"
 export SPECULOS_IMAGE_TAG=ghcr.io/ledgerhq/speculos:master
+export SPECULOS_DEVICE=device_name
+export SPECULOS_FIRMWARE_VERSION=x.x.x
 ```
 
 > 📝 Notes:
 >
 > - The command export COINAPPS="/Users/firstname.lastname/coin-apps" should be adjusted according to the location where the repository is cloned.
 > - Since we using using specific salt, you will have to reach out with QAA team to get the Speculos seed.
+> - device_name: nanoSP | nanoX | nanoS | stax | flex | nanoGen5
+> - firmware version: Use firmware version in prod
 
 # Local Execution
 
