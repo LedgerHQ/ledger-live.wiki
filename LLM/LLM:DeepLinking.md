@@ -41,13 +41,6 @@ Examples:
  - `ledgerlive://add-account` Opens Add Account Modal
  - `ledgerlive://add-account?currency=bitcoin` Opens Add Account Modal with Bitcoin pre-filled
 
-
-### `nftgallery` - NFT Gallery Tab
-
-Examples:
-
-- `ledgerlive://nftgallery` will redirect to NFT Gallery Tab page
-
 ### `send` - Send Flow
 
 Examples:
