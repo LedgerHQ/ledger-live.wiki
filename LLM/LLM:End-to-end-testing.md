@@ -104,6 +104,8 @@ export COINAPPS="/path/to/your/coin-apps"
 export MOCK="0"
 export SEED="your 24 word ledger recovery phrase here"
 export SPECULOS_IMAGE_TAG="ghcr.io/ledgerhq/speculos:master"
+export SPECULOS_DEVICE="nanoX" #Device under test
+export SPECULOS_FIRMWARE_VERSION="2.5.1" #Device's firmware version
 ```
 
 ⚠️ **Important:**
