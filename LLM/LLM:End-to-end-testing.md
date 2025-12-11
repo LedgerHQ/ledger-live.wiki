@@ -44,7 +44,7 @@ cd ledger-live
 
 #### 2. Install Proto & Project Tools
 
-We use Proto to manage our toolchain (Node.js, pnpm, etc.). This ensures everyone uses the exact same versions, preventing "it works on my machine" issues.
+We use Proto to manage our toolchain (Node.js, pnpm, etc.). This ensures everyone uses the exact same versions, preventing "it works on my machine" issues. (❗ Make sure you are using Node from `proto` tool, if you have Node also from other tools like `nvm` or `asdf`, it is recommended to remove it or adjust your environment to use Node from `proto`)
 
 ```bash
 proto use
