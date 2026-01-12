@@ -135,6 +135,15 @@ Examples:
 - `ledgerlive://earn?action=stake-account&accountId=1` will open staking flow with selected account prefilled
 - `ledgerlive://earn?action=get-funds&currencyId=ethereum` will open buy drawer with specified currency
 
+### `asset` – Asset Page
+
+URL Parameter:
+- coinName (required): coin identifier (e.g. bitcoin, ethereum)
+
+Examples:
+- `ledgerlive://asset/bitcoin`
+- `ledgerlive://asset/ethereum`
+
 ### `market` - Live Market Page
 
 Query String Parameters: None
@@ -142,6 +151,14 @@ Query String Parameters: None
 Examples:
 - `ledgerlive://market` will redirect to market page
 
+### `market/:coinName` – Market Coin Page
+
+URL Parameter:
+- `coinName` (**required**): coin identifier (e.g. `bitcoin`, `ethereum`)
+
+Examples:
+- `ledgerlive://market/bitcoin`
+- `ledgerlive://market/ethereum`
 
 ### `settings` - Settings
 
