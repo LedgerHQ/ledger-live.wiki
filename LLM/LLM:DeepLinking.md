@@ -111,6 +111,32 @@ Example:
 * `ledgerlive://settings/notifications`
 * `ledgerlive://settings/experimental`
 
+### `assets` – Assets List
+
+Opens the assets (currencies) list page.
+
+Query String Parameters:
+- `showHeader` (**optional**): `true | false` — toggles header visibility
+- `isSyncEnabled` (**optional**): `true | false` — controls sync availability
+- `sourceScreenName` (**optional**): source screen identifier (e.g. `Portfolio`)
+
+Examples:
+- `ledgerlive://assets`
+- `ledgerlive://assets?showHeader=false`
+- `ledgerlive://assets?showHeader=false&isSyncEnabled=enabled&sourceScreenName=Portfolio`
+
+### `asset/:coin_name` – Asset Page
+
+Opens the asset (currency) page for a given coin.
+
+URL Parameter:
+- `coin_name` (**required**): coin identifier (e.g. `bitcoin`, `ethereum`)
+
+Examples:
+- `ledgerlive://asset/bitcoin`
+- `ledgerlive://asset/ethereum`
+- `ledgerlive://asset/solana`
+
 ### `ledgersync` - Ledger Sync
 
 `ledgerlive://ledgersync`
