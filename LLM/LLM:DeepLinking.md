@@ -137,6 +137,11 @@ Examples:
 - `ledgerlive://asset/ethereum`
 - `ledgerlive://asset/solana`
 
+### `market` - Live Market Page
+
+Examples:
+- `ledgerlive://market` will redirect to market page
+
 ### `market/:coinName` – Market Page
 
 Opens the market page for a given coin.
