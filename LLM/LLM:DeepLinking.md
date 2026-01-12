@@ -137,6 +137,17 @@ Examples:
 - `ledgerlive://asset/ethereum`
 - `ledgerlive://asset/solana`
 
+### `market/:coin_name` – Market Page
+
+Opens the market page for a given coin.
+
+URL Parameter:
+- `coin_name` (**required**): coin identifier (e.g. `bitcoin`, `ethereum`)
+
+Examples:
+- `ledgerlive://market/bitcoin`
+- `ledgerlive://market/ethereum`
+
 ### `ledgersync` - Ledger Sync
 
 `ledgerlive://ledgersync`
