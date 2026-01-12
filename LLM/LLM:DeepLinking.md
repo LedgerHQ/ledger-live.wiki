@@ -153,6 +153,14 @@ Examples:
 - `ledgerlive://market/bitcoin`
 - `ledgerlive://market/ethereum`
 
+### `landing-page-large-mover` – Large Movers Landing Page
+
+Query String Parameters:
+- `currencyIds` (**required**): comma-separated list of currency IDs **in uppercase**
+
+Examples:
+- `ledgerlive://landing-page-large-mover?currencyIds=BTC,ETH,SOL,XRP`
+
 ### `ledgersync` - Ledger Sync
 
 `ledgerlive://ledgersync`
