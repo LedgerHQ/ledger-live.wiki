@@ -3,10 +3,8 @@
 -> go this way when you are in active dev of the deeplink & debugging to have quick iterations
 
 In the devtools console : 
-
-    let remote = require('@electron/remote')
-    let win = remote.getCurrentWindow()
-    win.send('deep-linking','ledgerlive://what/you/want')
+    
+    require("electron").ipcRenderer.send("deep-linking", "ledgerlive://what/you/want")
 
 
 # Testing and debugging deep linking in LLD - the painful way
