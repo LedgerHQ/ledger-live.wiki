@@ -119,9 +119,9 @@ Before executing any test, don’t forget to build the app and the dependencies,
 
 ```
 pnpm i
-pnpm build:lld
-pnpm build:cli
+pnpm build:lld:deps
 pnpm desktop build:testing
+pnpm build:cli
 ```
 
 Install the playwright dependencies
@@ -428,6 +428,11 @@ To run a test with specific feature flags without modifying Firebase, manually a
 
 **Deeplink issues**
 On macOS, enabling dev mode can override the default deeplink for Ledger Live production. To reset the deeplink, use the [SwiftDefaultApps](https://github.com/Lord-Kamina/SwiftDefaultApps) tool. This tool allows you to change the target for the Ledger Live deeplink.
+
+**TypeError: Invalid Version: DS_Store**
+DS_Store files are present in unexpected locations causing the semver lookup to fail.
+Fix this by running this command in the root of the coin apps and ledger live directories:
+`find . -name ".DS_Store" -type f -delete`
 
 ## CLI
 
