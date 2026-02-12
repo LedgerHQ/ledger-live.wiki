@@ -120,8 +120,8 @@ Before executing any test, don’t forget to build the app and the dependencies,
 ```
 pnpm i
 pnpm build:lld:deps
-pnpm desktop build:testing
 pnpm build:cli
+pnpm desktop build:testing
 ```
 
 Install the playwright dependencies
