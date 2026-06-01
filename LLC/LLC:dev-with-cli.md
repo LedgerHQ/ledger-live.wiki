@@ -11,6 +11,10 @@ You can now build the CLI:
 
 > pnpm build:cli
 
+and to be able to use the hardware wallet with it:
+
+> pnpm build:device-deps
+
 Once buit, you can run it with:
 
 > pnpm run:cli
