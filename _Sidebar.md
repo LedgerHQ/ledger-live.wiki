@@ -36,7 +36,6 @@
   - [apps](https://github.com/LedgerHQ/ledger-live/wiki/LLC:apps)
   - [appsCheckAllAppVersions](https://github.com/LedgerHQ/ledger-live/wiki/LLC:appsCheckAllAppVersions)
   - [ledger-live bot](https://github.com/LedgerHQ/ledger-live/wiki/LLC:bot)
-  - [Canonical Ways to Investigate Bugs](https://github.com/LedgerHQ/ledger-live/wiki/LLC:canonical-ways-to-investigate-bugs)
   - [Coin Integration Introduction](https://github.com/LedgerHQ/ledger-live/wiki/LLC:ci-intro)
   - [Countervalues](https://github.com/LedgerHQ/ledger-live/wiki/LLC:countervalues)
   - [Packages Duplicates](https://github.com/LedgerHQ/ledger-live/wiki/LLC:dedup)
@@ -85,3 +84,4 @@
   - [Ethereum Integration](https://github.com/LedgerHQ/ledger-live/wiki/LJS:EthWebApp)
   - [LedgerJS U2F Deprecation](https://github.com/LedgerHQ/ledger-live/wiki/LJS:MigrateWebUSB)
     <br/>
+  - [Canonical Ways to Investigate Bugs](https://github.com/LedgerHQ/ledger-live/wiki/LLC:canonical-ways-to-investigate-bugs)
